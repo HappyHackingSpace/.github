@@ -440,7 +440,7 @@ func writePanels(ctx context.Context, client *gh.Client, org string, repos []*gh
 	for _, t := range featured {
 		t.Stars = stars[t.Repo]
 		writeFile("profile/tools/"+t.Repo+".svg", toolCard(t))
-		fmt.Fprintf(&b, "  <a href=\"https://github.com/%s/%s\"><img src=\"tools/%s.svg\" width=\"49%%\" alt=\"%s: %s\" /></a>\n",
+		fmt.Fprintf(&b, "  <a href=\"https://github.com/%s/%s\"><img src=\"https://raw.githubusercontent.com/HappyHackingSpace/.github/main/profile/tools/%s.svg\" width=\"49%%\" alt=\"%s: %s\" /></a>\n",
 			org, t.Repo, t.Repo, esc(t.Name), esc(t.Summary))
 	}
 	b.WriteString("</p>\n\n")

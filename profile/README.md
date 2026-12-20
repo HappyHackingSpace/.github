@@ -1,4 +1,4 @@
-<a href="https://happyhacking.space"><img src="header.svg" width="100%" alt="happy hacking. We are hackers from in and around Mesopotamia who hack together. Open source, open doors, every week in Amed." /></a>
+<a href="https://happyhacking.space"><img src="https://raw.githubusercontent.com/HappyHackingSpace/.github/main/profile/header.svg" width="100%" alt="happy hacking. We are hackers from in and around Mesopotamia who hack together. Open source, open doors, every week in Amed." /></a>
 
 <img width="100%" alt="Happy Hacking Space members together" src="https://github.com/user-attachments/assets/6421fde9-4a64-44ff-a103-8d472c2bdf60" />
 
@@ -8,22 +8,22 @@
 
 Meetups in Amed cafés, talks online, workshops anyone can teach. Pick one and show up. Nobody checks what you know.
 
-<a href="https://happyhacking.space/events"><img src="events.svg" width="100%" alt="The next events at Happy Hacking Space" /></a>
+<a href="https://happyhacking.space/events"><img src="https://raw.githubusercontent.com/HappyHackingSpace/.github/main/profile/events.svg" width="100%" alt="The next events at Happy Hacking Space" /></a>
 
 ### We build the tools we wanted to learn with, in the open.
 
 <!-- TOOLS_START -->
 <p>
-  <a href="https://github.com/HappyHackingSpace/vt"><img src="tools/vt.svg" width="49%" alt="vt: Spin up intentionally vulnerable labs like DVWA, Juice Shop and WebGoat from your terminal." /></a>
-  <a href="https://github.com/HappyHackingSpace/sindoq"><img src="tools/sindoq.svg" width="49%" alt="sindoq: One API to run untrusted, AI-generated code in Docker, Podman, gVisor, Firecracker, Kubernetes or the cloud." /></a>
-  <a href="https://github.com/HappyHackingSpace/gakido"><img src="tools/gakido.svg" width="49%" alt="gakido: A fast Python HTTP client that impersonates real browsers over HTTP/1.1, 2 and 3." /></a>
-  <a href="https://github.com/HappyHackingSpace/dit"><img src="tools/dit.svg" width="49%" alt="dît: Tells you what an HTML page, form and each of its fields are for, using machine learning." /></a>
-  <a href="https://github.com/HappyHackingSpace/funURL"><img src="tools/funURL.svg" width="49%" alt="funURL: A Swiss Army knife for URLs: parse, validate, modify, encode, decode and dedupe." /></a>
-  <a href="https://github.com/HappyHackingSpace/pirebok"><img src="tools/pirebok.svg" width="49%" alt="pîrebok: A guided adversarial fuzzer that evolves payloads with evolutionary search." /></a>
-  <a href="https://github.com/HappyHackingSpace/metamaska"><img src="tools/metamaska.svg" width="49%" alt="metamaska: Classifies malicious payloads: SQL injection, XSS, path traversal and command injection." /></a>
-  <a href="https://github.com/HappyHackingSpace/witness"><img src="tools/witness.svg" width="49%" alt="witness: Captures web evidence and seals it with cryptographic integrity, so you can prove you saw it." /></a>
-  <a href="https://github.com/HappyHackingSpace/osmctl"><img src="tools/osmctl.svg" width="49%" alt="osmctl: OpenStreetMap from the terminal: read, search, edit and contribute back to the map." /></a>
-  <a href="https://github.com/HappyHackingSpace/hush"><img src="tools/hush.svg" width="49%" alt="hush: An invisible teleprompter in your MacBook notch that follows your voice. Runs locally." /></a>
+  <a href="https://github.com/HappyHackingSpace/vt"><img src="https://raw.githubusercontent.com/HappyHackingSpace/.github/main/profile/tools/vt.svg" width="49%" alt="vt: Spin up intentionally vulnerable labs like DVWA, Juice Shop and WebGoat from your terminal." /></a>
+  <a href="https://github.com/HappyHackingSpace/sindoq"><img src="https://raw.githubusercontent.com/HappyHackingSpace/.github/main/profile/tools/sindoq.svg" width="49%" alt="sindoq: One API to run untrusted, AI-generated code in Docker, Podman, gVisor, Firecracker, Kubernetes or the cloud." /></a>
+  <a href="https://github.com/HappyHackingSpace/gakido"><img src="https://raw.githubusercontent.com/HappyHackingSpace/.github/main/profile/tools/gakido.svg" width="49%" alt="gakido: A fast Python HTTP client that impersonates real browsers over HTTP/1.1, 2 and 3." /></a>
+  <a href="https://github.com/HappyHackingSpace/dit"><img src="https://raw.githubusercontent.com/HappyHackingSpace/.github/main/profile/tools/dit.svg" width="49%" alt="dît: Tells you what an HTML page, form and each of its fields are for, using machine learning." /></a>
+  <a href="https://github.com/HappyHackingSpace/funURL"><img src="https://raw.githubusercontent.com/HappyHackingSpace/.github/main/profile/tools/funURL.svg" width="49%" alt="funURL: A Swiss Army knife for URLs: parse, validate, modify, encode, decode and dedupe." /></a>
+  <a href="https://github.com/HappyHackingSpace/pirebok"><img src="https://raw.githubusercontent.com/HappyHackingSpace/.github/main/profile/tools/pirebok.svg" width="49%" alt="pîrebok: A guided adversarial fuzzer that evolves payloads with evolutionary search." /></a>
+  <a href="https://github.com/HappyHackingSpace/metamaska"><img src="https://raw.githubusercontent.com/HappyHackingSpace/.github/main/profile/tools/metamaska.svg" width="49%" alt="metamaska: Classifies malicious payloads: SQL injection, XSS, path traversal and command injection." /></a>
+  <a href="https://github.com/HappyHackingSpace/witness"><img src="https://raw.githubusercontent.com/HappyHackingSpace/.github/main/profile/tools/witness.svg" width="49%" alt="witness: Captures web evidence and seals it with cryptographic integrity, so you can prove you saw it." /></a>
+  <a href="https://github.com/HappyHackingSpace/osmctl"><img src="https://raw.githubusercontent.com/HappyHackingSpace/.github/main/profile/tools/osmctl.svg" width="49%" alt="osmctl: OpenStreetMap from the terminal: read, search, edit and contribute back to the map." /></a>
+  <a href="https://github.com/HappyHackingSpace/hush"><img src="https://raw.githubusercontent.com/HappyHackingSpace/.github/main/profile/tools/hush.svg" width="49%" alt="hush: An invisible teleprompter in your MacBook notch that follows your voice. Runs locally." /></a>
 </p>
 
 399 stars across our repositories. [See all 57 on GitHub](https://github.com/orgs/HappyHackingSpace/repositories?type=source)
@@ -31,7 +31,7 @@ Meetups in Amed cafés, talks online, workshops anyone can teach. Pick one and s
 
 ### Merged by people, every day.
 
-<img src="activity.svg" width="100%" alt="Pull requests merged by people across Happy Hacking Space, one square a day" />
+<img src="https://raw.githubusercontent.com/HappyHackingSpace/.github/main/profile/activity.svg" width="100%" alt="Pull requests merged by people across Happy Hacking Space, one square a day" />
 
 <!-- PROJECTS_START -->
 | Project | What it does | Stars | Good first issues | Last commit |
@@ -94,6 +94,6 @@ Meetups in Amed cafés, talks online, workshops anyone can teach. Pick one and s
 </p>
 <!-- CONTRIBUTORS_END -->
 
-<a href="https://join.happyhacking.space"><img src="join.svg" width="100%" alt="Show up once. That is the whole application. Join the community on WhatsApp to hear about the next meetup, then come say hi. Beginners are the point." /></a>
+<a href="https://join.happyhacking.space"><img src="https://raw.githubusercontent.com/HappyHackingSpace/.github/main/profile/join.svg" width="100%" alt="Show up once. That is the whole application. Join the community on WhatsApp to hear about the next meetup, then come say hi. Beginners are the point." /></a>
 
 [Join the community](https://join.happyhacking.space) · [Start on GitHub](https://github.com/issues?q=org%3AHappyHackingSpace+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [YouTube](https://www.youtube.com/@HappyHackingSpace) · [Instagram](https://www.instagram.com/happyhackingspace) · [X](https://x.com/happyhackings)
