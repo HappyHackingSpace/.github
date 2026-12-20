@@ -10,16 +10,16 @@ We develop a diverse range of projects spanning cybersecurity, gaming, AI-powere
 <!-- PROJECTS_START -->
 | Project | XP | Level | Badges | Last Commit | Stars | Forks | Open Issues |
 |---------|-------|-------|--------|-------------|-------|-------|-------------|
-| [vt-templates](https://github.com/HappyHackingSpace/vt-templates) | 1101 | 4 | 🚀 Active Development, 🛡️ Secure | 2026-08-02 | 6 | 1 | 42 |
-| [awesome-hackathon](https://github.com/HappyHackingSpace/awesome-hackathon) | 898 | 4 | 🏆 Hot Project, 🛡️ Secure | N/A | 83 | 16 | 6 |
-| [CommunityHub](https://github.com/HappyHackingSpace/CommunityHub) | 779 | 4 | 🚀 Active Development, 🛡️ Secure | 2026-07-04 | 3 | 7 | 23 |
-| [vt](https://github.com/HappyHackingSpace/vt) | 433 | 3 | 🛡️ Secure | N/A | 43 | 9 | 21 |
-| [dit](https://github.com/HappyHackingSpace/dit) | 266 | 2 | 🚀 Active Development, 🧑‍💻 Welcoming Issues, 🛡️ Secure | 2026-07-17 | 17 | 4 | 12 |
-| [gakido](https://github.com/HappyHackingSpace/gakido) | 197 | 2 | 🛡️ Secure | N/A | 22 | 1 | 14 |
-| [english-learning-resources](https://github.com/HappyHackingSpace/english-learning-resources) | 135 | 2 | 🛡️ Secure | 2026-07-30 | 10 | 3 | 0 |
-| [ai-tools](https://github.com/HappyHackingSpace/ai-tools) | 105 | 2 | 🛡️ Secure | N/A | 9 | 3 | 0 |
-| [workable-spaces](https://github.com/HappyHackingSpace/workable-spaces) | 95 | 1 | 🛡️ Secure | N/A | 9 | 1 | 0 |
-| [vt-site](https://github.com/HappyHackingSpace/vt-site) | 90 | 1 | 🛡️ Secure | 2026-07-23 | 4 | 2 | 0 |
+| [Misko](https://github.com/HappyHackingSpace/Misko) | 1464 | 4 | 🚀 Active Development, 🛡️ Secure | 2026-10-08 | 3 | 0 | 23 |
+| [awesome-hackathon](https://github.com/HappyHackingSpace/awesome-hackathon) | 1093 | 4 | 🏆 Hot Project, 🛡️ Secure | 2026-10-08 | 95 | 21 | 11 |
+| [gakido](https://github.com/HappyHackingSpace/gakido) | 741 | 4 | 🚀 Active Development, 🛡️ Secure | 2026-10-03 | 24 | 1 | 12 |
+| [vt-templates](https://github.com/HappyHackingSpace/vt-templates) | 591 | 3 | 🚀 Active Development, 🛡️ Secure | 2026-10-09 | 7 | 1 | 42 |
+| [vt](https://github.com/HappyHackingSpace/vt) | 479 | 3 | 🛡️ Secure | 2026-10-04 | 43 | 9 | 18 |
+| [ai-tools](https://github.com/HappyHackingSpace/ai-tools) | 418 | 3 | 🚀 Active Development, 🛡️ Secure | 2026-10-08 | 11 | 10 | 1 |
+| [writings](https://github.com/HappyHackingSpace/writings) | 386 | 3 | 🚀 Active Development, 🛡️ Secure | 2026-10-08 | 7 | 0 | 12 |
+| [git-reads](https://github.com/HappyHackingSpace/git-reads) | 275 | 2 | 🚀 Active Development, 🛡️ Secure | 2026-10-08 | 4 | 1 | 15 |
+| [LevelUp](https://github.com/HappyHackingSpace/LevelUp) | 265 | 2 | 🚀 Active Development, 🛡️ Secure | 2026-10-08 | 9 | 5 | 25 |
+| [dit](https://github.com/HappyHackingSpace/dit) | 264 | 2 | 🚀 Active Development, 🧑‍💻 Welcoming Issues, 🛡️ Secure | 2026-10-08 | 17 | 4 | 13 |
 
 
 [...and more projects](https://github.com/HappyHackingSpace?tab=repositories)<!-- PROJECTS_END -->
@@ -28,11 +28,16 @@ We develop a diverse range of projects spanning cybersecurity, gaming, AI-powere
 <!-- CONTRIBUTORS_START -->
 | Contributor | XP | Level | Badges | Commits | Issues | PRs |
 |-------------|-------|-------|--------|---------|--------|---------|
-| [baranylcn](https://github.com/baranylcn) | 141 | 2 | 🏆 Top Committer, 🔀 PR Hero, 🐛 Issue Opener | 25 | 5 | 2 |
-| [omarkurt](https://github.com/omarkurt) | 82 | 1 | 🔀 PR Hero, 🐛 Issue Opener | 10 | 1 | 10 |
-| [dogancanbakir](https://github.com/dogancanbakir) | 5 | 1 | - | 1 | 0 | 0 |
-| [zhoufeiii](https://github.com/zhoufeiii) | 3 | 1 | 🔀 PR Hero | 0 | 0 | 1 |
-| [Deusthenight](https://github.com/Deusthenight) | 3 | 1 | 🔀 PR Hero | 0 | 0 | 1 |
+| [dogancanbakir](https://github.com/dogancanbakir) | 382 | 3 | 🏆 Top Committer, 🔀 PR Hero, 🐛 Issue Opener | 38 | 39 | 38 |
+| [recepkizilarslan](https://github.com/recepkizilarslan) | 331 | 3 | 🔀 PR Hero, 🐛 Issue Opener | 34 | 28 | 35 |
+| [ahsentekd](https://github.com/ahsentekd) | 221 | 2 | 🏆 Top Committer, 🔀 PR Hero, 🐛 Issue Opener | 38 | 2 | 9 |
+| [ibrahimkizilarslan](https://github.com/ibrahimkizilarslan) | 130 | 2 | 🔀 PR Hero, 🐛 Issue Opener | 19 | 1 | 11 |
+| [arseneHuot](https://github.com/arseneHuot) | 16 | 1 | 🔀 PR Hero | 2 | 0 | 2 |
+| [recepgunes1](https://github.com/recepgunes1) | 15 | 1 | - | 3 | 0 | 0 |
+| [MBK-fr](https://github.com/MBK-fr) | 13 | 1 | 🔀 PR Hero | 2 | 0 | 1 |
+| [marcemile](https://github.com/marcemile) | 8 | 1 | 🔀 PR Hero | 1 | 0 | 1 |
+| [andsnw](https://github.com/andsnw) | 8 | 1 | 🔀 PR Hero | 1 | 0 | 1 |
+| [InsightFactoryAPP](https://github.com/InsightFactoryAPP) | 8 | 1 | 🔀 PR Hero | 1 | 0 | 1 |
 
 
 [...and more contributors](https://github.com/orgs/HappyHackingSpace/people)<!-- CONTRIBUTORS_END -->
