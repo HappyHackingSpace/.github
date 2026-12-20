@@ -1,0 +1,7 @@
+[default]
+extend-ignore-re = [
+  # Generated GitHub handles in the contributor table.
+  '\[[a-zA-Z0-9-]+\]\(https://github\.com/[a-zA-Z0-9-]+\)',
+  # Eight-character IDs at the end of the website's event slugs.
+  '-[0-9a-f]{8}"',
+]

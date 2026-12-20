@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Hacking Space · Local profile preview</title>
+<style>
+* { box-sizing: border-box }
+body {
+  --line: #3d444d; --bg: #0d1117; --fg: #f0f6fc; --muted: #9198a1; --panel: #151b23; --link: #4493f8;
+  margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+body.light { --bg: #fff; --fg: #1f2328; --line: #d1d9e0; --panel: #f6f8fa; --muted: #59636e; --link: #0969da }
+header, .controls, nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px }
+header, .controls { justify-content: space-between }
+header { max-width: 920px; padding: 14px 6px; margin: auto }
+header span { font: 12px ui-monospace,monospace; color: var(--muted) }
+button {
+  font: 500 13px/18px -apple-system,BlinkMacSystemFont,sans-serif; cursor: pointer;
+  border: 1px solid var(--line); background: var(--panel); color: var(--fg); padding: 5px 11px; border-radius: 7px;
+}
+button:hover { border-color: var(--muted) }
+button[aria-pressed=true] { background: #ffdc44; color: #0a0a0b; border-color: transparent }
+button:disabled { cursor: wait }
+article { max-width: 920px; margin: 6px auto 64px; padding: 32px; border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere }
+.mobile article { max-width: 390px; padding: 16px }
+img { max-width: 100% }
+p, details, .controls, table { margin: 0 0 16px }
+h2 { font-size: 24px; font-weight: 600; line-height: 1.25; padding-bottom: .3em; border-bottom: 1px solid var(--line); margin: 24px 0 16px }
+a { color: var(--link); text-underline-offset: .2em }
+summary { cursor: pointer }
+details[open] > summary { margin-bottom: 12px }
+table { display: block; overflow: auto; border-collapse: collapse; white-space: nowrap }
+th, td { padding: 6px 13px; border: 1px solid var(--line) }
+tr:nth-child(even) { background: var(--panel) }
+.controls { scroll-margin-top: 80px }
+#checked { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums }
+#checked[data-live]::before { content: ""; display: inline-block; width: 7px; height: 7px; background: #3fb950; border-radius: 50%; margin-right: 6px; vertical-align: 1px }
+@media (max-width: 660px) {
+  article { border: none; padding: 16px; margin: 0 auto 20px }
+  header { padding-inline: 16px }
+  header span, #phone { display: none }
+}
+</style>
+</head>
+<body>
+<header>
+  <div><b>HappyHackingSpace</b> <span> / profile / README.md</span></div>
+  <nav><button id="phone">Phone view</button><button id="theme">Light mode</button></nav>
+</header>
+<article>
+  {{.Before}}
+  <div class="controls" id="activity">
+    <nav aria-label="Project activity period">
+      <button data-days="7" aria-pressed="false" disabled>7 days</button>
+      <button data-days="30" aria-pressed="true" disabled>30 days</button>
+    </nav>
+    <span id="checked" role="status">Checking GitHub…</span>
+  </div>
+  <div id="projects">{{.Saved}}</div>
+  {{.After}}
+</article>
+<script>
+const phone = document.querySelector('#phone')
+const theme = document.querySelector('#theme')
+phone.onclick = () => { phone.textContent = document.body.classList.toggle('mobile') ? 'Desktop view' : 'Phone view' }
+theme.onclick = () => { theme.textContent = document.body.classList.toggle('light') ? 'Dark mode' : 'Light mode' }
+
+const periods = document.querySelectorAll('[data-days]')
+const checked = document.querySelector('#checked')
+const projects = document.querySelector('#projects')
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+
+// Keep the saved banner visible during the initial GitHub query. Unchanged
+// responses never replace the image or restart the growth sequence.
+const oak = document.querySelector('img[src="./header.svg"]')
+let oakSVG, oakURL, tag = ''
+function showOak() {
+  if (!oakSVG) return
+  const svg = motion.matches ? oakSVG.replaceAll('@media (prefers-reduced-motion: no-preference)', '@media not all') : oakSVG
+  if (oakURL) URL.revokeObjectURL(oakURL)
+  oakURL = URL.createObjectURL(new Blob([svg], {type: 'image/svg+xml'}))
+  oak.src = oakURL
+}
+async function refreshOak() {
+  try {
+    if (!oakSVG) {
+      const saved = await fetch('./header.svg')
+      if (saved.ok) oakSVG = await saved.text()
+      if (motion.matches) showOak()
+    }
+    const reply = await fetch('/api/oak.svg', {headers: tag ? {'If-None-Match': tag} : {}})
+    if (reply.status === 304) return
+    if (!reply.ok) throw new Error(reply.status)
+    const svg = await reply.text()
+    if (svg !== oakSVG) {
+      oakSVG = svg
+      showOak()
+    }
+    tag = reply.headers.get('ETag')
+  } catch (err) {
+    console.warn('Keeping the previous oak until the next check', err)
+  } finally {
+    setTimeout(refreshOak, 60000)
+  }
+}
+motion.addEventListener('change', showOak)
+refreshOak()
+
+let days = '30', timer, previous
+async function refresh(period = days) {
+  clearTimeout(timer)
+  const reduce = motion.matches
+  periods.forEach(button => { button.disabled = true })
+  try {
+    const response = await fetch('/api/projects?days=' + period + (reduce ? '&motion=reduce' : ''))
+    if (!response.ok) throw new Error(response.status)
+    const html = await response.text()
+    if (html !== previous) {
+      const expanded = projects.querySelector('details[open]')
+      projects.innerHTML = html
+      if (expanded) projects.querySelector('details')?.setAttribute('open', '')
+      previous = html
+    }
+    days = period
+    periods.forEach(button => button.setAttribute('aria-pressed', button.dataset.days === days))
+    const time = new Date(response.headers.get('X-Checked-At')).toLocaleTimeString()
+    checked.textContent = 'Checked ' + time + ' · Updates every minute'
+    checked.setAttribute('data-live', '')
+  } catch {
+    checked.removeAttribute('data-live')
+    checked.textContent = 'Showing saved activity · Retrying in a minute'
+  } finally {
+    periods.forEach(button => { button.disabled = false })
+    timer = setTimeout(refresh, reduce === motion.matches ? 60000 : 0)
+  }
+}
+periods.forEach(button => { button.onclick = () => refresh(button.dataset.days) })
+motion.addEventListener('change', () => {
+  if (!periods[0].disabled) refresh()
+})
+refresh()
+</script>
+</body>
+</html>

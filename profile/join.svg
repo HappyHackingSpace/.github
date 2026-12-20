@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="94" height="38" viewBox="0 0 94 38">
+  <rect width="94" height="38" rx="19" fill="#ffd82b"/>
+  <text x="13" y="24" fill="#0a0a0b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="15" font-weight="600">Join us</text>
+  <path d="M70 24l9-9m-9 0h9v9" fill="none" stroke="#0a0a0b" stroke-width="1.8"/>
+</svg>
