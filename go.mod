@@ -5,6 +5,8 @@ go 1.26.0
 require (
 	github.com/google/go-github/v73 v73.0.0
 	github.com/seamapi/go v0.6.1
+	github.com/yuin/goldmark v1.7.17
+	golang.org/x/image v0.36.0
 	golang.org/x/oauth2 v0.38.0
 )
 

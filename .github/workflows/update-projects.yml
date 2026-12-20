@@ -2,33 +2,48 @@ name: Update Projects
 
 on:
   schedule:
-    - cron: '0 0 * * *'
+    - cron: '7-57/10 * * * *'
+    - cron: '2 0 * * *'
   workflow_dispatch:
+
+concurrency:
+  group: update-projects
+  cancel-in-progress: false
 
 jobs:
   update-projects:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.24'
-      - name: Prepare Go module and install dependencies
-        run: |
-          if [ ! -f go.mod ]; then
-          go mod init tempmod
-          fi
-          go mod tidy
-      - name: Run update_projects.go
+          go-version-file: go.mod
+      - name: Set up Node for the oak renderer
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test profile generator
+        run: go test ./scripts
+      - name: Refresh projects and oak, including the contributor wall daily and on manual runs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BANNED_GITHUB_USERS: ${{ secrets.BANNED_GITHUB_USERS }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
-          go run scripts/update_projects.go
+          if [ "$SCHEDULE" = '7-57/10 * * * *' ]; then
+            go run ./scripts -projects-only
+          else
+            go run ./scripts
+          fi
       - name: Commit and push if changed
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add profile/README.md
-          git diff --cached --quiet || git commit -m 'chore: update projects section [auto]'
-          git push 
+          git add profile/README.md profile/header.svg profile/projects profile/contributors.jpg scripts/oak/events.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: update profile activity [auto]'
+            git push
+          fi

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="320">
+  <title>Happy Hacking Space rules, numbered 0 through 3</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 15px; fill: #b7b3ab }
+    .title { font-size: 18px; letter-spacing: -.45px; font-weight: 600; fill: #efe9dc }
+    .compact { display: none }
+    @media (max-width: 745px) {
+      .wide { display: none }
+      .compact { display: inline }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .heart { animation: float 4s -1.9s infinite }
+      .brick { animation: build 5s -2s infinite }
+      .ship { animation: carry 6s -3s infinite }
+      .sprout { animation: grow 6s -2.5s infinite }
+    }
+    @keyframes float { 0%,25% { opacity:0 } 45% { opacity:1 } 75%,100% { transform:translateY(-10px); opacity:0 } }
+    @keyframes build { 0%,18% { opacity:.1 } 28% { fill:#efe9dc } 37%,100% { opacity:1 } }
+    @keyframes carry { 0%,8% { transform:translateX(-55px); opacity:0 } 18%,74% { opacity:1 } 83%,100% { transform:translateX(4px); opacity:0 } }
+    @keyframes grow { 0%,15% { transform:translateY(12px); opacity:0 } 40%,90% { transform:translateY(0); opacity:1 } 100% { opacity:0 } }
+  </style>
+  <defs>
+    <g id="fox" shape-rendering="crispEdges">
+      <path fill="#ffd82b" d="M0 0h1v1h1v1h1v1h5V2h1V1h1V0h1v7h-1v1H9v1h2V7h1V6h1V5h2v4h-1v1h-1v1h-2v2h-1v-1H9v1H8v-2H5v2H4v-2H2v1H1v1H0v-2h1V8H0Z"/>
+      <path fill="#0a0a0b" d="M2 4h1v2H2zM8 4h1v2H8z"/>
+      <path fill="#efe9dc" d="M3 6h5v2H3zM14 8h1v1h-1zM13 9h1v1h-1z"/>
+      <path fill="#0a0a0b" d="M5 7h1v1H5z"/>
+    </g>
+    <path id="ground" d="M0 52.5H184" stroke="#2b2b2c"/>
+    <pattern id="stubble" width="21" height="16" patternUnits="userSpaceOnUse" y="36">
+      <path fill="#3c3c3e" d="M1 6h2v10H1zM8 2h2v14H8zM15 10h2v6h-2z"/>
+    </pattern>
+    <pattern id="wall" width="10" height="10" patternUnits="userSpaceOnUse" x="94" y="22">
+      <path fill="#303031" d="M0 0h8v8H0z"/>
+    </pattern>
+    <g id="field">
+      <use href="#ground"/>
+      <path fill="url(#stubble)" d="M0 36h60v16H0zM128 36h56v16h-56z"/>
+      <use href="#fox" transform="translate(66 13) scale(3)"/>
+      <g transform="translate(111 40)">
+        <path class="sprout" fill="#ffd82b" d="M4 4h2v8H4zM0 2h4v2H0zM6 0h4v2H6zM6 2h2v2H6z"/>
+      </g>
+    </g>
+    <g id="friends">
+      <use href="#ground"/>
+      <use href="#fox" transform="translate(52 13) scale(3)"/>
+      <use href="#fox" transform="translate(126 26) scale(-2 2)"/>
+      <path class="heart" d="M96 12h4v2h-4zM102 12h4v2h-4zM94 14h14v4H94zM96 18h10v2H96zM98 20h6v2h-6zM100 22h2v2h-2z" fill="#ffd82b"/>
+    </g>
+    <g id="build">
+      <use href="#ground"/>
+      <path d="M94 22h90v30H94z" fill="url(#wall)"/>
+      <rect class="brick" x="124" y="22" width="8" height="8" fill="#ffd82b"/>
+      <use href="#fox" transform="translate(45 13) scale(3)"/>
+    </g>
+    <g id="share">
+      <use href="#ground"/>
+      <use href="#fox" transform="translate(1 13) scale(3)"/>
+      <use href="#fox" transform="translate(183 26) scale(-2 2)"/>
+      <rect x="53" y="20" width="92" height="23" fill="#151516"/>
+      <path class="ship" fill="#efe9dc" d="M116 24h3v3h-3zM128 24h3v3h-3zM132 28h3v3h-3zM116 32h3v3h-3zM132 32h3v3h-3zM120 36h3v3h-3zM124 36h3v3h-3zM128 36h3v3h-3zM132 36h3v3h-3z"/>
+    </g>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <rect width="4.5" height="4.5" fill="#ffd82b"/>
+    </pattern>
+    <path id="n0" fill="url(#dots)" d="M10 0h5v5h-5zM5 5h5v5H5zM15 5h5v5h-5zM0 10h5v15H0zM20 10h5v15h-5zM5 25h5v5H5zM15 25h5v5h-5zM10 30h5v5h-5z"/>
+    <path id="n1" fill="url(#dots)" d="M10 0h5v30h10v5H0v-5h10zM5 5h5v5H5zM0 10h5v5H0z"/>
+    <path id="n2" fill="url(#dots)" d="M5 0h15v5H5zM0 5h5v5H0zM20 5h5v10h-5zM15 15h5v5h-5zM10 20h5v5h-5zM5 25h5v5H5zM0 30h25v5H0z"/>
+    <path id="n3" fill="url(#dots)" d="M0 0h25v5H0zM20 5h5v5h-5zM15 10h5v5h-5zM10 15h10v5H10zM20 20h5v10h-5zM0 25h5v5H0zM5 30h15v5H5z"/>
+  </defs>
+  <rect width="100%" height="100%" fill="#0a0a0b" rx="8"/>
+  <g class="wide">
+    <svg x="0%" width="25%" height="100%" viewBox="0 0 216 310">
+      <use href="#field" x="16" y="8"/>
+      <use href="#n0" x="16" y="82"/>
+      <text class="title" x="16" y="148">A life of pirêze can’t<tspan x="16" dy="23">be lived straight</tspan></text>
+      <text x="16" y="198">“Pirêze hayat doxrî<tspan x="16" dy="22">yaşanmaz.” Pirêze is the</tspan><tspan x="16" dy="22">stubble left in the field after</tspan><tspan x="16" dy="22">the harvest. In Amed it also</tspan><tspan x="16" dy="22">means a lie.</tspan></text>
+    </svg>
+    <svg x="25%" width="25%" height="100%" viewBox="0 0 216 310">
+      <use href="#friends" x="16" y="8"/>
+      <use href="#n1" x="16" y="82"/>
+      <text class="title" x="16" y="148">Be excellent to<tspan x="16" dy="23">each other</tspan></text>
+      <text x="16" y="198">Everything else rests on<tspan x="16" dy="22">this. Disagree on code,</tspan><tspan x="16" dy="22">never on people. Help the</tspan><tspan x="16" dy="22">newcomer the way</tspan><tspan x="16" dy="22">someone once helped you.</tspan></text>
+    </svg>
+    <svg x="50%" width="25%" height="100%" viewBox="0 0 216 310">
+      <use href="#build" x="16" y="8"/>
+      <use href="#n2" x="16" y="82"/>
+      <text class="title" x="16" y="148">Do-ocracy</text>
+      <text x="16" y="175">If you want something<tspan x="16" dy="22">done, do it. Nobody needs</tspan><tspan x="16" dy="22">permission to fix the broken</tspan><tspan x="16" dy="22">thing, start the project or</tspan><tspan x="16" dy="22">run the event. But</tspan><tspan x="16" dy="22">remember rule #1 while</tspan><tspan x="16" dy="22">you do.</tspan></text>
+    </svg>
+    <svg x="75%" width="25%" height="100%" viewBox="0 0 216 310">
+      <use href="#share" x="16" y="8"/>
+      <use href="#n3" x="16" y="82"/>
+      <text class="title" x="16" y="148">Knowing is owing</text>
+      <text x="16" y="175">What you know is not<tspan x="16" dy="22">yours to keep. Teach the</tspan><tspan x="16" dy="22">workshop, write the</tspan><tspan x="16" dy="22">README, answer the</tspan><tspan x="16" dy="22">question you once had.</tspan></text>
+    </svg>
+  </g>
+  <g class="compact">
+    <svg width="50%" height="50%" viewBox="0 0 208 168">
+      <use href="#field" x="12" y="5"/>
+      <use href="#n0" transform="translate(12 72) scale(.72)"/>
+      <text class="title" x="12" y="125">A life of pirêze can’t<tspan x="12" dy="22">be lived straight</tspan></text>
+    </svg>
+    <svg x="50%" width="50%" height="50%" viewBox="0 0 208 168">
+      <use href="#friends" x="12" y="5"/>
+      <use href="#n1" transform="translate(12 72) scale(.72)"/>
+      <text class="title" x="12" y="125">Be excellent to<tspan x="12" dy="22">each other</tspan></text>
+    </svg>
+    <svg y="50%" width="50%" height="50%" viewBox="0 0 208 168">
+      <use href="#build" x="12" y="5"/>
+      <use href="#n2" transform="translate(12 72) scale(.72)"/>
+      <text class="title" x="12" y="125">Do-ocracy</text>
+    </svg>
+    <svg x="50%" y="50%" width="50%" height="50%" viewBox="0 0 208 168">
+      <use href="#share" x="12" y="5"/>
+      <use href="#n3" transform="translate(12 72) scale(.72)"/>
+      <text class="title" x="12" y="125">Knowing is owing</text>
+    </svg>
+  </g>
+</svg>

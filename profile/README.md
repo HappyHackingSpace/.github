@@ -1,46 +1,214 @@
-# Happy Hacking Space
-<img width="1797" alt="image" src="https://github.com/user-attachments/assets/6421fde9-4a64-44ff-a103-8d472c2bdf60" />
+<!-- Original photograph: https://github.com/user-attachments/assets/6421fde9-4a64-44ff-a103-8d472c2bdf60 -->
+<a href="https://happyhacking.space/" title="Projects grow branches, merged pull requests add leaves, meetups grow roots, and workshops, talks and hackathons drop acorns."><img src="./header.svg" width="100%" alt="Happy hacking. The HHS fox explores an oak grown from the community’s projects and events." /></a>
 
-Welcome to a community of hackers. We’re artists, scientists, writers, engineers, students, tinkerers, lawyers, campers, farmers, filmmakers, educators, volunteers. We come from all walks of life. We make things. We help one another. 
+Welcome to a community of hackers. We’re artists, scientists, writers, engineers, students, tinkerers, lawyers, campers, farmers, filmmakers, educators, and volunteers. We come from all walks of life. We make things. We help one another.
 
-[Happy Hacking Space](https://happyhacking.space/) is a community that loves exploring boundaries with a playful spirit while crafting open source projects.
+**Happy Hacking Space** is a community-run hackerspace in Amed, Mesopotamia. We explore boundaries with a playful spirit, share what we learn, and build open source projects together.
 
-## Projects (Auto-Updated)
-We develop a diverse range of projects spanning cybersecurity, gaming, AI-powered tools, documentation, and purely fun experiments. While we have many ongoing projects, below are some of our most popular and actively maintained repositories.
+Bring a question or a half-built project to [HHS Weekly](https://happyhacking.space/events/hhs-weekly). We meet in person and online every Tuesday at 19:00 (UTC+3).
+
+<a href="https://join.happyhacking.space/"><img src="./join.svg" height="38" alt="Join the community on WhatsApp" /></a>&nbsp; <a href="https://happyhacking.space/events"><img src="./events.svg" height="38" alt="Upcoming events" /></a>&nbsp; <a href="https://happyhacking.space/visit"><img src="./visit.svg" height="38" alt="Plan your first visit" /></a>
+
+## What we’re building
+
 <!-- PROJECTS_START -->
-| Project | XP | Level | Badges | Last Commit | Stars | Forks | Open Issues |
-|---------|-------|-------|--------|-------------|-------|-------|-------------|
-| [Misko](https://github.com/HappyHackingSpace/Misko) | 1464 | 4 | 🚀 Active Development, 🛡️ Secure | 2026-10-08 | 3 | 0 | 23 |
-| [awesome-hackathon](https://github.com/HappyHackingSpace/awesome-hackathon) | 1093 | 4 | 🏆 Hot Project, 🛡️ Secure | 2026-10-08 | 95 | 21 | 11 |
-| [gakido](https://github.com/HappyHackingSpace/gakido) | 741 | 4 | 🚀 Active Development, 🛡️ Secure | 2026-10-03 | 24 | 1 | 12 |
-| [vt-templates](https://github.com/HappyHackingSpace/vt-templates) | 591 | 3 | 🚀 Active Development, 🛡️ Secure | 2026-10-09 | 7 | 1 | 42 |
-| [vt](https://github.com/HappyHackingSpace/vt) | 479 | 3 | 🛡️ Secure | 2026-10-04 | 43 | 9 | 18 |
-| [ai-tools](https://github.com/HappyHackingSpace/ai-tools) | 418 | 3 | 🚀 Active Development, 🛡️ Secure | 2026-10-08 | 11 | 10 | 1 |
-| [writings](https://github.com/HappyHackingSpace/writings) | 386 | 3 | 🚀 Active Development, 🛡️ Secure | 2026-10-08 | 7 | 0 | 12 |
-| [git-reads](https://github.com/HappyHackingSpace/git-reads) | 275 | 2 | 🚀 Active Development, 🛡️ Secure | 2026-10-08 | 4 | 1 | 15 |
-| [LevelUp](https://github.com/HappyHackingSpace/LevelUp) | 265 | 2 | 🚀 Active Development, 🛡️ Secure | 2026-10-08 | 9 | 5 | 25 |
-| [dit](https://github.com/HappyHackingSpace/dit) | 264 | 2 | 🚀 Active Development, 🧑‍💻 Welcoming Issues, 🛡️ Secure | 2026-10-08 | 17 | 4 | 13 |
 
+Our most active projects over the last 30 days. Each column shows one day of commits.
 
-[...and more projects](https://github.com/HappyHackingSpace?tab=repositories)<!-- PROJECTS_END -->
+<p>
+  <a href="https://github.com/HappyHackingSpace/vt" title="Vulnerable Target (VT) is a specialized tool designed for security professionals, researchers, and educators that creates intentionally vulnerable environments across multiple platforms."><img src="./projects/1.svg" width="100%" alt="vt · Go  ·  60 stars  ·  15 forks · 263 commits in 30 days" /></a>
+  <a href="https://github.com/HappyHackingSpace/newroz" title="newroz · C++  ·  1 star  ·  4 forks · 65 commits in 30 days"><img src="./projects/2.svg" width="100%" alt="newroz · C++  ·  1 star  ·  4 forks · 65 commits in 30 days" /></a>
+  <a href="https://github.com/HappyHackingSpace/Misko" title="Behavioral testing management system for laboratory mice."><img src="./projects/3.svg" width="100%" alt="Misko · Go  ·  6 stars  ·  4 forks · 18 commits in 30 days" /></a>
+  <a href="https://github.com/HappyHackingSpace/ai-tools" title="ai-tools · Python  ·  12 stars  ·  27 forks · 15 commits in 30 days"><img src="./projects/4.svg" width="100%" alt="ai-tools · Python  ·  12 stars  ·  27 forks · 15 commits in 30 days" /></a>
+  <a href="https://github.com/HappyHackingSpace/privacy-policy-analyzer" title="A command-line tool that automatically fetches, analyzes, and scores website privacy policies using AI to highlight strengths, risks, and recommendations."><img src="./projects/5.svg" width="100%" alt="privacy-policy-analyzer · Python  ·  6 stars  ·  3 forks · 13 commits in 30 days" /></a>
+</p>
 
-## Contributors (Auto-Updated)
+<details>
+<summary>Activity by repository</summary>
+
+Today is on the right. Each extra square marks a doubling in daily commits, up to five squares for 16 or more commits.
+
+The vt chart also includes vt-site and vt-templates.
+
+| Repository | Commits (30d) | Stars |
+| :--- | ---: | ---: |
+| [vt](https://github.com/HappyHackingSpace/vt) | 118 | 47 |
+| [vt-templates](https://github.com/HappyHackingSpace/vt-templates) | 91 | 9 |
+| [newroz](https://github.com/HappyHackingSpace/newroz) | 65 | 1 |
+| [vt-site](https://github.com/HappyHackingSpace/vt-site) | 54 | 4 |
+| [Misko](https://github.com/HappyHackingSpace/Misko) | 18 | 6 |
+| [ai-tools](https://github.com/HappyHackingSpace/ai-tools) | 15 | 12 |
+| [privacy-policy-analyzer](https://github.com/HappyHackingSpace/privacy-policy-analyzer) | 13 | 6 |
+| [awesome-hackathon](https://github.com/HappyHackingSpace/awesome-hackathon) | 10 | 100 |
+| [gakido](https://github.com/HappyHackingSpace/gakido) | 10 | 27 |
+| [writings](https://github.com/HappyHackingSpace/writings) | 10 | 7 |
+| [english-learning-resources](https://github.com/HappyHackingSpace/english-learning-resources) | 7 | 17 |
+| [funURL](https://github.com/HappyHackingSpace/funURL) | 6 | 6 |
+| [ai-security-arsenal](https://github.com/HappyHackingSpace/ai-security-arsenal) | 5 | 8 |
+| [git-reads](https://github.com/HappyHackingSpace/git-reads) | 5 | 4 |
+| [scorecard](https://github.com/HappyHackingSpace/scorecard) | 5 | 2 |
+| [hackdiyarbakir](https://github.com/HappyHackingSpace/hackdiyarbakir) | 4 | 2 |
+| [knowing-is-owing](https://github.com/HappyHackingSpace/knowing-is-owing) | 4 | 0 |
+| [gitbaz](https://github.com/HappyHackingSpace/gitbaz) | 3 | 4 |
+| [hacker-taboo-web](https://github.com/HappyHackingSpace/hacker-taboo-web) | 3 | 1 |
+| [mewo](https://github.com/HappyHackingSpace/mewo) | 3 | 4 |
+| [osmctl](https://github.com/HappyHackingSpace/osmctl) | 3 | 0 |
+| [sindoq](https://github.com/HappyHackingSpace/sindoq) | 3 | 10 |
+| [HackerTaboo](https://github.com/HappyHackingSpace/HackerTaboo) | 2 | 3 |
+| [LevelUp](https://github.com/HappyHackingSpace/LevelUp) | 2 | 9 |
+| [do-ocracy](https://github.com/HappyHackingSpace/do-ocracy) | 2 | 2 |
+| [jev](https://github.com/HappyHackingSpace/jev) | 2 | 0 |
+| [AI-Research-Writers-Tool](https://github.com/HappyHackingSpace/AI-Research-Writers-Tool) | 1 | 2 |
+| [CommunityHub](https://github.com/HappyHackingSpace/CommunityHub) | 1 | 3 |
+| [Kurdish-Dataset](https://github.com/HappyHackingSpace/Kurdish-Dataset) | 1 | 6 |
+| [actions](https://github.com/HappyHackingSpace/actions) | 1 | 0 |
+| [awesome-kurdish](https://github.com/HappyHackingSpace/awesome-kurdish) | 1 | 3 |
+| [be-excellent-to-each-other](https://github.com/HappyHackingSpace/be-excellent-to-each-other) | 1 | 3 |
+| [communityhub-backend](https://github.com/HappyHackingSpace/communityhub-backend) | 1 | 0 |
+| [course-materials](https://github.com/HappyHackingSpace/course-materials) | 1 | 2 |
+| [dit](https://github.com/HappyHackingSpace/dit) | 1 | 19 |
+| [githubmon](https://github.com/HappyHackingSpace/githubmon) | 1 | 7 |
+| [hush](https://github.com/HappyHackingSpace/hush) | 1 | 4 |
+| [pulse-url](https://github.com/HappyHackingSpace/pulse-url) | 1 | 1 |
+| [skills](https://github.com/HappyHackingSpace/skills) | 1 | 6 |
+| [sql-translator-llama3](https://github.com/HappyHackingSpace/sql-translator-llama3) | 1 | 3 |
+| [witness](https://github.com/HappyHackingSpace/witness) | 1 | 7 |
+
+</details>
+
+<details>
+<summary>Last 7 days</summary>
+
+<p>
+  <a href="https://github.com/HappyHackingSpace/vt" title="Vulnerable Target (VT) is a specialized tool designed for security professionals, researchers, and educators that creates intentionally vulnerable environments across multiple platforms."><img src="./projects/week-1.svg" width="100%" alt="vt · Go  ·  60 stars  ·  15 forks · 236 commits in 7 days" /></a>
+  <a href="https://github.com/HappyHackingSpace/newroz" title="newroz · C++  ·  1 star  ·  4 forks · 65 commits in 7 days"><img src="./projects/week-2.svg" width="100%" alt="newroz · C++  ·  1 star  ·  4 forks · 65 commits in 7 days" /></a>
+  <a href="https://github.com/HappyHackingSpace/privacy-policy-analyzer" title="A command-line tool that automatically fetches, analyzes, and scores website privacy policies using AI to highlight strengths, risks, and recommendations."><img src="./projects/week-3.svg" width="100%" alt="privacy-policy-analyzer · Python  ·  6 stars  ·  3 forks · 13 commits in 7 days" /></a>
+  <a href="https://github.com/HappyHackingSpace/gakido" title="gakido (餓鬼道) - the hungry ghost"><img src="./projects/week-4.svg" width="100%" alt="gakido · Python  ·  27 stars  ·  2 forks · 10 commits in 7 days" /></a>
+  <a href="https://github.com/HappyHackingSpace/ai-tools" title="ai-tools · Python  ·  12 stars  ·  27 forks · 7 commits in 7 days"><img src="./projects/week-5.svg" width="100%" alt="ai-tools · Python  ·  12 stars  ·  27 forks · 7 commits in 7 days" /></a>
+</p>
+
+<details>
+<summary>Activity by repository</summary>
+
+Today is on the right. Each extra square marks a doubling in daily commits, up to five squares for 16 or more commits.
+
+The vt chart also includes vt-site and vt-templates.
+
+| Repository | Commits (7d) | Stars |
+| :--- | ---: | ---: |
+| [vt](https://github.com/HappyHackingSpace/vt) | 115 | 47 |
+| [vt-templates](https://github.com/HappyHackingSpace/vt-templates) | 67 | 9 |
+| [newroz](https://github.com/HappyHackingSpace/newroz) | 65 | 1 |
+| [vt-site](https://github.com/HappyHackingSpace/vt-site) | 54 | 4 |
+| [privacy-policy-analyzer](https://github.com/HappyHackingSpace/privacy-policy-analyzer) | 13 | 6 |
+| [gakido](https://github.com/HappyHackingSpace/gakido) | 10 | 27 |
+| [ai-tools](https://github.com/HappyHackingSpace/ai-tools) | 7 | 12 |
+| [awesome-hackathon](https://github.com/HappyHackingSpace/awesome-hackathon) | 7 | 100 |
+| [funURL](https://github.com/HappyHackingSpace/funURL) | 6 | 6 |
+| [Misko](https://github.com/HappyHackingSpace/Misko) | 5 | 6 |
+| [knowing-is-owing](https://github.com/HappyHackingSpace/knowing-is-owing) | 4 | 0 |
+| [writings](https://github.com/HappyHackingSpace/writings) | 4 | 7 |
+| [git-reads](https://github.com/HappyHackingSpace/git-reads) | 3 | 4 |
+| [gitbaz](https://github.com/HappyHackingSpace/gitbaz) | 3 | 4 |
+| [osmctl](https://github.com/HappyHackingSpace/osmctl) | 3 | 0 |
+| [sindoq](https://github.com/HappyHackingSpace/sindoq) | 3 | 10 |
+| [HackerTaboo](https://github.com/HappyHackingSpace/HackerTaboo) | 2 | 3 |
+| [LevelUp](https://github.com/HappyHackingSpace/LevelUp) | 2 | 9 |
+| [ai-security-arsenal](https://github.com/HappyHackingSpace/ai-security-arsenal) | 2 | 8 |
+| [hackdiyarbakir](https://github.com/HappyHackingSpace/hackdiyarbakir) | 2 | 2 |
+| [hacker-taboo-web](https://github.com/HappyHackingSpace/hacker-taboo-web) | 2 | 1 |
+| [jev](https://github.com/HappyHackingSpace/jev) | 2 | 0 |
+| [mewo](https://github.com/HappyHackingSpace/mewo) | 2 | 4 |
+| [scorecard](https://github.com/HappyHackingSpace/scorecard) | 2 | 2 |
+| [AI-Research-Writers-Tool](https://github.com/HappyHackingSpace/AI-Research-Writers-Tool) | 1 | 2 |
+| [CommunityHub](https://github.com/HappyHackingSpace/CommunityHub) | 1 | 3 |
+| [Kurdish-Dataset](https://github.com/HappyHackingSpace/Kurdish-Dataset) | 1 | 6 |
+| [actions](https://github.com/HappyHackingSpace/actions) | 1 | 0 |
+| [awesome-kurdish](https://github.com/HappyHackingSpace/awesome-kurdish) | 1 | 3 |
+| [be-excellent-to-each-other](https://github.com/HappyHackingSpace/be-excellent-to-each-other) | 1 | 3 |
+| [communityhub-backend](https://github.com/HappyHackingSpace/communityhub-backend) | 1 | 0 |
+| [course-materials](https://github.com/HappyHackingSpace/course-materials) | 1 | 2 |
+| [dit](https://github.com/HappyHackingSpace/dit) | 1 | 19 |
+| [do-ocracy](https://github.com/HappyHackingSpace/do-ocracy) | 1 | 2 |
+| [english-learning-resources](https://github.com/HappyHackingSpace/english-learning-resources) | 1 | 17 |
+| [githubmon](https://github.com/HappyHackingSpace/githubmon) | 1 | 7 |
+| [hush](https://github.com/HappyHackingSpace/hush) | 1 | 4 |
+| [pulse-url](https://github.com/HappyHackingSpace/pulse-url) | 1 | 1 |
+| [skills](https://github.com/HappyHackingSpace/skills) | 1 | 6 |
+| [sql-translator-llama3](https://github.com/HappyHackingSpace/sql-translator-llama3) | 1 | 3 |
+| [witness](https://github.com/HappyHackingSpace/witness) | 1 | 7 |
+
+</details>
+
+</details>
+
+<!-- PROJECTS_END -->
+
+[Browse all repositories](https://github.com/orgs/HappyHackingSpace/repositories) &nbsp;·&nbsp; [Find an open issue](https://github.com/issues?q=org%3AHappyHackingSpace+is%3Apublic+is%3Aissue+is%3Aopen+no%3Aassignee)
+
+## People behind the projects
+
 <!-- CONTRIBUTORS_START -->
-| Contributor | XP | Level | Badges | Commits | Issues | PRs |
-|-------------|-------|-------|--------|---------|--------|---------|
-| [dogancanbakir](https://github.com/dogancanbakir) | 382 | 3 | 🏆 Top Committer, 🔀 PR Hero, 🐛 Issue Opener | 38 | 39 | 38 |
-| [recepkizilarslan](https://github.com/recepkizilarslan) | 331 | 3 | 🔀 PR Hero, 🐛 Issue Opener | 34 | 28 | 35 |
-| [ahsentekd](https://github.com/ahsentekd) | 221 | 2 | 🏆 Top Committer, 🔀 PR Hero, 🐛 Issue Opener | 38 | 2 | 9 |
-| [ibrahimkizilarslan](https://github.com/ibrahimkizilarslan) | 130 | 2 | 🔀 PR Hero, 🐛 Issue Opener | 19 | 1 | 11 |
-| [arseneHuot](https://github.com/arseneHuot) | 16 | 1 | 🔀 PR Hero | 2 | 0 | 2 |
-| [recepgunes1](https://github.com/recepgunes1) | 15 | 1 | - | 3 | 0 | 0 |
-| [MBK-fr](https://github.com/MBK-fr) | 13 | 1 | 🔀 PR Hero | 2 | 0 | 1 |
-| [marcemile](https://github.com/marcemile) | 8 | 1 | 🔀 PR Hero | 1 | 0 | 1 |
-| [andsnw](https://github.com/andsnw) | 8 | 1 | 🔀 PR Hero | 1 | 0 | 1 |
-| [InsightFactoryAPP](https://github.com/InsightFactoryAPP) | 8 | 1 | 🔀 PR Hero | 1 | 0 | 1 |
 
+<a href="https://happyhacking.space/team#community"><img src="./contributors.jpg" width="100%" alt="The yellow HHS smiley surrounded by contributor avatars" /></a>
 
-[...and more contributors](https://github.com/orgs/HappyHackingSpace/people)<!-- CONTRIBUTORS_END -->
+[Meet all 227 contributors](https://happyhacking.space/team#community) from across our public projects.
 
-## Contact Us / Follow Us / Become Member
-Become a part of this movement by joining us [here](https://happyhacking.space/contact)
+<details>
+<summary>41 contributors in the last 30 days</summary>
+
+Counts include commits, issues opened and pull requests updated in public projects.
+
+| Contributor | Activity |
+| :--- | :--- |
+| [omarkurt](https://github.com/omarkurt) | 194 commits · 101 issues · 86 PRs |
+| [dogancanbakir](https://github.com/dogancanbakir) | 63 commits · 92 issues · 163 PRs |
+| [yakupturhan0](https://github.com/yakupturhan0) | 43 commits · 112 issues · 11 PRs |
+| [Atacanow](https://github.com/Atacanow) | 15 commits · 5 PRs |
+| [mirackayikci](https://github.com/mirackayikci) | 4 commits · 1 issue · 2 PRs |
+| [ibrahimkizilarslan](https://github.com/ibrahimkizilarslan) | 2 commits · 2 PRs |
+| [zColdWater](https://github.com/zColdWater) | 2 commits · 1 PR |
+| [LanternW](https://github.com/LanternW) | 1 commit · 2 PRs |
+| [pushkarsingh32](https://github.com/pushkarsingh32) | 1 commit · 2 PRs |
+| [garmoths](https://github.com/garmoths) | 3 PRs |
+| [ZhangcanDing](https://github.com/ZhangcanDing) | 1 commit · 1 PR |
+| [arseneHuot](https://github.com/arseneHuot) | 1 commit · 1 PR |
+| [blowxian](https://github.com/blowxian) | 1 commit · 1 PR |
+| [cahthuranag](https://github.com/cahthuranag) | 1 commit · 1 PR |
+| [delilzagros](https://github.com/delilzagros) | 1 commit · 1 PR |
+| [easedai](https://github.com/easedai) | 1 commit · 1 PR |
+| [fredabila](https://github.com/fredabila) | 1 commit · 1 PR |
+| [httpsbao](https://github.com/httpsbao) | 1 commit · 1 PR |
+| [junhat6](https://github.com/junhat6) | 1 commit · 1 PR |
+| [lapaasindia](https://github.com/lapaasindia) | 1 commit · 1 PR |
+| [pacocartones](https://github.com/pacocartones) | 1 commit · 1 PR |
+| [simon-vasconcelos-lee](https://github.com/simon-vasconcelos-lee) | 1 commit · 1 PR |
+| [runshouse](https://github.com/runshouse) | 2 PRs |
+| [Bawer210](https://github.com/Bawer210) | 1 PR |
+| [JerryLiang](https://github.com/JerryLiang) | 1 PR |
+| [KishSiva](https://github.com/KishSiva) | 1 PR |
+| [SatriaBagusNurhadianto](https://github.com/SatriaBagusNurhadianto) | 1 PR |
+| [Teralabsx](https://github.com/Teralabsx) | 1 PR |
+| [VladyslavBabiy](https://github.com/VladyslavBabiy) | 1 PR |
+| [faizalmy](https://github.com/faizalmy) | 1 PR |
+| [infinblock-user](https://github.com/infinblock-user) | 1 PR |
+| [itsloukman](https://github.com/itsloukman) | 1 PR |
+| [jay23606](https://github.com/jay23606) | 1 PR |
+| [kommaks-i](https://github.com/kommaks-i) | 1 PR |
+| [pluginmd](https://github.com/pluginmd) | 1 PR |
+| [pragyaonherlaptop](https://github.com/pragyaonherlaptop) | 1 PR |
+| [serhii-baraniuk](https://github.com/serhii-baraniuk) | 1 PR |
+| [soler-yang](https://github.com/soler-yang) | 1 PR |
+| [theguysaccount](https://github.com/theguysaccount) | 1 PR |
+| [defneates2121-cell](https://github.com/defneates2121-cell) | 1 issue |
+| [uda-eth](https://github.com/uda-eth) | 1 issue |
+
+</details>
+
+<!-- CONTRIBUTORS_END -->
+
+## Our rules
+
+<a href="https://happyhacking.space/rules"><img src="./rules.svg" width="100%" height="320" alt="Rule 0. A life of pirêze can’t be lived straight. Rule 1. Be excellent to each other. Rule 2. Do-ocracy. Rule 3. Knowing is owing." /></a>
+
+<a href="https://happyhacking.space/events/open-source-fridays"><img src="./fridays.svg" width="100%" alt="Open Source Fridays · Pick an issue and work on it together on Discord, every Friday at 21:00 (UTC+3)." /></a>

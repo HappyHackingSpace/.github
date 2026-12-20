@@ -1,10 +1,13 @@
 package main
 
 import (
-	context "context"
+	"context"
+	"encoding/json"
+	"flag"
 	"fmt"
+	"log"
 	"os"
-	"regexp"
+	"path/filepath"
 	"slices"
 	"sort"
 	"strings"
@@ -14,43 +17,29 @@ import (
 	"golang.org/x/oauth2"
 )
 
-type RepoStats struct {
-	Name            string
-	URL             string
-	Stars           int
-	Forks           int
-	OpenIssues      int
-	GoodFirstIssues int
-	SecurityIssues  int
-	RecentCommits   int
-	LastCommit      string
-}
-
-type GhProjects struct {
-	RepoStats
-	XP     int
-	Level  int
-	Badges []string
-}
-
-type ContributorStats struct {
-	Login      string
-	ProfileURL string
-	AvatarURL  string
-	Commits    int
-	Issues     int
-	PRs        int
-	XP         int
-	Level      int
-	Badges     []string
-}
+const org = "HappyHackingSpace"
 
 var (
 	excludedProjects     = []string{".github", "CTFd", "site", "assets", "theme", "events", "banner", "workshops-cards", "workshops"}
-	excludedContributors = []string{"dependabot[bot]", "claude", "coderabbitai","actions-user","github-actions[bot]","gitbutler-client"}
+	excludedContributors = []string{"claude", "coderabbitai", "actions-user", "gitbutler-client", "copilot", "web-flow", "dependabot", "renovate"}
 )
 
-func fetchOrgRepos(client *gh.Client, ctx context.Context, org string) ([]*gh.Repository, error) {
+type RepoStats struct {
+	Name, URL, Description, Language string
+	Stars, Forks, RecentCommits      int
+	Daily                            [30]int
+}
+
+type ContributorStats struct {
+	Login, ProfileURL    string
+	Commits, Issues, PRs int
+}
+
+func (c ContributorStats) score() int {
+	return c.Commits*5 + c.Issues*2 + c.PRs*3
+}
+
+func fetchOrgRepos(client *gh.Client, ctx context.Context) ([]*gh.Repository, error) {
 	var allRepos []*gh.Repository
 	opt := &gh.RepositoryListByOrgOptions{Type: "public", ListOptions: gh.ListOptions{PerPage: 100}}
 	for {
@@ -58,397 +47,295 @@ func fetchOrgRepos(client *gh.Client, ctx context.Context, org string) ([]*gh.Re
 		if err != nil {
 			return nil, err
 		}
-
-		// Filter out archived repositories
 		for _, repo := range repos {
-			if !repo.GetArchived() {
+			if !repo.GetPrivate() && !repo.GetFork() && !strings.HasPrefix(repo.GetName(), ".") {
 				allRepos = append(allRepos, repo)
 			}
 		}
-
 		if resp.NextPage == 0 {
-			break
+			return allRepos, nil
 		}
 		opt.Page = resp.NextPage
 	}
-	return allRepos, nil
 }
 
-func fetchRepoStats(client *gh.Client, ctx context.Context, org string, repo *gh.Repository) (RepoStats, error) {
-	name := repo.GetName()
-	url := repo.GetHTMLURL()
-	stars := repo.GetStargazersCount()
-	forks := repo.GetForksCount()
-	openIssues := repo.GetOpenIssuesCount()
+type contributors map[string]*ContributorStats
 
-	goodFirstIssues := 0
-	issueOpt := &gh.IssueListByRepoOptions{
-		State:       "open",
-		Labels:      []string{"good first issue"},
-		ListOptions: gh.ListOptions{PerPage: 100},
+func excluded(login string) bool {
+	return login == "" || strings.HasSuffix(login, "[bot]") || slices.Contains(excludedContributors, login)
+}
+
+func (people contributors) lookup(user *gh.User) *ContributorStats {
+	login := user.GetLogin()
+	key := strings.ToLower(login)
+	if user.GetType() == "Bot" || excluded(key) {
+		return nil
 	}
-	for {
-		issues, resp, err := client.Issues.ListByRepo(ctx, org, name, issueOpt)
-		if err != nil {
-			return RepoStats{}, err
+	if people[key] == nil {
+		people[key] = &ContributorStats{
+			Login: login, ProfileURL: user.GetHTMLURL(),
 		}
-		goodFirstIssues += len(issues)
+	}
+	return people[key]
+}
+
+func repoStats(repo *gh.Repository) RepoStats {
+	return RepoStats{
+		Name: repo.GetName(), URL: repo.GetHTMLURL(), Stars: repo.GetStargazersCount(), Forks: repo.GetForksCount(),
+		Language: repo.GetLanguage(), Description: repo.GetDescription(),
+	}
+}
+
+func fetchCommits(client *gh.Client, ctx context.Context, repo *gh.Repository, since time.Time, people contributors) (RepoStats, error) {
+	stats := repoStats(repo)
+	// Count the repository and its contributors from the same set of commits.
+	commitsOpt := &gh.CommitsListOptions{Since: since, ListOptions: gh.ListOptions{PerPage: 100}}
+	for {
+		commits, resp, err := client.Repositories.ListCommits(ctx, org, stats.Name, commitsOpt)
+		if err != nil {
+			if resp != nil && resp.StatusCode == 409 && repo.GetSize() == 0 {
+				break // Empty repository.
+			}
+			return stats, err
+		}
+		for _, commit := range commits {
+			when := commit.GetCommit().GetCommitter().GetDate()
+			day := int(when.Sub(since) / (24 * time.Hour))
+			if when.Before(since) || day >= len(stats.Daily) {
+				continue
+			}
+			stats.RecentCommits++
+			stats.Daily[day]++
+			if people == nil {
+				continue
+			}
+			if c := people.lookup(commit.Author); c != nil {
+				c.Commits++
+			}
+		}
+		if resp.NextPage == 0 {
+			break
+		}
+		commitsOpt.Page = resp.NextPage
+	}
+
+	return stats, nil
+}
+
+func fetchIssues(client *gh.Client, ctx context.Context, name string, since time.Time, people contributors) error {
+	// GitHub's issues endpoint also returns PRs. As before, count new issues
+	// and PRs updated during the window, including those opened earlier.
+	issueOpt := &gh.IssueListByRepoOptions{State: "all", Since: since, ListOptions: gh.ListOptions{PerPage: 100}}
+	for {
+		items, resp, err := client.Issues.ListByRepo(ctx, org, name, issueOpt)
+		if err != nil {
+			return err
+		}
+		for _, item := range items {
+			if !item.IsPullRequest() && item.GetCreatedAt().Before(since) {
+				continue
+			}
+			if c := people.lookup(item.User); c != nil {
+				if item.IsPullRequest() {
+					c.PRs++
+				} else {
+					c.Issues++
+				}
+			}
+		}
 		if resp.NextPage == 0 {
 			break
 		}
 		issueOpt.ListOptions.Page = resp.NextPage
 	}
-
-	securityIssues := 0
-	secOpt := &gh.IssueListByRepoOptions{
-		State:       "open",
-		Labels:      []string{"security"},
-		ListOptions: gh.ListOptions{PerPage: 100},
-	}
-	for {
-		issues, resp, err := client.Issues.ListByRepo(ctx, org, name, secOpt)
-		if err != nil {
-			return RepoStats{}, err
-		}
-		securityIssues += len(issues)
-		if resp.NextPage == 0 {
-			break
-		}
-		secOpt.ListOptions.Page = resp.NextPage
-	}
-
-	since := time.Now().AddDate(0, 0, -30)
-	commitOpt := &gh.CommitsListOptions{
-		Since:       since,
-		ListOptions: gh.ListOptions{PerPage: 100},
-	}
-	recentCommits := 0
-	var lastCommit string = "N/A"
-	for {
-		commits, resp, err := client.Repositories.ListCommits(ctx, org, name, commitOpt)
-		if err != nil {
-			return RepoStats{}, err
-		}
-		recentCommits += len(commits)
-		if len(commits) > 0 && lastCommit == "N/A" {
-			lastCommit = commits[0].GetCommit().GetAuthor().GetDate().Format(time.RFC3339)
-		}
-		if resp.NextPage == 0 {
-			break
-		}
-		commitOpt.Page = resp.NextPage
-	}
-
-	return RepoStats{
-		Name:            name,
-		URL:             url,
-		Stars:           stars,
-		Forks:           forks,
-		OpenIssues:      openIssues,
-		GoodFirstIssues: goodFirstIssues,
-		SecurityIssues:  securityIssues,
-		RecentCommits:   recentCommits,
-		LastCommit:      lastCommit,
-	}, nil
+	return nil
 }
 
-func calcXP(stats RepoStats) int {
-	return stats.Stars*10 + stats.Forks*5 + stats.RecentCommits*20 - stats.OpenIssues*2
+func (c ContributorStats) activity() string {
+	var parts []string
+	add := func(n int, noun string) {
+		if n == 0 {
+			return
+		}
+		if n != 1 {
+			noun += "s"
+		}
+		parts = append(parts, fmt.Sprintf("%d %s", n, noun))
+	}
+	add(c.Commits, "commit")
+	add(c.Issues, "issue")
+	add(c.PRs, "PR")
+	return strings.Join(parts, " · ")
 }
 
-func calcLevel(xp int) int {
-	switch {
-	case xp < 100:
-		return 1
-	case xp < 300:
-		return 2
-	case xp < 700:
-		return 3
-	case xp < 1500:
-		return 4
-	default:
-		return 5
+func formatContributorsMarkdown(people contributors) string {
+	var list []*ContributorStats
+	for _, c := range people {
+		list = append(list, c)
 	}
-}
+	sort.Slice(list, func(i, j int) bool {
+		if list[i].score() == list[j].score() {
+			return list[i].Login < list[j].Login
+		}
+		return list[i].score() > list[j].score()
+	})
 
-func assignBadges(stats RepoStats, mostStars int) []string {
-	badges := []string{}
-	if stats.Stars == mostStars {
-		badges = append(badges, "🏆 Hot Project")
-	}
-	if stats.RecentCommits >= 5 {
-		badges = append(badges, "🚀 Active Development")
-	}
-	if stats.GoodFirstIssues > 0 {
-		badges = append(badges, "🧑‍💻 Welcoming Issues")
-	}
-	if stats.SecurityIssues == 0 {
-		badges = append(badges, "🛡️ Secure")
-	}
-	return badges
-}
-
-func formatMarkdown(repos []GhProjects) string {
 	var b strings.Builder
-
-	b.WriteString("| Project | XP | Level | Badges | Last Commit | Stars | Forks | Open Issues |\n")
-	b.WriteString("|---------|-------|-------|--------|-------------|-------|-------|-------------|\n")
-
-	for _, r := range repos {
-		badges := strings.Join(r.Badges, ", ")
-		if badges == "" {
-			badges = "-"
-		}
-
-		// Format last commit date to be more readable
-		lastCommit := r.LastCommit
-		if lastCommit != "N/A" {
-			if t, err := time.Parse(time.RFC3339, lastCommit); err == nil {
-				lastCommit = t.Format("2006-01-02")
-			}
-		}
-
-		b.WriteString(fmt.Sprintf("| [%s](%s) | %d | %d | %s | %s | %d | %d | %d |\n",
-			r.Name, r.URL, r.XP, r.Level, badges, lastCommit, r.Stars, r.Forks, r.OpenIssues))
+	label := "contributors"
+	if len(list) == 1 {
+		label = "contributor"
 	}
-
+	fmt.Fprintf(&b, "<details>\n<summary>%d %s in the last 30 days</summary>\n\n", len(list), label)
+	b.WriteString("Counts include commits, issues opened and pull requests updated in public projects.\n\n")
+	b.WriteString("| Contributor | Activity |\n| :--- | :--- |\n")
+	for _, c := range list {
+		fmt.Fprintf(&b, "| [%s](%s) | %s |\n", c.Login, c.ProfileURL, c.activity())
+	}
+	b.WriteString("\n</details>\n")
 	return b.String()
 }
 
-func fetchContributors(client *gh.Client, ctx context.Context, org string, repos []*gh.Repository) []ContributorStats {
-	contribMap := map[string]*ContributorStats{}
-	since := time.Now().AddDate(0, 0, -30)
+func replaceSection(readme, name, content string) (string, error) {
+	start, end := "<!-- "+name+"_START -->", "<!-- "+name+"_END -->"
+	before, rest, foundStart := strings.Cut(readme, start)
+	_, after, foundEnd := strings.Cut(rest, end)
+	if !foundStart || !foundEnd {
+		return "", fmt.Errorf("missing %s section markers", name)
+	}
+	return before + start + "\n\n" + content + "\n" + end + after, nil
+}
 
+// The wall covers the history of public projects, including retired ones.
+// Activity covers the last 30 calendar days in Amed.
+type snapshot struct {
+	Projects []RepoStats
+	Oak      []byte
+	People   contributors
+	Faces    map[string]int64
+}
+
+func startOfWindow(now time.Time) time.Time {
+	local := now.In(time.FixedZone("Amed", 3*3600))
+	return time.Date(local.Year(), local.Month(), local.Day()-29, 0, 0, 0, 0, local.Location()).UTC()
+}
+
+func collect(ctx context.Context, client *gh.Client, now time.Time) (snapshot, error) {
+	data := snapshot{People: contributors{}, Faces: map[string]int64{}}
+	repos, err := fetchOrgRepos(client, ctx)
+	if err != nil {
+		return data, err
+	}
+	since := startOfWindow(now)
 	for _, repo := range repos {
-		if slices.Contains(excludedProjects, repo.GetName()) || repo.GetArchived() {
+		if err := fetchFaces(ctx, client, repo.GetName(), data.Faces); err != nil {
+			return data, fmt.Errorf("contributors for %s: %w", repo.GetName(), err)
+		}
+		if repo.GetArchived() || slices.Contains(excludedProjects, repo.GetName()) {
 			continue
 		}
-
-		commitOpt := &gh.CommitsListOptions{
-			Since:       since,
-			ListOptions: gh.ListOptions{PerPage: 100},
+		stats, err := fetchCommits(client, ctx, repo, since, data.People)
+		if err != nil {
+			return data, fmt.Errorf("fetching %s: %w", repo.GetName(), err)
 		}
-		for {
-			commits, resp, err := client.Repositories.ListCommits(ctx, org, repo.GetName(), commitOpt)
-			if err != nil {
-				break
-			}
-			for _, c := range commits {
-				if c.Author == nil {
-					continue
-				}
-				commitDate := c.GetCommit().GetAuthor().GetDate()
-				if commitDate.Before(since) {
-					continue
-				}
-				login := c.Author.GetLogin()
-				if login == "" || slices.Contains(excludedContributors, login) {
-					continue
-				}
-				if _, ok := contribMap[login]; !ok {
-					contribMap[login] = &ContributorStats{
-						Login:      login,
-						ProfileURL: c.Author.GetHTMLURL(),
-						AvatarURL:  c.Author.GetAvatarURL(),
-					}
-				}
-				contribMap[login].Commits++
-			}
-			if resp.NextPage == 0 {
-				break
-			}
-			commitOpt.Page = resp.NextPage
+		if err := fetchIssues(client, ctx, repo.GetName(), since, data.People); err != nil {
+			return data, fmt.Errorf("issues for %s: %w", repo.GetName(), err)
 		}
-
-		issueOpt := &gh.IssueListByRepoOptions{
-			State:       "all",
-			ListOptions: gh.ListOptions{PerPage: 100},
-		}
-		for {
-			issues, resp, err := client.Issues.ListByRepo(ctx, org, repo.GetName(), issueOpt)
-			if err != nil {
-				break
-			}
-			for _, issue := range issues {
-				if issue.User == nil || issue.PullRequestLinks != nil {
-					continue // skip PRs here
-				}
-				if issue.GetCreatedAt().Before(since) {
-					continue
-				}
-				login := issue.User.GetLogin()
-				if login == "" || slices.Contains(excludedContributors, login) {
-					continue
-				}
-				if _, ok := contribMap[login]; !ok {
-					contribMap[login] = &ContributorStats{
-						Login:      login,
-						ProfileURL: issue.User.GetHTMLURL(),
-						AvatarURL:  issue.User.GetAvatarURL(),
-					}
-				}
-				contribMap[login].Issues++
-			}
-			if resp.NextPage == 0 {
-				break
-			}
-			issueOpt.ListOptions.Page = resp.NextPage
-		}
-
-		prOpt := &gh.PullRequestListOptions{
-			State:       "all",
-			Sort:        "updated",
-			Direction:   "desc",
-			ListOptions: gh.ListOptions{PerPage: 100},
-		}
-		for {
-			prs, resp, err := client.PullRequests.List(ctx, org, repo.GetName(), prOpt)
-			if err != nil {
-				break
-			}
-			shouldBreak := false
-			for _, pr := range prs {
-				if pr.User == nil {
-					continue
-				}
-				if pr.GetUpdatedAt().Before(since) {
-					shouldBreak = true
-					break
-				}
-				login := pr.User.GetLogin()
-				if login == "" || slices.Contains(excludedContributors, login) {
-					continue
-				}
-				if _, ok := contribMap[login]; !ok {
-					contribMap[login] = &ContributorStats{
-						Login:      login,
-						ProfileURL: pr.User.GetHTMLURL(),
-						AvatarURL:  pr.User.GetAvatarURL(),
-					}
-				}
-				contribMap[login].PRs++
-			}
-			if shouldBreak || resp.NextPage == 0 {
-				break
-			}
-			prOpt.Page = resp.NextPage
-		}
+		data.Projects = append(data.Projects, stats)
 	}
-
-	var contribs []ContributorStats
-	mostCommits := 0
-	for _, c := range contribMap {
-		if c.Commits == 0 && c.Issues == 0 && c.PRs == 0 {
-			continue
-		}
-		c.XP = c.Commits*5 + c.Issues*2 + c.PRs*3
-		c.Level = calcLevel(c.XP)
-		if c.Commits > mostCommits {
-			mostCommits = c.Commits
-		}
-		contribs = append(contribs, *c)
+	for _, login := range strings.Split(os.Getenv("BANNED_GITHUB_USERS"), ",") {
+		key := strings.ToLower(strings.TrimSpace(login))
+		delete(data.People, key)
+		delete(data.Faces, key)
 	}
-	for i := range contribs {
-		badges := []string{}
-		if contribs[i].Commits == mostCommits && mostCommits > 0 {
-			badges = append(badges, "🏆 Top Committer")
-		}
-		if contribs[i].PRs > 0 {
-			badges = append(badges, "🔀 PR Hero")
-		}
-		if contribs[i].Issues > 0 {
-			badges = append(badges, "🐛 Issue Opener")
-		}
-		contribs[i].Badges = badges
-	}
-	sort.Slice(contribs, func(i, j int) bool { return contribs[i].XP > contribs[j].XP })
-	return contribs
-}
-
-func formatContributorsMarkdown(contribs []ContributorStats) string {
-	var b strings.Builder
-
-	b.WriteString("| Contributor | XP | Level | Badges | Commits | Issues | PRs |\n")
-	b.WriteString("|-------------|-------|-------|--------|---------|--------|---------|\n")
-
-	for _, c := range contribs {
-		badges := strings.Join(c.Badges, ", ")
-		if badges == "" {
-			badges = "-"
-		}
-
-		b.WriteString(fmt.Sprintf("| [%s](%s) | %d | %d | %s | %d | %d | %d |\n",
-			c.Login, c.ProfileURL, c.XP, c.Level, badges, c.Commits, c.Issues, c.PRs))
-	}
-
-	return b.String()
+	return data, nil
 }
 
 func main() {
-	org := "HappyHackingSpace"
-
-	token := os.Getenv("GITHUB_TOKEN")
+	serve := flag.Bool("serve", false, "serve a read-only live profile on 127.0.0.1")
+	port := flag.Int("port", 8731, "local preview port")
+	projectsOnly := flag.Bool("projects-only", false, "update project charts and the oak without fetching the contributor wall")
+	flag.Parse()
 	ctx := context.Background()
-	var client *gh.Client
-	if token != "" {
+	client := gh.NewClient(nil)
+	if token := os.Getenv("GITHUB_TOKEN"); token != "" {
 		ts := oauth2.StaticTokenSource(&oauth2.Token{AccessToken: token})
 		client = gh.NewClient(oauth2.NewClient(ctx, ts))
+	}
+	if *serve {
+		log.Fatal(serveProfile(client, *port))
+	}
+	var data snapshot
+	var err error
+	if *projectsOnly {
+		feed := projectFeed{client: client}
+		data.Projects, _, err = feed.read(ctx, time.Now())
 	} else {
-		client = gh.NewClient(nil)
+		data, err = collect(ctx, client, time.Now())
 	}
-
-	repos, err := fetchOrgRepos(client, ctx, org)
 	if err != nil {
 		panic(err)
 	}
+	tree := oakFeed{client: client}
+	data.Oak, err = tree.read(ctx, time.Now())
+	if err != nil {
+		log.Fatalf("refreshing the oak: %v", err)
+	}
+	if err := updateProfile(ctx, "profile", data); err != nil {
+		panic(err)
+	}
+	cache, err := json.MarshalIndent(tree.cache, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := os.WriteFile("scripts/oak/events.json", append(cache, '\n'), 0644); err != nil {
+		log.Fatal(err)
+	}
+}
 
-	var statsList []RepoStats
-	mostStars := 0
-	for _, repo := range repos {
-		if slices.Contains(excludedProjects, repo.GetName()) {
-			continue
-		}
-		stats, err := fetchRepoStats(client, ctx, org, repo)
+func updateProfile(ctx context.Context, dir string, data snapshot) error {
+	path := filepath.Join(dir, "README.md")
+	readme, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	projects, images := renderProjects(data.Projects)
+	next, err := replaceSection(string(readme), "PROJECTS", projects)
+	if err != nil {
+		return err
+	}
+	if data.Faces != nil {
+		wall, count, err := renderWall(ctx, data.Faces)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "Error fetching %s: %v\n", repo.GetHTMLURL(), err)
-			continue
+			return err
 		}
-		statsList = append(statsList, stats)
-		if stats.Stars > mostStars {
-			mostStars = stats.Stars
+		section := fmt.Sprintf(`<a href="https://happyhacking.space/team#community"><img src="./contributors.jpg" width="100%%" alt="The yellow HHS smiley surrounded by contributor avatars" /></a>
+
+[Meet all %d contributors](https://happyhacking.space/team#community) from across our public projects.
+`, count)
+		if len(data.People) > 0 {
+			section += "\n" + formatContributorsMarkdown(data.People)
+		}
+		next, err = replaceSection(next, "CONTRIBUTORS", section)
+		if err != nil {
+			return err
+		}
+		if err := os.WriteFile(filepath.Join(dir, "contributors.jpg"), wall, 0644); err != nil {
+			return err
+		}
+	}
+	if err := os.MkdirAll(filepath.Join(dir, "projects"), 0755); err != nil {
+		return err
+	}
+	for name, img := range images {
+		if err := os.WriteFile(filepath.Join(dir, "projects", name), img, 0644); err != nil {
+			return err
 		}
 	}
 
-	var projects []GhProjects
-	for _, s := range statsList {
-		xp := calcXP(s)
-		level := calcLevel(xp)
-		badges := assignBadges(s, mostStars)
-		projects = append(projects, GhProjects{RepoStats: s, XP: xp, Level: level, Badges: badges})
+	if len(data.Oak) > 0 {
+		if err := os.WriteFile(filepath.Join(dir, "header.svg"), data.Oak, 0644); err != nil {
+			return err
+		}
 	}
-	sort.Slice(projects, func(i, j int) bool { return projects[i].XP > projects[j].XP })
-
-	displayCount := min(len(projects), 10)
-	md := formatMarkdown(projects[:displayCount])
-	md += "\n\n[...and more projects](https://github.com/HappyHackingSpace?tab=repositories)"
-
-	contributors := fetchContributors(client, ctx, org, repos)
-	contribDisplayCount := min(len(contributors), 10)
-	contribMd := formatContributorsMarkdown(contributors[:contribDisplayCount])
-	contribMd += "\n\n[...and more contributors](https://github.com/orgs/HappyHackingSpace/people)"
-
-	readmePath := "profile/README.md"
-	readme, err := os.ReadFile(readmePath)
-	if err != nil {
-		panic(err)
-	}
-	re := regexp.MustCompile(`(?s)<!-- PROJECTS_START -->(.*?)<!-- PROJECTS_END -->`)
-	newReadme := re.ReplaceAll(readme, []byte("<!-- PROJECTS_START -->\n"+md+"<!-- PROJECTS_END -->"))
-
-	re2 := regexp.MustCompile(`(?s)<!-- CONTRIBUTORS_START -->(.*?)<!-- CONTRIBUTORS_END -->`)
-	newReadme = re2.ReplaceAll(newReadme, []byte("<!-- CONTRIBUTORS_START -->\n"+contribMd+"<!-- CONTRIBUTORS_END -->"))
-
-	if err := os.WriteFile(readmePath, newReadme, 0644); err != nil {
-		panic(err)
-	}
+	return os.WriteFile(path, []byte(next), 0644)
 }

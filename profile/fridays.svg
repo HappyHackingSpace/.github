@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="132" viewBox="0 0 900 132">
+  <title>Open Source Fridays · Discord, 21:00 (UTC+3)</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif }
+    .small { display: none }
+    @media (max-width: 620px) {
+      .wide { display: none }
+      .small { display: inline }
+    }
+  </style>
+  <defs>
+    <path id="glider" d="M16 0h14v14H16zM32 16h14v14H32zM0 32h14v14H0zM16 32h14v14H16zM32 32h14v14H32z"/>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path fill="#0a0a0b" opacity=".18" d="M2 2h3v3H2z"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="132" rx="12" fill="#ffd82b"/>
+  <g fill="#0a0a0b">
+    <g class="wide">
+      <text x="30" y="56" font-weight="650" font-size="34" letter-spacing="-1.2">Open Source Fridays</text>
+      <text x="32" y="94" font-size="18">Pick an issue and work on it together on Discord at 21:00 (UTC+3).</text>
+      <rect x="620" width="194" height="132" fill="url(#dots)"/>
+      <use href="#glider" x="642" y="2" opacity=".16"/>
+      <use href="#glider" x="690" y="34" opacity=".45"/>
+      <use href="#glider" x="738" y="66"/>
+    </g>
+    <g class="small">
+      <text x="32" y="62" font-size="54" font-weight="650" letter-spacing="-1.5">Open Source Fridays</text>
+      <text x="34" y="106" font-size="35">On Discord at 21:00 (UTC+3)</text>
+      <use href="#glider" x="700" y="42"/>
+    </g>
+    <path d="M826 82l34-34m-34 0h34v34" stroke="#0a0a0b" stroke-width="6" fill="none"/>
+  </g>
+</svg>

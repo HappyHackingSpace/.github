@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="94" height="38" viewBox="0 0 94 38">
+  <rect x=".5" y=".5" width="93" height="37" rx="18.5" fill="#111112" stroke="#424244"/>
+  <path transform="translate(-6)" d="M19 12v3h-2v12h16V15h-2v-3h-2v3h-8v-3Zm0 5h12v2H19Zm0 4h12v4H19Z" fill="#ffd82b" fill-rule="evenodd"/>
+  <text x="34" y="24" fill="#efe9dc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="15" font-weight="500">Events</text>
+</svg>
