@@ -4,6 +4,7 @@ import (
 	context "context"
 	"errors"
 	"fmt"
+	"net/http"
 	"os"
 	"regexp"
 	"slices"
@@ -216,6 +217,14 @@ func formatMarkdown(repos []GhProjects) string {
 	return b.String()
 }
 
+// isEmptyRepository reports whether err is GitHub's "409 Git Repository is
+// empty" response, which the commits API returns for a repository without
+// commits.
+func isEmptyRepository(err error) bool {
+	var ghErr *gh.ErrorResponse
+	return errors.As(err, &ghErr) && ghErr.Response != nil && ghErr.Response.StatusCode == http.StatusConflict
+}
+
 func fetchContributors(client *gh.Client, ctx context.Context, org string, repos []*gh.Repository) ([]ContributorStats, error) {
 	contribMap := map[string]*ContributorStats{}
 	since := time.Now().AddDate(0, 0, -30)
@@ -231,6 +240,11 @@ func fetchContributors(client *gh.Client, ctx context.Context, org string, repos
 		}
 		for {
 			commits, resp, err := client.Repositories.ListCommits(ctx, org, repo.GetName(), commitOpt)
+			if isEmptyRepository(err) {
+				// An empty repository has no commits to count; its issues and
+				// pull requests are still counted below.
+				break
+			}
 			if err != nil {
 				return nil, errors.New("failed to fetch contributor commit statistics")
 			}
