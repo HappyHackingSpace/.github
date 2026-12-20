@@ -1,0 +1,3 @@
+[files]
+# Generated daily from GitHub data: contributor logins and embedded fonts are not words.
+extend-exclude = ["profile/README.md", "profile/**/*.svg"]

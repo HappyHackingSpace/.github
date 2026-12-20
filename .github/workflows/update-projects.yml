@@ -8,6 +8,9 @@ on:
 jobs:
   update-projects:
     runs-on: ubuntu-latest
+    # The org default token is read-only; the job commits the refreshed profile.
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - name: Set up Go
@@ -23,12 +26,13 @@ jobs:
       - name: Run update_projects.go
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BANNED_GITHUB_USERS: ${{ secrets.BANNED_GITHUB_USERS }}
         run: |
-          go run scripts/update_projects.go
+          go run ./scripts/profile
       - name: Commit and push if changed
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add profile/README.md
+          git add profile
           git diff --cached --quiet || git commit -m 'chore: update projects section [auto]'
           git push 

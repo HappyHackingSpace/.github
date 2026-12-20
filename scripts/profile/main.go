@@ -4,6 +4,7 @@ import (
 	context "context"
 	"fmt"
 	"os"
+	"path/filepath"
 	"regexp"
 	"slices"
 	"sort"
@@ -17,6 +18,7 @@ import (
 type RepoStats struct {
 	Name            string
 	URL             string
+	Description     string
 	Stars           int
 	Forks           int
 	OpenIssues      int
@@ -28,9 +30,7 @@ type RepoStats struct {
 
 type GhProjects struct {
 	RepoStats
-	XP     int
-	Level  int
-	Badges []string
+	XP int
 }
 
 type ContributorStats struct {
@@ -41,13 +41,10 @@ type ContributorStats struct {
 	Issues     int
 	PRs        int
 	XP         int
-	Level      int
-	Badges     []string
 }
 
 var (
-	excludedProjects     = []string{".github", "CTFd", "site", "assets", "theme", "events", "banner", "workshops-cards", "workshops"}
-	excludedContributors = []string{"dependabot[bot]", "claude", "coderabbitai","actions-user","github-actions[bot]","gitbutler-client"}
+	excludedProjects = []string{".github", "CTFd", "site", "assets", "theme", "events", "banner", "workshops-cards", "workshops"}
 )
 
 func fetchOrgRepos(client *gh.Client, ctx context.Context, org string) ([]*gh.Repository, error) {
@@ -142,6 +139,7 @@ func fetchRepoStats(client *gh.Client, ctx context.Context, org string, repo *gh
 	return RepoStats{
 		Name:            name,
 		URL:             url,
+		Description:     repo.GetDescription(),
 		Stars:           stars,
 		Forks:           forks,
 		OpenIssues:      openIssues,
@@ -156,63 +154,38 @@ func calcXP(stats RepoStats) int {
 	return stats.Stars*10 + stats.Forks*5 + stats.RecentCommits*20 - stats.OpenIssues*2
 }
 
-func calcLevel(xp int) int {
-	switch {
-	case xp < 100:
-		return 1
-	case xp < 300:
-		return 2
-	case xp < 700:
-		return 3
-	case xp < 1500:
-		return 4
-	default:
-		return 5
-	}
-}
-
-func assignBadges(stats RepoStats, mostStars int) []string {
-	badges := []string{}
-	if stats.Stars == mostStars {
-		badges = append(badges, "🏆 Hot Project")
-	}
-	if stats.RecentCommits >= 5 {
-		badges = append(badges, "🚀 Active Development")
-	}
-	if stats.GoodFirstIssues > 0 {
-		badges = append(badges, "🧑‍💻 Welcoming Issues")
-	}
-	if stats.SecurityIssues == 0 {
-		badges = append(badges, "🛡️ Secure")
-	}
-	return badges
-}
-
 func formatMarkdown(repos []GhProjects) string {
 	var b strings.Builder
 
-	b.WriteString("| Project | XP | Level | Badges | Last Commit | Stars | Forks | Open Issues |\n")
-	b.WriteString("|---------|-------|-------|--------|-------------|-------|-------|-------------|\n")
+	b.WriteString("| Project | What it does | Stars | Good first issues | Last commit |\n")
+	b.WriteString("|---------|--------------|------:|------------------:|-------------|\n")
 
 	for _, r := range repos {
-		badges := strings.Join(r.Badges, ", ")
-		if badges == "" {
-			badges = "-"
-		}
-
-		// Format last commit date to be more readable
 		lastCommit := r.LastCommit
-		if lastCommit != "N/A" {
-			if t, err := time.Parse(time.RFC3339, lastCommit); err == nil {
-				lastCommit = t.Format("2006-01-02")
-			}
+		if t, err := time.Parse(time.RFC3339, lastCommit); err == nil {
+			lastCommit = t.Format("2006-01-02")
 		}
-
-		b.WriteString(fmt.Sprintf("| [%s](%s) | %d | %d | %s | %s | %d | %d | %d |\n",
-			r.Name, r.URL, r.XP, r.Level, badges, lastCommit, r.Stars, r.Forks, r.OpenIssues))
+		starter := "-"
+		if r.GoodFirstIssues > 0 {
+			starter = fmt.Sprintf("[%d](%s/issues?q=is%%3Aissue+is%%3Aopen+label%%3A%%22good+first+issue%%22)", r.GoodFirstIssues, r.URL)
+		}
+		fmt.Fprintf(&b, "| [%s](%s) | %s | %d | %s | %s |\n",
+			r.Name, r.URL, cell(r.Description), r.Stars, starter, lastCommit)
 	}
 
 	return b.String()
+}
+
+// cell keeps free text short and from breaking the Markdown table.
+func cell(s string) string {
+	s = strings.Join(strings.Fields(s), " ")
+	if s == "" {
+		return "-"
+	}
+	if r := []rune(s); len(r) > 90 {
+		s = strings.TrimSpace(string(r[:89])) + "…"
+	}
+	return strings.ReplaceAll(s, "|", "\\|")
 }
 
 func fetchContributors(client *gh.Client, ctx context.Context, org string, repos []*gh.Repository) []ContributorStats {
@@ -242,7 +215,7 @@ func fetchContributors(client *gh.Client, ctx context.Context, org string, repos
 					continue
 				}
 				login := c.Author.GetLogin()
-				if login == "" || slices.Contains(excludedContributors, login) {
+				if !isPerson(login) {
 					continue
 				}
 				if _, ok := contribMap[login]; !ok {
@@ -277,7 +250,7 @@ func fetchContributors(client *gh.Client, ctx context.Context, org string, repos
 					continue
 				}
 				login := issue.User.GetLogin()
-				if login == "" || slices.Contains(excludedContributors, login) {
+				if !isPerson(login) {
 					continue
 				}
 				if _, ok := contribMap[login]; !ok {
@@ -316,7 +289,7 @@ func fetchContributors(client *gh.Client, ctx context.Context, org string, repos
 					break
 				}
 				login := pr.User.GetLogin()
-				if login == "" || slices.Contains(excludedContributors, login) {
+				if !isPerson(login) {
 					continue
 				}
 				if _, ok := contribMap[login]; !ok {
@@ -336,30 +309,12 @@ func fetchContributors(client *gh.Client, ctx context.Context, org string, repos
 	}
 
 	var contribs []ContributorStats
-	mostCommits := 0
 	for _, c := range contribMap {
 		if c.Commits == 0 && c.Issues == 0 && c.PRs == 0 {
 			continue
 		}
 		c.XP = c.Commits*5 + c.Issues*2 + c.PRs*3
-		c.Level = calcLevel(c.XP)
-		if c.Commits > mostCommits {
-			mostCommits = c.Commits
-		}
 		contribs = append(contribs, *c)
-	}
-	for i := range contribs {
-		badges := []string{}
-		if contribs[i].Commits == mostCommits && mostCommits > 0 {
-			badges = append(badges, "🏆 Top Committer")
-		}
-		if contribs[i].PRs > 0 {
-			badges = append(badges, "🔀 PR Hero")
-		}
-		if contribs[i].Issues > 0 {
-			badges = append(badges, "🐛 Issue Opener")
-		}
-		contribs[i].Badges = badges
 	}
 	sort.Slice(contribs, func(i, j int) bool { return contribs[i].XP > contribs[j].XP })
 	return contribs
@@ -367,20 +322,12 @@ func fetchContributors(client *gh.Client, ctx context.Context, org string, repos
 
 func formatContributorsMarkdown(contribs []ContributorStats) string {
 	var b strings.Builder
-
-	b.WriteString("| Contributor | XP | Level | Badges | Commits | Issues | PRs |\n")
-	b.WriteString("|-------------|-------|-------|--------|---------|--------|---------|\n")
-
+	b.WriteString("<p>\n")
 	for _, c := range contribs {
-		badges := strings.Join(c.Badges, ", ")
-		if badges == "" {
-			badges = "-"
-		}
-
-		b.WriteString(fmt.Sprintf("| [%s](%s) | %d | %d | %s | %d | %d | %d |\n",
-			c.Login, c.ProfileURL, c.XP, c.Level, badges, c.Commits, c.Issues, c.PRs))
+		fmt.Fprintf(&b, "  <a href=\"%s\" title=\"%s\"><img src=\"%s&s=96\" width=\"48\" height=\"48\" alt=\"%s\" /></a>\n",
+			c.ProfileURL, c.Login, c.AvatarURL, c.Login)
 	}
-
+	b.WriteString("</p>\n")
 	return b.String()
 }
 
@@ -403,7 +350,6 @@ func main() {
 	}
 
 	var statsList []RepoStats
-	mostStars := 0
 	for _, repo := range repos {
 		if slices.Contains(excludedProjects, repo.GetName()) {
 			continue
@@ -414,34 +360,30 @@ func main() {
 			continue
 		}
 		statsList = append(statsList, stats)
-		if stats.Stars > mostStars {
-			mostStars = stats.Stars
-		}
 	}
 
 	var projects []GhProjects
 	for _, s := range statsList {
-		xp := calcXP(s)
-		level := calcLevel(xp)
-		badges := assignBadges(s, mostStars)
-		projects = append(projects, GhProjects{RepoStats: s, XP: xp, Level: level, Badges: badges})
+		projects = append(projects, GhProjects{RepoStats: s, XP: calcXP(s)})
 	}
 	sort.Slice(projects, func(i, j int) bool { return projects[i].XP > projects[j].XP })
 
 	displayCount := min(len(projects), 10)
 	md := formatMarkdown(projects[:displayCount])
-	md += "\n\n[...and more projects](https://github.com/HappyHackingSpace?tab=repositories)"
+	md += "\n[All projects →](https://github.com/orgs/HappyHackingSpace/repositories?type=source)\n"
 
 	contributors := fetchContributors(client, ctx, org, repos)
-	contribDisplayCount := min(len(contributors), 10)
+	contribDisplayCount := min(len(contributors), 30)
 	contribMd := formatContributorsMarkdown(contributors[:contribDisplayCount])
-	contribMd += "\n\n[...and more contributors](https://github.com/orgs/HappyHackingSpace/people)"
+
+	toolsMd := writePanels(ctx, client, org, repos)
 
 	readmePath := "profile/README.md"
 	readme, err := os.ReadFile(readmePath)
 	if err != nil {
 		panic(err)
 	}
+	readme = replaceBlock(readme, "TOOLS", toolsMd)
 	re := regexp.MustCompile(`(?s)<!-- PROJECTS_START -->(.*?)<!-- PROJECTS_END -->`)
 	newReadme := re.ReplaceAll(readme, []byte("<!-- PROJECTS_START -->\n"+md+"<!-- PROJECTS_END -->"))
 
@@ -451,4 +393,57 @@ func main() {
 	if err := os.WriteFile(readmePath, newReadme, 0644); err != nil {
 		panic(err)
 	}
+}
+
+func replaceBlock(readme []byte, name, body string) []byte {
+	re := regexp.MustCompile(`(?s)<!-- ` + name + `_START -->(.*?)<!-- ` + name + `_END -->`)
+	return re.ReplaceAll(readme, []byte("<!-- "+name+"_START -->\n"+body+"<!-- "+name+"_END -->"))
+}
+
+func writeFile(path, content string) {
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		panic(err)
+	}
+	if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
+		panic(err)
+	}
+}
+
+// writePanels draws the SVG panels next to the README and returns the
+// Markdown for the tool cards. A source that fails leaves its last panel in place.
+func writePanels(ctx context.Context, client *gh.Client, org string, repos []*gh.Repository) string {
+	now := time.Now()
+	writeFile("profile/header.svg", header())
+	writeFile("profile/join.svg", statement())
+
+	if events, err := upcoming(ctx); err != nil {
+		fmt.Fprintf(os.Stderr, "events: %v\n", err)
+	} else {
+		writeFile("profile/events.svg", board(events[:min(len(events), 5)], now))
+	}
+
+	const weeks = 52
+	if days, err := mergedDays(ctx, client, org, now.AddDate(0, 0, -7*weeks), now); err != nil {
+		fmt.Fprintf(os.Stderr, "activity: %v\n", err)
+	} else {
+		writeFile("profile/activity.svg", activity(days, now, weeks))
+	}
+
+	stars := map[string]int{}
+	total := 0
+	for _, r := range repos {
+		stars[r.GetName()] = r.GetStargazersCount()
+		total += r.GetStargazersCount()
+	}
+	var b strings.Builder
+	b.WriteString("<p>\n")
+	for _, t := range featured {
+		t.Stars = stars[t.Repo]
+		writeFile("profile/tools/"+t.Repo+".svg", toolCard(t))
+		fmt.Fprintf(&b, "  <a href=\"https://github.com/%s/%s\"><img src=\"tools/%s.svg\" width=\"49%%\" alt=\"%s: %s\" /></a>\n",
+			org, t.Repo, t.Repo, esc(t.Name), esc(t.Summary))
+	}
+	b.WriteString("</p>\n\n")
+	fmt.Fprintf(&b, "%d stars across our repositories. [See all %d on GitHub](https://github.com/orgs/%s/repositories?type=source)\n", total, len(repos), org)
+	return b.String()
 }
