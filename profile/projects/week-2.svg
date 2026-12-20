@@ -30,7 +30,7 @@
       <rect width="32" height="6" fill="#262628"/>
     </pattern>
     <clipPath id="bounds"><rect width="240" height="40"/></clipPath>
-    <clipPath id="active"><path d="M136 32h32v6h-32zM136 24h32v6h-32zM136 16h32v6h-32zM136 8h32v6h-32zM136 0h32v6h-32zM170 32h32v6h-32zM170 24h32v6h-32zM170 16h32v6h-32zM170 8h32v6h-32zM204 32h32v6h-32zM204 24h32v6h-32zM204 16h32v6h-32zM204 8h32v6h-32z"/></clipPath>
+    <clipPath id="active"><path d="M102 32h32v6h-32zM102 24h32v6h-32zM102 16h32v6h-32zM102 8h32v6h-32zM102 0h32v6h-32zM136 32h32v6h-32zM136 24h32v6h-32zM136 16h32v6h-32zM136 8h32v6h-32zM170 32h32v6h-32zM170 24h32v6h-32zM170 16h32v6h-32zM170 8h32v6h-32z"/></clipPath>
     <linearGradient id="beam">
       <stop stop-color="#ffffff" stop-opacity="0"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity=".8"/>
