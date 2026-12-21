@@ -54,6 +54,11 @@
     "kind": "",
     "name": ""
   },
+  "089e52b54cc2a66da4f11ee455deb46ffc2c1ed3": {
+    "start": 1797616800,
+    "kind": "meetup",
+    "name": "Open Source Fridays"
+  },
   "0932fb833ac91647c5117e33b10ff72c0d2bab9f": {
     "start": 1740585600,
     "kind": "meetup",
@@ -769,6 +774,11 @@
     "kind": "event",
     "name": "web-automation-for-hackers-0fb75365"
   },
+  "7c337477368cc43e510745c9b901dff9609db175": {
+    "start": 1798221600,
+    "kind": "meetup",
+    "name": "Open Source Fridays"
+  },
   "7dd085d1897c20f7a11f39bce6d0c045a10a374e": {
     "start": 1785520800,
     "kind": "meetup",
@@ -999,6 +1009,11 @@
     "kind": "meetup",
     "name": "HHS Weekly"
   },
+  "98851fe5353d9bb60818644e0b8e15db7b7b1fe0": {
+    "start": 1797778800,
+    "kind": "meetup",
+    "name": "Happy Hacker Hour"
+  },
   "99547e8f8f5c0c8c855bebd3f6d61e7ee03d516c": {
     "start": 1758985200,
     "kind": "meetup",
@@ -1109,6 +1124,11 @@
     "kind": "meetup",
     "name": "Happy Hacking Space Cleaning Time"
   },
+  "a8fac1b479b0e0bb5d86cce9dfdf77091f71d0c7": {
+    "start": 1800457200,
+    "kind": "meetup",
+    "name": "Happy Hacker Hour"
+  },
   "a9a5ec2de98c532b90d89fb61f8eff96f6d9bd6a": {
     "start": 1733468400,
     "kind": "hackathon",
@@ -1118,11 +1138,6 @@
     "start": 1758643200,
     "kind": "meetup",
     "name": "HHS Weekly"
-  },
-  "aab36d6587a3193e807a43b16cc985d7a1f03fce": {
-    "start": 1797778800,
-    "kind": "meetup",
-    "name": "Happy Hacker Hour"
   },
   "ab58a2cf0e010e0a939b9770e438810189606b59": {
     "start": 1734105600,
@@ -1353,11 +1368,6 @@
     "start": 1668679200,
     "kind": "event",
     "name": "kahve-ve-birlikte-calisma-72963e53"
-  },
-  "cf36ccf3092cca636dbea1b29961b0b052d9d61d": {
-    "start": 1797616800,
-    "kind": "meetup",
-    "name": "Open Source Fridays"
   },
   "cffe12b4248af49402bb20016df5ac7583ab02ce": {
     "start": 1736956800,
