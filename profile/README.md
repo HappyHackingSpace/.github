@@ -32,8 +32,8 @@ The vt chart also includes vt-site and vt-templates.
 
 | Repository | Commits (30d) | Stars |
 | :--- | ---: | ---: |
-| [vt](https://github.com/HappyHackingSpace/vt) | 119 | 47 |
-| [vt-templates](https://github.com/HappyHackingSpace/vt-templates) | 90 | 9 |
+| [vt](https://github.com/HappyHackingSpace/vt) | 120 | 47 |
+| [vt-templates](https://github.com/HappyHackingSpace/vt-templates) | 89 | 9 |
 | [newroz](https://github.com/HappyHackingSpace/newroz) | 65 | 1 |
 | [vt-site](https://github.com/HappyHackingSpace/vt-site) | 54 | 4 |
 | [Misko](https://github.com/HappyHackingSpace/Misko) | 19 | 6 |
@@ -43,8 +43,8 @@ The vt chart also includes vt-site and vt-templates.
 | [gakido](https://github.com/HappyHackingSpace/gakido) | 10 | 27 |
 | [writings](https://github.com/HappyHackingSpace/writings) | 10 | 7 |
 | [ai-security-arsenal](https://github.com/HappyHackingSpace/ai-security-arsenal) | 6 | 8 |
-| [english-learning-resources](https://github.com/HappyHackingSpace/english-learning-resources) | 6 | 17 |
 | [funURL](https://github.com/HappyHackingSpace/funURL) | 6 | 6 |
+| [english-learning-resources](https://github.com/HappyHackingSpace/english-learning-resources) | 5 | 17 |
 | [git-reads](https://github.com/HappyHackingSpace/git-reads) | 5 | 4 |
 | [scorecard](https://github.com/HappyHackingSpace/scorecard) | 5 | 2 |
 | [knowing-is-owing](https://github.com/HappyHackingSpace/knowing-is-owing) | 4 | 0 |
@@ -96,25 +96,25 @@ The vt chart also includes vt-site and vt-templates.
 
 | Repository | Commits (7d) | Stars |
 | :--- | ---: | ---: |
-| [vt](https://github.com/HappyHackingSpace/vt) | 116 | 47 |
-| [vt-templates](https://github.com/HappyHackingSpace/vt-templates) | 66 | 9 |
+| [vt](https://github.com/HappyHackingSpace/vt) | 117 | 47 |
 | [newroz](https://github.com/HappyHackingSpace/newroz) | 65 | 1 |
+| [vt-templates](https://github.com/HappyHackingSpace/vt-templates) | 65 | 9 |
 | [vt-site](https://github.com/HappyHackingSpace/vt-site) | 54 | 4 |
 | [privacy-policy-analyzer](https://github.com/HappyHackingSpace/privacy-policy-analyzer) | 13 | 6 |
 | [gakido](https://github.com/HappyHackingSpace/gakido) | 10 | 27 |
 | [ai-tools](https://github.com/HappyHackingSpace/ai-tools) | 7 | 12 |
 | [awesome-hackathon](https://github.com/HappyHackingSpace/awesome-hackathon) | 7 | 101 |
-| [funURL](https://github.com/HappyHackingSpace/funURL) | 6 | 6 |
 | [Misko](https://github.com/HappyHackingSpace/Misko) | 5 | 6 |
+| [funURL](https://github.com/HappyHackingSpace/funURL) | 5 | 6 |
 | [knowing-is-owing](https://github.com/HappyHackingSpace/knowing-is-owing) | 4 | 0 |
 | [writings](https://github.com/HappyHackingSpace/writings) | 4 | 7 |
-| [ai-security-arsenal](https://github.com/HappyHackingSpace/ai-security-arsenal) | 3 | 8 |
 | [git-reads](https://github.com/HappyHackingSpace/git-reads) | 3 | 4 |
 | [gitbaz](https://github.com/HappyHackingSpace/gitbaz) | 3 | 4 |
 | [osmctl](https://github.com/HappyHackingSpace/osmctl) | 3 | 0 |
 | [sindoq](https://github.com/HappyHackingSpace/sindoq) | 3 | 11 |
 | [HackerTaboo](https://github.com/HappyHackingSpace/HackerTaboo) | 2 | 3 |
 | [LevelUp](https://github.com/HappyHackingSpace/LevelUp) | 2 | 9 |
+| [ai-security-arsenal](https://github.com/HappyHackingSpace/ai-security-arsenal) | 2 | 8 |
 | [hackdiyarbakir](https://github.com/HappyHackingSpace/hackdiyarbakir) | 2 | 2 |
 | [hacker-taboo-web](https://github.com/HappyHackingSpace/hacker-taboo-web) | 2 | 1 |
 | [jev](https://github.com/HappyHackingSpace/jev) | 2 | 0 |

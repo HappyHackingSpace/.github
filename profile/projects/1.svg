@@ -30,7 +30,7 @@
       <rect width="6" height="6" fill="#262628"/>
     </pattern>
     <clipPath id="bounds"><rect width="240" height="40"/></clipPath>
-    <clipPath id="active"><path d="M0 32h6v6h-6zM8 32h6v6h-6zM16 32h6v6h-6zM24 32h6v6h-6zM32 32h6v6h-6zM40 32h6v6h-6zM48 32h6v6h-6zM56 32h6v6h-6zM64 32h6v6h-6zM72 32h6v6h-6zM80 32h6v6h-6zM96 32h6v6h-6zM96 24h6v6h-6zM96 16h6v6h-6zM104 32h6v6h-6zM112 32h6v6h-6zM120 32h6v6h-6zM128 32h6v6h-6zM136 32h6v6h-6zM144 32h6v6h-6zM152 32h6v6h-6zM160 32h6v6h-6zM160 24h6v6h-6zM168 32h6v6h-6zM176 32h6v6h-6zM184 32h6v6h-6zM192 32h6v6h-6zM200 32h6v6h-6zM200 24h6v6h-6zM200 16h6v6h-6zM200 8h6v6h-6zM200 0h6v6h-6zM208 32h6v6h-6zM208 24h6v6h-6zM208 16h6v6h-6zM208 8h6v6h-6zM208 0h6v6h-6zM216 32h6v6h-6zM216 24h6v6h-6zM216 16h6v6h-6zM216 8h6v6h-6zM216 0h6v6h-6zM224 32h6v6h-6zM224 24h6v6h-6zM224 16h6v6h-6zM224 8h6v6h-6zM224 0h6v6h-6z"/></clipPath>
+    <clipPath id="active"><path d="M0 32h6v6h-6zM8 32h6v6h-6zM16 32h6v6h-6zM24 32h6v6h-6zM32 32h6v6h-6zM40 32h6v6h-6zM48 32h6v6h-6zM56 32h6v6h-6zM64 32h6v6h-6zM72 32h6v6h-6zM88 32h6v6h-6zM88 24h6v6h-6zM88 16h6v6h-6zM96 32h6v6h-6zM104 32h6v6h-6zM112 32h6v6h-6zM120 32h6v6h-6zM128 32h6v6h-6zM136 32h6v6h-6zM144 32h6v6h-6zM152 32h6v6h-6zM152 24h6v6h-6zM160 32h6v6h-6zM168 32h6v6h-6zM176 32h6v6h-6zM184 32h6v6h-6zM192 32h6v6h-6zM192 24h6v6h-6zM192 16h6v6h-6zM192 8h6v6h-6zM192 0h6v6h-6zM200 32h6v6h-6zM200 24h6v6h-6zM200 16h6v6h-6zM200 8h6v6h-6zM200 0h6v6h-6zM208 32h6v6h-6zM208 24h6v6h-6zM208 16h6v6h-6zM208 8h6v6h-6zM208 0h6v6h-6zM216 32h6v6h-6zM216 24h6v6h-6zM216 16h6v6h-6zM216 8h6v6h-6zM216 0h6v6h-6zM232 32h6v6h-6z"/></clipPath>
     <linearGradient id="beam">
       <stop stop-color="#ffffff" stop-opacity="0"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity=".8"/>
