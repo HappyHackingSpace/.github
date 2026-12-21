@@ -155,7 +155,7 @@ The vt chart also includes vt-site and vt-templates.
 [Meet all 227 contributors](https://happyhacking.space/team#community) from across our public projects.
 
 <details>
-<summary>41 contributors in the last 30 days</summary>
+<summary>43 contributors in the last 30 days</summary>
 
 Counts include commits, issues opened and pull requests updated in public projects.
 
@@ -169,7 +169,6 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [ibrahimkizilarslan](https://github.com/ibrahimkizilarslan) | 2 commits · 2 PRs |
 | [zColdWater](https://github.com/zColdWater) | 2 commits · 1 PR |
 | [LanternW](https://github.com/LanternW) | 1 commit · 2 PRs |
-| [pushkarsingh32](https://github.com/pushkarsingh32) | 1 commit · 2 PRs |
 | [garmoths](https://github.com/garmoths) | 3 PRs |
 | [ZhangcanDing](https://github.com/ZhangcanDing) | 1 commit · 1 PR |
 | [arseneHuot](https://github.com/arseneHuot) | 1 commit · 1 PR |
@@ -183,13 +182,16 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [lapaasindia](https://github.com/lapaasindia) | 1 commit · 1 PR |
 | [pacocartones](https://github.com/pacocartones) | 1 commit · 1 PR |
 | [simon-vasconcelos-lee](https://github.com/simon-vasconcelos-lee) | 1 commit · 1 PR |
+| [pushkarsingh32](https://github.com/pushkarsingh32) | 2 PRs |
 | [runshouse](https://github.com/runshouse) | 2 PRs |
 | [Bawer210](https://github.com/Bawer210) | 1 PR |
 | [JerryLiang](https://github.com/JerryLiang) | 1 PR |
 | [KishSiva](https://github.com/KishSiva) | 1 PR |
+| [Mariamomar12](https://github.com/Mariamomar12) | 1 PR |
 | [SatriaBagusNurhadianto](https://github.com/SatriaBagusNurhadianto) | 1 PR |
 | [Teralabsx](https://github.com/Teralabsx) | 1 PR |
 | [VladyslavBabiy](https://github.com/VladyslavBabiy) | 1 PR |
+| [dmytrochel](https://github.com/dmytrochel) | 1 PR |
 | [faizalmy](https://github.com/faizalmy) | 1 PR |
 | [infinblock-user](https://github.com/infinblock-user) | 1 PR |
 | [itsloukman](https://github.com/itsloukman) | 1 PR |
