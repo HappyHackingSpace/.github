@@ -20,7 +20,7 @@ Our most active projects over the last 30 days. Each column shows one day of com
   <a href="https://github.com/HappyHackingSpace/newroz" title="newroz · C++  ·  1 star  ·  5 forks · 65 commits in 30 days"><img src="./projects/2.svg" width="100%" alt="newroz · C++  ·  1 star  ·  5 forks · 65 commits in 30 days" /></a>
   <a href="https://github.com/HappyHackingSpace/Misko" title="Behavioral testing management system for laboratory mice."><img src="./projects/3.svg" width="100%" alt="Misko · Go  ·  6 stars  ·  4 forks · 19 commits in 30 days" /></a>
   <a href="https://github.com/HappyHackingSpace/ai-tools" title="ai-tools · Python  ·  12 stars  ·  28 forks · 15 commits in 30 days"><img src="./projects/4.svg" width="100%" alt="ai-tools · Python  ·  12 stars  ·  28 forks · 15 commits in 30 days" /></a>
-  <a href="https://github.com/HappyHackingSpace/privacy-policy-analyzer" title="A command-line tool that automatically fetches, analyzes, and scores website privacy policies using AI to highlight strengths, risks, and recommendations."><img src="./projects/5.svg" width="100%" alt="privacy-policy-analyzer · Python  ·  6 stars  ·  3 forks · 13 commits in 30 days" /></a>
+  <a href="https://github.com/HappyHackingSpace/privacy-policy-analyzer" title="A command-line tool that automatically fetches, analyzes, and scores website privacy policies using AI to highlight strengths, risks, and recommendations."><img src="./projects/5.svg" width="100%" alt="privacy-policy-analyzer · Python  ·  6 stars  ·  3 forks · 14 commits in 30 days" /></a>
 </p>
 
 <details>
@@ -38,7 +38,7 @@ The vt chart also includes vt-site and vt-templates.
 | [vt-site](https://github.com/HappyHackingSpace/vt-site) | 54 | 4 |
 | [Misko](https://github.com/HappyHackingSpace/Misko) | 19 | 6 |
 | [ai-tools](https://github.com/HappyHackingSpace/ai-tools) | 15 | 12 |
-| [privacy-policy-analyzer](https://github.com/HappyHackingSpace/privacy-policy-analyzer) | 13 | 6 |
+| [privacy-policy-analyzer](https://github.com/HappyHackingSpace/privacy-policy-analyzer) | 14 | 6 |
 | [awesome-hackathon](https://github.com/HappyHackingSpace/awesome-hackathon) | 10 | 101 |
 | [gakido](https://github.com/HappyHackingSpace/gakido) | 10 | 27 |
 | [writings](https://github.com/HappyHackingSpace/writings) | 10 | 7 |
@@ -69,6 +69,7 @@ The vt chart also includes vt-site and vt-templates.
 | [do-ocracy](https://github.com/HappyHackingSpace/do-ocracy) | 1 | 2 |
 | [githubmon](https://github.com/HappyHackingSpace/githubmon) | 1 | 7 |
 | [hush](https://github.com/HappyHackingSpace/hush) | 1 | 4 |
+| [opencourse](https://github.com/HappyHackingSpace/opencourse) | 1 | 0 |
 | [pulse-url](https://github.com/HappyHackingSpace/pulse-url) | 1 | 1 |
 | [skills](https://github.com/HappyHackingSpace/skills) | 1 | 6 |
 | [sql-translator-llama3](https://github.com/HappyHackingSpace/sql-translator-llama3) | 1 | 3 |
@@ -82,7 +83,7 @@ The vt chart also includes vt-site and vt-templates.
 <p>
   <a href="https://github.com/HappyHackingSpace/vt" title="Vulnerable Target (VT) is a specialized tool designed for security professionals, researchers, and educators that creates intentionally vulnerable environments across multiple platforms."><img src="./projects/week-1.svg" width="100%" alt="vt · Go  ·  60 stars  ·  15 forks · 236 commits in 7 days" /></a>
   <a href="https://github.com/HappyHackingSpace/newroz" title="newroz · C++  ·  1 star  ·  5 forks · 65 commits in 7 days"><img src="./projects/week-2.svg" width="100%" alt="newroz · C++  ·  1 star  ·  5 forks · 65 commits in 7 days" /></a>
-  <a href="https://github.com/HappyHackingSpace/privacy-policy-analyzer" title="A command-line tool that automatically fetches, analyzes, and scores website privacy policies using AI to highlight strengths, risks, and recommendations."><img src="./projects/week-3.svg" width="100%" alt="privacy-policy-analyzer · Python  ·  6 stars  ·  3 forks · 13 commits in 7 days" /></a>
+  <a href="https://github.com/HappyHackingSpace/privacy-policy-analyzer" title="A command-line tool that automatically fetches, analyzes, and scores website privacy policies using AI to highlight strengths, risks, and recommendations."><img src="./projects/week-3.svg" width="100%" alt="privacy-policy-analyzer · Python  ·  6 stars  ·  3 forks · 14 commits in 7 days" /></a>
   <a href="https://github.com/HappyHackingSpace/gakido" title="gakido (餓鬼道) - the hungry ghost"><img src="./projects/week-4.svg" width="100%" alt="gakido · Python  ·  27 stars  ·  2 forks · 10 commits in 7 days" /></a>
   <a href="https://github.com/HappyHackingSpace/ai-tools" title="ai-tools · Python  ·  12 stars  ·  28 forks · 7 commits in 7 days"><img src="./projects/week-5.svg" width="100%" alt="ai-tools · Python  ·  12 stars  ·  28 forks · 7 commits in 7 days" /></a>
 </p>
@@ -100,7 +101,7 @@ The vt chart also includes vt-site and vt-templates.
 | [newroz](https://github.com/HappyHackingSpace/newroz) | 65 | 1 |
 | [vt-templates](https://github.com/HappyHackingSpace/vt-templates) | 65 | 9 |
 | [vt-site](https://github.com/HappyHackingSpace/vt-site) | 54 | 4 |
-| [privacy-policy-analyzer](https://github.com/HappyHackingSpace/privacy-policy-analyzer) | 13 | 6 |
+| [privacy-policy-analyzer](https://github.com/HappyHackingSpace/privacy-policy-analyzer) | 14 | 6 |
 | [gakido](https://github.com/HappyHackingSpace/gakido) | 10 | 27 |
 | [ai-tools](https://github.com/HappyHackingSpace/ai-tools) | 7 | 12 |
 | [awesome-hackathon](https://github.com/HappyHackingSpace/awesome-hackathon) | 7 | 101 |
@@ -133,6 +134,7 @@ The vt chart also includes vt-site and vt-templates.
 | [english-learning-resources](https://github.com/HappyHackingSpace/english-learning-resources) | 1 | 17 |
 | [githubmon](https://github.com/HappyHackingSpace/githubmon) | 1 | 7 |
 | [hush](https://github.com/HappyHackingSpace/hush) | 1 | 4 |
+| [opencourse](https://github.com/HappyHackingSpace/opencourse) | 1 | 0 |
 | [pulse-url](https://github.com/HappyHackingSpace/pulse-url) | 1 | 1 |
 | [skills](https://github.com/HappyHackingSpace/skills) | 1 | 6 |
 | [sql-translator-llama3](https://github.com/HappyHackingSpace/sql-translator-llama3) | 1 | 3 |
@@ -155,14 +157,14 @@ The vt chart also includes vt-site and vt-templates.
 [Meet all 227 contributors](https://happyhacking.space/team#community) from across our public projects.
 
 <details>
-<summary>43 contributors in the last 30 days</summary>
+<summary>46 contributors in the last 30 days</summary>
 
 Counts include commits, issues opened and pull requests updated in public projects.
 
 | Contributor | Activity |
 | :--- | :--- |
-| [omarkurt](https://github.com/omarkurt) | 194 commits · 101 issues · 86 PRs |
-| [dogancanbakir](https://github.com/dogancanbakir) | 63 commits · 92 issues · 163 PRs |
+| [omarkurt](https://github.com/omarkurt) | 193 commits · 101 issues · 86 PRs |
+| [dogancanbakir](https://github.com/dogancanbakir) | 64 commits · 93 issues · 166 PRs |
 | [yakupturhan0](https://github.com/yakupturhan0) | 43 commits · 112 issues · 11 PRs |
 | [Atacanow](https://github.com/Atacanow) | 15 commits · 5 PRs |
 | [mirackayikci](https://github.com/mirackayikci) | 4 commits · 1 issue · 2 PRs |
@@ -182,7 +184,7 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [lapaasindia](https://github.com/lapaasindia) | 1 commit · 1 PR |
 | [pacocartones](https://github.com/pacocartones) | 1 commit · 1 PR |
 | [simon-vasconcelos-lee](https://github.com/simon-vasconcelos-lee) | 1 commit · 1 PR |
-| [pushkarsingh32](https://github.com/pushkarsingh32) | 2 PRs |
+| [HalitGumus](https://github.com/HalitGumus) | 2 PRs |
 | [runshouse](https://github.com/runshouse) | 2 PRs |
 | [Bawer210](https://github.com/Bawer210) | 1 PR |
 | [JerryLiang](https://github.com/JerryLiang) | 1 PR |
@@ -191,19 +193,22 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [SatriaBagusNurhadianto](https://github.com/SatriaBagusNurhadianto) | 1 PR |
 | [Teralabsx](https://github.com/Teralabsx) | 1 PR |
 | [VladyslavBabiy](https://github.com/VladyslavBabiy) | 1 PR |
+| [acedatacloud-dev](https://github.com/acedatacloud-dev) | 1 PR |
 | [dmytrochel](https://github.com/dmytrochel) | 1 PR |
+| [edwardleoni](https://github.com/edwardleoni) | 1 PR |
 | [faizalmy](https://github.com/faizalmy) | 1 PR |
+| [gravixrdp](https://github.com/gravixrdp) | 1 PR |
 | [infinblock-user](https://github.com/infinblock-user) | 1 PR |
 | [itsloukman](https://github.com/itsloukman) | 1 PR |
 | [jay23606](https://github.com/jay23606) | 1 PR |
 | [kommaks-i](https://github.com/kommaks-i) | 1 PR |
 | [pluginmd](https://github.com/pluginmd) | 1 PR |
 | [pragyaonherlaptop](https://github.com/pragyaonherlaptop) | 1 PR |
+| [pushkarsingh32](https://github.com/pushkarsingh32) | 1 PR |
 | [serhii-baraniuk](https://github.com/serhii-baraniuk) | 1 PR |
 | [soler-yang](https://github.com/soler-yang) | 1 PR |
 | [theguysaccount](https://github.com/theguysaccount) | 1 PR |
 | [defneates2121-cell](https://github.com/defneates2121-cell) | 1 issue |
-| [uda-eth](https://github.com/uda-eth) | 1 issue |
 
 </details>
 
