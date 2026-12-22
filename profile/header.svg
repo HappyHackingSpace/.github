@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="396" viewBox="0 0 1080 396">
-<title>Happy hacking · 236 weeks of HHS · 913 merged pull requests · 332 events</title>
+<title>Happy hacking · 236 weeks of HHS · 914 merged pull requests · 332 events</title>
 <desc>Each project grows a branch. Merged pull requests add leaves, meetup series grow roots, and workshops, talks and hackathons drop acorns.</desc>
 <style>
 @keyframes grow {from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)}}
@@ -3426,6 +3426,7 @@
 <use href="#v" x="785.49" y="199.55" fill="#61462b" class="t3"/>
 <use href="#v" x="792.71" y="173.92" fill="#905012" class="t4"/>
 <use href="#v" x="867.82" y="139.75" fill="#c89409" class="t18"/>
+<use href="#v" x="886.59" y="131.2" fill="#f2c31c" class="t18"/>
 <use href="#v" x="704.62" y="345.61" fill="#5f472e" class="t13"/>
 <use href="#v" x="785.49" y="191.28" fill="#543d25" class="t3"/>
 <use href="#v" x="804.27" y="182.74" fill="#905012" class="t4"/>
@@ -3447,15 +3448,18 @@
 <use href="#v" x="890.93" y="140.84" fill="#d29e0b" class="t18"/>
 <use href="#v" x="778.27" y="183.83" fill="#bb800b" class="t3"/>
 <use href="#v" x="797.05" y="175.29" fill="#bb800b" class="t3"/>
+<use href="#v" x="872.15" y="141.11" fill="#f2c31c" class="t18"/>
 <use href="#v" x="841.82" y="132.57" fill="#d29e0b" class="t18"/>
 <use href="#v" x="789.83" y="192.65" fill="#4c3825" class="t3"/>
 <use href="#v" x="759.5" y="184.11" fill="#a2640f" class="t3"/>
 <use href="#v" x="853.38" y="141.38" fill="#e6b70d" class="t18"/>
+<use href="#v" x="872.15" y="132.84" fill="#c89409" class="t18"/>
 <use href="#v" x="801.38" y="201.46" fill="#905012" class="t3"/>
 <use href="#v" x="759.5" y="175.84" fill="#a2640f" class="t5"/>
 <use href="#v" x="778.27" y="167.29" fill="#a2640f" class="t3"/>
 <use href="#v" x="864.93" y="150.2" fill="#75562f" class="t18"/>
 <use href="#v" x="883.71" y="141.65" fill="#d29e0b" class="t18"/>
+<use href="#v" x="872.15" y="124.57" fill="#d29e0b" class="t18"/>
 <use href="#v" x="789.83" y="176.11" fill="#905012" class="t3"/>
 <use href="#v" x="778.27" y="159.02" fill="#905012" class="t3"/>
 <use href="#v" x="846.16" y="150.47" fill="#e6b70d" class="t18"/>
