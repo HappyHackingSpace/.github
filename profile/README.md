@@ -16,8 +16,8 @@ Bring a question or a half-built project to [HHS Weekly](https://happyhacking.s
 Our most active projects over the last 30 days. Each column shows one day of commits.
 
 <p>
-  <a href="https://github.com/HappyHackingSpace/vt" title="Vulnerable Target (VT) is a specialized tool designed for security professionals, researchers, and educators that creates intentionally vulnerable environments across multiple platforms."><img src="./projects/1.svg" width="100%" alt="vt · Go  ·  60 stars  ·  15 forks · 263 commits in 30 days" /></a>
-  <a href="https://github.com/HappyHackingSpace/newroz" title="newroz · C++  ·  1 star  ·  5 forks · 65 commits in 30 days"><img src="./projects/2.svg" width="100%" alt="newroz · C++  ·  1 star  ·  5 forks · 65 commits in 30 days" /></a>
+  <a href="https://github.com/HappyHackingSpace/vt" title="Vulnerable Target (VT) is a specialized tool designed for security professionals, researchers, and educators that creates intentionally vulnerable environments across multiple platforms."><img src="./projects/1.svg" width="100%" alt="vt · Go  ·  60 stars  ·  15 forks · 265 commits in 30 days" /></a>
+  <a href="https://github.com/HappyHackingSpace/newroz" title="newroz · C++  ·  1 star  ·  5 forks · 67 commits in 30 days"><img src="./projects/2.svg" width="100%" alt="newroz · C++  ·  1 star  ·  5 forks · 67 commits in 30 days" /></a>
   <a href="https://github.com/HappyHackingSpace/Misko" title="Behavioral testing management system for laboratory mice."><img src="./projects/3.svg" width="100%" alt="Misko · Go  ·  6 stars  ·  4 forks · 19 commits in 30 days" /></a>
   <a href="https://github.com/HappyHackingSpace/ai-tools" title="ai-tools · Python  ·  12 stars  ·  28 forks · 15 commits in 30 days"><img src="./projects/4.svg" width="100%" alt="ai-tools · Python  ·  12 stars  ·  28 forks · 15 commits in 30 days" /></a>
   <a href="https://github.com/HappyHackingSpace/privacy-policy-analyzer" title="A command-line tool that automatically fetches, analyzes, and scores website privacy policies using AI to highlight strengths, risks, and recommendations."><img src="./projects/5.svg" width="100%" alt="privacy-policy-analyzer · Python  ·  6 stars  ·  3 forks · 14 commits in 30 days" /></a>
@@ -34,19 +34,19 @@ The vt chart also includes vt-site and vt-templates.
 | :--- | ---: | ---: |
 | [vt](https://github.com/HappyHackingSpace/vt) | 120 | 47 |
 | [vt-templates](https://github.com/HappyHackingSpace/vt-templates) | 89 | 9 |
-| [newroz](https://github.com/HappyHackingSpace/newroz) | 65 | 1 |
-| [vt-site](https://github.com/HappyHackingSpace/vt-site) | 54 | 4 |
+| [newroz](https://github.com/HappyHackingSpace/newroz) | 67 | 1 |
+| [vt-site](https://github.com/HappyHackingSpace/vt-site) | 56 | 4 |
 | [Misko](https://github.com/HappyHackingSpace/Misko) | 19 | 6 |
 | [ai-tools](https://github.com/HappyHackingSpace/ai-tools) | 15 | 12 |
 | [privacy-policy-analyzer](https://github.com/HappyHackingSpace/privacy-policy-analyzer) | 14 | 6 |
+| [writings](https://github.com/HappyHackingSpace/writings) | 11 | 7 |
 | [awesome-hackathon](https://github.com/HappyHackingSpace/awesome-hackathon) | 10 | 101 |
 | [gakido](https://github.com/HappyHackingSpace/gakido) | 10 | 27 |
-| [writings](https://github.com/HappyHackingSpace/writings) | 10 | 7 |
 | [ai-security-arsenal](https://github.com/HappyHackingSpace/ai-security-arsenal) | 6 | 8 |
 | [funURL](https://github.com/HappyHackingSpace/funURL) | 6 | 6 |
+| [scorecard](https://github.com/HappyHackingSpace/scorecard) | 6 | 2 |
 | [english-learning-resources](https://github.com/HappyHackingSpace/english-learning-resources) | 5 | 17 |
 | [git-reads](https://github.com/HappyHackingSpace/git-reads) | 5 | 4 |
-| [scorecard](https://github.com/HappyHackingSpace/scorecard) | 5 | 2 |
 | [knowing-is-owing](https://github.com/HappyHackingSpace/knowing-is-owing) | 4 | 0 |
 | [gitbaz](https://github.com/HappyHackingSpace/gitbaz) | 3 | 4 |
 | [hackdiyarbakir](https://github.com/HappyHackingSpace/hackdiyarbakir) | 3 | 2 |
@@ -81,8 +81,8 @@ The vt chart also includes vt-site and vt-templates.
 <summary>Last 7 days</summary>
 
 <p>
-  <a href="https://github.com/HappyHackingSpace/vt" title="Vulnerable Target (VT) is a specialized tool designed for security professionals, researchers, and educators that creates intentionally vulnerable environments across multiple platforms."><img src="./projects/week-1.svg" width="100%" alt="vt · Go  ·  60 stars  ·  15 forks · 236 commits in 7 days" /></a>
-  <a href="https://github.com/HappyHackingSpace/newroz" title="newroz · C++  ·  1 star  ·  5 forks · 65 commits in 7 days"><img src="./projects/week-2.svg" width="100%" alt="newroz · C++  ·  1 star  ·  5 forks · 65 commits in 7 days" /></a>
+  <a href="https://github.com/HappyHackingSpace/vt" title="Vulnerable Target (VT) is a specialized tool designed for security professionals, researchers, and educators that creates intentionally vulnerable environments across multiple platforms."><img src="./projects/week-1.svg" width="100%" alt="vt · Go  ·  60 stars  ·  15 forks · 238 commits in 7 days" /></a>
+  <a href="https://github.com/HappyHackingSpace/newroz" title="newroz · C++  ·  1 star  ·  5 forks · 67 commits in 7 days"><img src="./projects/week-2.svg" width="100%" alt="newroz · C++  ·  1 star  ·  5 forks · 67 commits in 7 days" /></a>
   <a href="https://github.com/HappyHackingSpace/privacy-policy-analyzer" title="A command-line tool that automatically fetches, analyzes, and scores website privacy policies using AI to highlight strengths, risks, and recommendations."><img src="./projects/week-3.svg" width="100%" alt="privacy-policy-analyzer · Python  ·  6 stars  ·  3 forks · 14 commits in 7 days" /></a>
   <a href="https://github.com/HappyHackingSpace/gakido" title="gakido (餓鬼道) - the hungry ghost"><img src="./projects/week-4.svg" width="100%" alt="gakido · Python  ·  27 stars  ·  2 forks · 10 commits in 7 days" /></a>
   <a href="https://github.com/HappyHackingSpace/ai-tools" title="ai-tools · Python  ·  12 stars  ·  28 forks · 7 commits in 7 days"><img src="./projects/week-5.svg" width="100%" alt="ai-tools · Python  ·  12 stars  ·  28 forks · 7 commits in 7 days" /></a>
@@ -98,20 +98,21 @@ The vt chart also includes vt-site and vt-templates.
 | Repository | Commits (7d) | Stars |
 | :--- | ---: | ---: |
 | [vt](https://github.com/HappyHackingSpace/vt) | 117 | 47 |
-| [newroz](https://github.com/HappyHackingSpace/newroz) | 65 | 1 |
+| [newroz](https://github.com/HappyHackingSpace/newroz) | 67 | 1 |
 | [vt-templates](https://github.com/HappyHackingSpace/vt-templates) | 65 | 9 |
-| [vt-site](https://github.com/HappyHackingSpace/vt-site) | 54 | 4 |
+| [vt-site](https://github.com/HappyHackingSpace/vt-site) | 56 | 4 |
 | [privacy-policy-analyzer](https://github.com/HappyHackingSpace/privacy-policy-analyzer) | 14 | 6 |
 | [gakido](https://github.com/HappyHackingSpace/gakido) | 10 | 27 |
 | [ai-tools](https://github.com/HappyHackingSpace/ai-tools) | 7 | 12 |
 | [awesome-hackathon](https://github.com/HappyHackingSpace/awesome-hackathon) | 7 | 101 |
 | [Misko](https://github.com/HappyHackingSpace/Misko) | 5 | 6 |
 | [funURL](https://github.com/HappyHackingSpace/funURL) | 5 | 6 |
+| [writings](https://github.com/HappyHackingSpace/writings) | 5 | 7 |
 | [knowing-is-owing](https://github.com/HappyHackingSpace/knowing-is-owing) | 4 | 0 |
-| [writings](https://github.com/HappyHackingSpace/writings) | 4 | 7 |
 | [git-reads](https://github.com/HappyHackingSpace/git-reads) | 3 | 4 |
 | [gitbaz](https://github.com/HappyHackingSpace/gitbaz) | 3 | 4 |
 | [osmctl](https://github.com/HappyHackingSpace/osmctl) | 3 | 0 |
+| [scorecard](https://github.com/HappyHackingSpace/scorecard) | 3 | 2 |
 | [sindoq](https://github.com/HappyHackingSpace/sindoq) | 3 | 11 |
 | [HackerTaboo](https://github.com/HappyHackingSpace/HackerTaboo) | 2 | 3 |
 | [LevelUp](https://github.com/HappyHackingSpace/LevelUp) | 2 | 9 |
@@ -120,7 +121,6 @@ The vt chart also includes vt-site and vt-templates.
 | [hacker-taboo-web](https://github.com/HappyHackingSpace/hacker-taboo-web) | 2 | 1 |
 | [jev](https://github.com/HappyHackingSpace/jev) | 2 | 0 |
 | [mewo](https://github.com/HappyHackingSpace/mewo) | 2 | 4 |
-| [scorecard](https://github.com/HappyHackingSpace/scorecard) | 2 | 2 |
 | [AI-Research-Writers-Tool](https://github.com/HappyHackingSpace/AI-Research-Writers-Tool) | 1 | 2 |
 | [CommunityHub](https://github.com/HappyHackingSpace/CommunityHub) | 1 | 3 |
 | [Kurdish-Dataset](https://github.com/HappyHackingSpace/Kurdish-Dataset) | 1 | 6 |

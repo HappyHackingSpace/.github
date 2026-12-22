@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="90" viewBox="0 0 900 90">
-  <title>vt · 236 commits over the last 7 days</title>
+  <title>vt · 238 commits over the last 7 days</title>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #efe9dc }
     .note { fill: #bbb7ae; font-size: 17px }
@@ -30,7 +30,7 @@
       <rect width="32" height="6" fill="#262628"/>
     </pattern>
     <clipPath id="bounds"><rect width="240" height="40"/></clipPath>
-    <clipPath id="active"><path d="M0 32h32v6h-32zM34 32h32v6h-32zM34 24h32v6h-32zM34 16h32v6h-32zM34 8h32v6h-32zM34 0h32v6h-32zM68 32h32v6h-32zM68 24h32v6h-32zM68 16h32v6h-32zM68 8h32v6h-32zM68 0h32v6h-32zM102 32h32v6h-32zM102 24h32v6h-32zM102 16h32v6h-32zM102 8h32v6h-32zM102 0h32v6h-32zM136 32h32v6h-32zM136 24h32v6h-32zM136 16h32v6h-32zM136 8h32v6h-32zM136 0h32v6h-32zM204 32h32v6h-32z"/></clipPath>
+    <clipPath id="active"><path d="M0 32h32v6h-32zM34 32h32v6h-32zM34 24h32v6h-32zM34 16h32v6h-32zM34 8h32v6h-32zM34 0h32v6h-32zM68 32h32v6h-32zM68 24h32v6h-32zM68 16h32v6h-32zM68 8h32v6h-32zM68 0h32v6h-32zM102 32h32v6h-32zM102 24h32v6h-32zM102 16h32v6h-32zM102 8h32v6h-32zM102 0h32v6h-32zM136 32h32v6h-32zM136 24h32v6h-32zM136 16h32v6h-32zM136 8h32v6h-32zM136 0h32v6h-32zM204 32h32v6h-32zM204 24h32v6h-32z"/></clipPath>
     <linearGradient id="beam">
       <stop stop-color="#ffffff" stop-opacity="0"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity=".8"/>
@@ -53,13 +53,13 @@
     <text x="84" y="39" font-size="23" letter-spacing="-.5" font-weight="600">vt</text>
     <text x="84" y="65" class="note">Go  ·  60 stars  ·  15 forks</text>
     <use href="#activity" x="476" y="26"/>
-    <text x="820" y="43" class="count" text-anchor="end">236</text>
+    <text x="820" y="43" class="count" text-anchor="end">238</text>
     <text x="820" y="64" font-size="15" text-anchor="end" style="fill:#a9a59d">commits</text>
   </g>
   <g class="small">
     <text x="84" y="57" font-size="35" font-weight="600" letter-spacing="-1">vt</text>
     <use href="#activity" x="485" y="26"/>
-    <text x="827" y="56" text-anchor="end" style="font-size:35px" class="count">236</text>
+    <text x="827" y="56" text-anchor="end" style="font-size:35px" class="count">238</text>
   </g>
   <path d="M853 52l15-15m-14 0h14v14" fill="none" stroke="#b6b3aa" stroke-width="2.25"/>
 </svg>
