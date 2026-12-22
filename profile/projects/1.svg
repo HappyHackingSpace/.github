@@ -51,7 +51,7 @@
   </g>
   <g class="wide">
     <text x="84" y="39" font-size="23" letter-spacing="-.5" font-weight="600">vt</text>
-    <text x="84" y="65" class="note">Go  ·  60 stars  ·  15 forks</text>
+    <text x="84" y="65" class="note">Go  ·  60 stars  ·  16 forks</text>
     <use href="#activity" x="476" y="26"/>
     <text x="820" y="43" class="count" text-anchor="end">265</text>
     <text x="820" y="64" font-size="15" text-anchor="end" style="fill:#a9a59d">commits</text>
