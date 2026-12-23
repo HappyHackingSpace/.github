@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="90" viewBox="0 0 900 90">
-  <title>vt · 264 commits over the last 30 days</title>
+  <title>vt · 265 commits over the last 30 days</title>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #efe9dc }
     .note { fill: #bbb7ae; font-size: 17px }
@@ -30,7 +30,7 @@
       <rect width="6" height="6" fill="#262628"/>
     </pattern>
     <clipPath id="bounds"><rect width="240" height="40"/></clipPath>
-    <clipPath id="active"><path d="M0 32h6v6h-6zM8 32h6v6h-6zM16 32h6v6h-6zM24 32h6v6h-6zM32 32h6v6h-6zM40 32h6v6h-6zM48 32h6v6h-6zM56 32h6v6h-6zM64 32h6v6h-6zM80 32h6v6h-6zM80 24h6v6h-6zM80 16h6v6h-6zM88 32h6v6h-6zM96 32h6v6h-6zM104 32h6v6h-6zM112 32h6v6h-6zM120 32h6v6h-6zM128 32h6v6h-6zM136 32h6v6h-6zM144 32h6v6h-6zM144 24h6v6h-6zM152 32h6v6h-6zM160 32h6v6h-6zM168 32h6v6h-6zM176 32h6v6h-6zM184 32h6v6h-6zM184 24h6v6h-6zM184 16h6v6h-6zM184 8h6v6h-6zM184 0h6v6h-6zM192 32h6v6h-6zM192 24h6v6h-6zM192 16h6v6h-6zM192 8h6v6h-6zM192 0h6v6h-6zM200 32h6v6h-6zM200 24h6v6h-6zM200 16h6v6h-6zM200 8h6v6h-6zM200 0h6v6h-6zM208 32h6v6h-6zM208 24h6v6h-6zM208 16h6v6h-6zM208 8h6v6h-6zM208 0h6v6h-6zM224 32h6v6h-6zM224 24h6v6h-6z"/></clipPath>
+    <clipPath id="active"><path d="M0 32h6v6h-6zM8 32h6v6h-6zM16 32h6v6h-6zM24 32h6v6h-6zM32 32h6v6h-6zM40 32h6v6h-6zM48 32h6v6h-6zM56 32h6v6h-6zM64 32h6v6h-6zM80 32h6v6h-6zM80 24h6v6h-6zM80 16h6v6h-6zM88 32h6v6h-6zM96 32h6v6h-6zM104 32h6v6h-6zM112 32h6v6h-6zM120 32h6v6h-6zM128 32h6v6h-6zM136 32h6v6h-6zM144 32h6v6h-6zM144 24h6v6h-6zM152 32h6v6h-6zM160 32h6v6h-6zM168 32h6v6h-6zM176 32h6v6h-6zM184 32h6v6h-6zM184 24h6v6h-6zM184 16h6v6h-6zM184 8h6v6h-6zM184 0h6v6h-6zM192 32h6v6h-6zM192 24h6v6h-6zM192 16h6v6h-6zM192 8h6v6h-6zM192 0h6v6h-6zM200 32h6v6h-6zM200 24h6v6h-6zM200 16h6v6h-6zM200 8h6v6h-6zM200 0h6v6h-6zM208 32h6v6h-6zM208 24h6v6h-6zM208 16h6v6h-6zM208 8h6v6h-6zM208 0h6v6h-6zM224 32h6v6h-6zM224 24h6v6h-6zM232 32h6v6h-6z"/></clipPath>
     <linearGradient id="beam">
       <stop stop-color="#ffffff" stop-opacity="0"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity=".8"/>
@@ -53,13 +53,13 @@
     <text x="84" y="39" font-size="23" letter-spacing="-.5" font-weight="600">vt</text>
     <text x="84" y="65" class="note">Go  ·  60 stars  ·  16 forks</text>
     <use href="#activity" x="476" y="26"/>
-    <text x="820" y="43" class="count" text-anchor="end">264</text>
+    <text x="820" y="43" class="count" text-anchor="end">265</text>
     <text x="820" y="64" font-size="15" text-anchor="end" style="fill:#a9a59d">commits</text>
   </g>
   <g class="small">
     <text x="84" y="57" font-size="35" font-weight="600" letter-spacing="-1">vt</text>
     <use href="#activity" x="485" y="26"/>
-    <text x="827" y="56" text-anchor="end" style="font-size:35px" class="count">264</text>
+    <text x="827" y="56" text-anchor="end" style="font-size:35px" class="count">265</text>
   </g>
   <path d="M853 52l15-15m-14 0h14v14" fill="none" stroke="#b6b3aa" stroke-width="2.25"/>
 </svg>
