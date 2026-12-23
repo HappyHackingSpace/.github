@@ -154,24 +154,24 @@ The vt chart also includes vt-site and vt-templates.
 
 <a href="https://happyhacking.space/team#community"><img src="./contributors.jpg" width="100%" alt="The yellow HHS smiley surrounded by contributor avatars" /></a>
 
-[Meet all 227 contributors](https://happyhacking.space/team#community) from across our public projects.
+[Meet all 228 contributors](https://happyhacking.space/team#community) from across our public projects.
 
 <details>
-<summary>46 contributors in the last 30 days</summary>
+<summary>49 contributors in the last 30 days</summary>
 
 Counts include commits, issues opened and pull requests updated in public projects.
 
 | Contributor | Activity |
 | :--- | :--- |
-| [omarkurt](https://github.com/omarkurt) | 193 commits · 101 issues · 86 PRs |
-| [dogancanbakir](https://github.com/dogancanbakir) | 64 commits · 93 issues · 166 PRs |
-| [yakupturhan0](https://github.com/yakupturhan0) | 43 commits · 112 issues · 11 PRs |
-| [Atacanow](https://github.com/Atacanow) | 15 commits · 5 PRs |
+| [omarkurt](https://github.com/omarkurt) | 195 commits · 101 issues · 87 PRs |
+| [dogancanbakir](https://github.com/dogancanbakir) | 64 commits · 118 issues · 196 PRs |
+| [yakupturhan0](https://github.com/yakupturhan0) | 49 commits · 113 issues · 12 PRs |
+| [Atacanow](https://github.com/Atacanow) | 20 commits · 1 issue · 14 PRs |
 | [mirackayikci](https://github.com/mirackayikci) | 4 commits · 1 issue · 2 PRs |
 | [ibrahimkizilarslan](https://github.com/ibrahimkizilarslan) | 2 commits · 2 PRs |
-| [zColdWater](https://github.com/zColdWater) | 2 commits · 1 PR |
+| [Bawer210](https://github.com/Bawer210) | 1 commit · 1 issue · 2 PRs |
 | [LanternW](https://github.com/LanternW) | 1 commit · 2 PRs |
-| [garmoths](https://github.com/garmoths) | 3 PRs |
+| [garmoths](https://github.com/garmoths) | 1 issue · 3 PRs |
 | [ZhangcanDing](https://github.com/ZhangcanDing) | 1 commit · 1 PR |
 | [arseneHuot](https://github.com/arseneHuot) | 1 commit · 1 PR |
 | [blowxian](https://github.com/blowxian) | 1 commit · 1 PR |
@@ -185,8 +185,8 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [pacocartones](https://github.com/pacocartones) | 1 commit · 1 PR |
 | [simon-vasconcelos-lee](https://github.com/simon-vasconcelos-lee) | 1 commit · 1 PR |
 | [HalitGumus](https://github.com/HalitGumus) | 2 PRs |
+| [rumetsasmaz](https://github.com/rumetsasmaz) | 2 PRs |
 | [runshouse](https://github.com/runshouse) | 2 PRs |
-| [Bawer210](https://github.com/Bawer210) | 1 PR |
 | [JerryLiang](https://github.com/JerryLiang) | 1 PR |
 | [KishSiva](https://github.com/KishSiva) | 1 PR |
 | [Mariamomar12](https://github.com/Mariamomar12) | 1 PR |
@@ -197,10 +197,12 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [dmytrochel](https://github.com/dmytrochel) | 1 PR |
 | [edwardleoni](https://github.com/edwardleoni) | 1 PR |
 | [faizalmy](https://github.com/faizalmy) | 1 PR |
+| [ghost](https://github.com/ghost) | 1 PR |
 | [gravixrdp](https://github.com/gravixrdp) | 1 PR |
 | [infinblock-user](https://github.com/infinblock-user) | 1 PR |
 | [itsloukman](https://github.com/itsloukman) | 1 PR |
 | [jay23606](https://github.com/jay23606) | 1 PR |
+| [kiriproject](https://github.com/kiriproject) | 1 PR |
 | [kommaks-i](https://github.com/kommaks-i) | 1 PR |
 | [pluginmd](https://github.com/pluginmd) | 1 PR |
 | [pragyaonherlaptop](https://github.com/pragyaonherlaptop) | 1 PR |
@@ -208,6 +210,7 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [serhii-baraniuk](https://github.com/serhii-baraniuk) | 1 PR |
 | [soler-yang](https://github.com/soler-yang) | 1 PR |
 | [theguysaccount](https://github.com/theguysaccount) | 1 PR |
+| [zColdWater](https://github.com/zColdWater) | 1 PR |
 | [defneates2121-cell](https://github.com/defneates2121-cell) | 1 issue |
 
 </details>
