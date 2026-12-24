@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="90" viewBox="0 0 900 90">
-  <title>ai-tools · 18 commits over the last 30 days</title>
+  <title>Misko · 18 commits over the last 30 days</title>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #efe9dc }
     .note { fill: #bbb7ae; font-size: 17px }
@@ -30,7 +30,7 @@
       <rect width="6" height="6" fill="#262628"/>
     </pattern>
     <clipPath id="bounds"><rect width="240" height="40"/></clipPath>
-    <clipPath id="active"><path d="M112 32h6v6h-6zM120 32h6v6h-6zM120 24h6v6h-6zM120 16h6v6h-6zM176 32h6v6h-6zM176 24h6v6h-6zM176 16h6v6h-6zM184 32h6v6h-6zM224 32h6v6h-6zM224 24h6v6h-6z"/></clipPath>
+    <clipPath id="active"><path d="M24 32h6v6h-6zM24 24h6v6h-6zM40 32h6v6h-6zM40 24h6v6h-6zM56 32h6v6h-6zM72 32h6v6h-6zM96 32h6v6h-6zM96 24h6v6h-6zM96 16h6v6h-6zM152 32h6v6h-6zM176 32h6v6h-6zM192 32h6v6h-6zM192 24h6v6h-6zM208 32h6v6h-6z"/></clipPath>
     <linearGradient id="beam">
       <stop stop-color="#ffffff" stop-opacity="0"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity=".8"/>
@@ -47,17 +47,17 @@
   <rect width="900" height="90" fill="#0a0a0b" rx="7"/>
   <g transform="translate(22 26)">
     <rect width="40" height="40" fill="url(#cells)"/>
-    <path class="mark" d="M0 0h6v6h-6zM32 0h6v6h-6zM0 8h6v6h-6zM32 8h6v6h-6zM16 8h6v6h-6zM16 16h6v6h-6zM0 24h6v6h-6zM32 24h6v6h-6zM16 24h6v6h-6zM0 32h6v6h-6zM32 32h6v6h-6z" fill="#ffd82b"/>
+    <path class="mark" d="M8 0h6v6h-6zM24 0h6v6h-6zM0 8h6v6h-6zM32 8h6v6h-6zM16 8h6v6h-6zM0 16h6v6h-6zM32 16h6v6h-6zM8 16h6v6h-6zM24 16h6v6h-6zM16 16h6v6h-6zM0 24h6v6h-6zM32 24h6v6h-6zM0 32h6v6h-6zM32 32h6v6h-6zM8 32h6v6h-6zM24 32h6v6h-6zM16 32h6v6h-6z" fill="#ffd82b"/>
   </g>
   <g class="wide">
-    <text x="84" y="39" font-size="23" letter-spacing="-.5" font-weight="600">ai-tools</text>
-    <text x="84" y="65" class="note">Python  ·  12 stars  ·  29 forks</text>
+    <text x="84" y="39" font-size="23" letter-spacing="-.5" font-weight="600">Misko</text>
+    <text x="84" y="65" class="note">Go  ·  6 stars  ·  4 forks</text>
     <use href="#activity" x="476" y="26"/>
     <text x="820" y="43" class="count" text-anchor="end">18</text>
     <text x="820" y="64" font-size="15" text-anchor="end" style="fill:#a9a59d">commits</text>
   </g>
   <g class="small">
-    <text x="84" y="57" font-size="35" font-weight="600" letter-spacing="-1">ai-tools</text>
+    <text x="84" y="57" font-size="35" font-weight="600" letter-spacing="-1">Misko</text>
     <use href="#activity" x="485" y="26"/>
     <text x="827" y="56" text-anchor="end" style="font-size:35px" class="count">18</text>
   </g>
