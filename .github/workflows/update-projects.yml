@@ -31,6 +31,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BANNED_GITHUB_USERS: ${{ secrets.BANNED_GITHUB_USERS }}
+          # Read-only token for the org's private repositories, which GITHUB_TOKEN
+          # cannot see. They only add people and activity, never project rows.
+          PRIVATE_STATS_TOKEN: ${{ secrets.PRIVATE_STATS_TOKEN }}
           SCHEDULE: ${{ github.event.schedule }}
         run: |
           if [ "$SCHEDULE" = '7-57/10 * * * *' ]; then

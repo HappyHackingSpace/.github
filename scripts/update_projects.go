@@ -219,7 +219,8 @@ func startOfWindow(now time.Time) time.Time {
 	return time.Date(local.Year(), local.Month(), local.Day()-29, 0, 0, 0, 0, local.Location()).UTC()
 }
 
-func collect(ctx context.Context, client *gh.Client, now time.Time) (snapshot, error) {
+// private reads the org's private repositories and may be nil.
+func collect(ctx context.Context, client, private *gh.Client, now time.Time) (snapshot, error) {
 	data := snapshot{People: contributors{}, Faces: map[string]int64{}}
 	repos, err := fetchOrgRepos(client, ctx)
 	if err != nil {
@@ -242,6 +243,11 @@ func collect(ctx context.Context, client *gh.Client, now time.Time) (snapshot, e
 		}
 		data.Projects = append(data.Projects, stats)
 	}
+	if private != nil {
+		if err := collectPrivate(ctx, private, since, &data); err != nil {
+			return data, err
+		}
+	}
 	for _, login := range strings.Split(os.Getenv("BANNED_GITHUB_USERS"), ",") {
 		key := strings.ToLower(strings.TrimSpace(login))
 		delete(data.People, key)
@@ -258,8 +264,7 @@ func main() {
 	ctx := context.Background()
 	client := gh.NewClient(nil)
 	if token := os.Getenv("GITHUB_TOKEN"); token != "" {
-		ts := oauth2.StaticTokenSource(&oauth2.Token{AccessToken: token})
-		client = gh.NewClient(oauth2.NewClient(ctx, ts))
+		client = tokenClient(ctx, token)
 	}
 	if *serve {
 		log.Fatal(serveProfile(client, *port))
@@ -270,7 +275,14 @@ func main() {
 		feed := projectFeed{client: client}
 		data.Projects, _, err = feed.read(ctx, time.Now())
 	} else {
-		data, err = collect(ctx, client, time.Now())
+		// This repository's GITHUB_TOKEN cannot read other repositories, so
+		// private ones need a token of their own. Without it the profile stays
+		// public-only.
+		var private *gh.Client
+		if token := os.Getenv("PRIVATE_STATS_TOKEN"); token != "" {
+			private = tokenClient(ctx, token)
+		}
+		data, err = collect(ctx, client, private, time.Now())
 	}
 	if err != nil {
 		panic(err)
@@ -338,4 +350,8 @@ func updateProfile(ctx context.Context, dir string, data snapshot) error {
 		}
 	}
 	return os.WriteFile(path, []byte(next), 0644)
+}
+
+func tokenClient(ctx context.Context, token string) *gh.Client {
+	return gh.NewClient(oauth2.NewClient(ctx, oauth2.StaticTokenSource(&oauth2.Token{AccessToken: token})))
 }
