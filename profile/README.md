@@ -17,7 +17,7 @@ Our most active projects over the last 30 days. Each column shows one day of com
 
 <p>
   <a href="https://github.com/HappyHackingSpace/vt" title="Vulnerable Target (VT) is a specialized tool designed for security professionals, researchers, and educators that creates intentionally vulnerable environments across multiple platforms."><img src="./projects/1.svg" width="100%" alt="vt · Go  ·  60 stars  ·  16 forks · 264 commits in 30 days" /></a>
-  <a href="https://github.com/HappyHackingSpace/clause" title="A command-line tool that automatically fetches, analyzes, and scores website privacy policies using AI to highlight strengths, risks, and recommendations."><img src="./projects/2.svg" width="100%" alt="clause · Python  ·  6 stars  ·  3 forks · 138 commits in 30 days" /></a>
+  <a href="https://github.com/HappyHackingSpace/clause" title="A command-line tool that automatically fetches, analyzes, and scores website privacy policies using AI to highlight strengths, risks, and recommendations."><img src="./projects/2.svg" width="100%" alt="clause · Python  ·  7 stars  ·  4 forks · 141 commits in 30 days" /></a>
   <a href="https://github.com/HappyHackingSpace/newroz" title="newroz · C++  ·  1 star  ·  5 forks · 82 commits in 30 days"><img src="./projects/3.svg" width="100%" alt="newroz · C++  ·  1 star  ·  5 forks · 82 commits in 30 days" /></a>
   <a href="https://github.com/HappyHackingSpace/gakido" title="gakido (餓鬼道) - the hungry ghost"><img src="./projects/4.svg" width="100%" alt="gakido · Python  ·  27 stars  ·  2 forks · 28 commits in 30 days" /></a>
   <a href="https://github.com/HappyHackingSpace/Misko" title="Behavioral testing management system for laboratory mice."><img src="./projects/5.svg" width="100%" alt="Misko · Go  ·  6 stars  ·  4 forks · 18 commits in 30 days" /></a>
@@ -32,7 +32,7 @@ The vt chart also includes vt-site and vt-templates.
 
 | Repository | Commits (30d) | Stars |
 | :--- | ---: | ---: |
-| [clause](https://github.com/HappyHackingSpace/clause) | 138 | 6 |
+| [clause](https://github.com/HappyHackingSpace/clause) | 141 | 7 |
 | [vt](https://github.com/HappyHackingSpace/vt) | 121 | 47 |
 | [vt-templates](https://github.com/HappyHackingSpace/vt-templates) | 87 | 9 |
 | [newroz](https://github.com/HappyHackingSpace/newroz) | 82 | 1 |
@@ -82,7 +82,7 @@ The vt chart also includes vt-site and vt-templates.
 
 <p>
   <a href="https://github.com/HappyHackingSpace/vt" title="Vulnerable Target (VT) is a specialized tool designed for security professionals, researchers, and educators that creates intentionally vulnerable environments across multiple platforms."><img src="./projects/week-1.svg" width="100%" alt="vt · Go  ·  60 stars  ·  16 forks · 180 commits in 7 days" /></a>
-  <a href="https://github.com/HappyHackingSpace/clause" title="A command-line tool that automatically fetches, analyzes, and scores website privacy policies using AI to highlight strengths, risks, and recommendations."><img src="./projects/week-2.svg" width="100%" alt="clause · Python  ·  6 stars  ·  3 forks · 138 commits in 7 days" /></a>
+  <a href="https://github.com/HappyHackingSpace/clause" title="A command-line tool that automatically fetches, analyzes, and scores website privacy policies using AI to highlight strengths, risks, and recommendations."><img src="./projects/week-2.svg" width="100%" alt="clause · Python  ·  7 stars  ·  4 forks · 141 commits in 7 days" /></a>
   <a href="https://github.com/HappyHackingSpace/newroz" title="newroz · C++  ·  1 star  ·  5 forks · 82 commits in 7 days"><img src="./projects/week-3.svg" width="100%" alt="newroz · C++  ·  1 star  ·  5 forks · 82 commits in 7 days" /></a>
   <a href="https://github.com/HappyHackingSpace/gakido" title="gakido (餓鬼道) - the hungry ghost"><img src="./projects/week-4.svg" width="100%" alt="gakido · Python  ·  27 stars  ·  2 forks · 27 commits in 7 days" /></a>
   <a href="https://github.com/HappyHackingSpace/gitbaz" title="GitHub contributor context tool"><img src="./projects/week-5.svg" width="100%" alt="gitbaz · TypeScript  ·  4 stars  ·  2 forks · 6 commits in 7 days" /></a>
@@ -97,7 +97,7 @@ The vt chart also includes vt-site and vt-templates.
 
 | Repository | Commits (7d) | Stars |
 | :--- | ---: | ---: |
-| [clause](https://github.com/HappyHackingSpace/clause) | 138 | 6 |
+| [clause](https://github.com/HappyHackingSpace/clause) | 141 | 7 |
 | [newroz](https://github.com/HappyHackingSpace/newroz) | 82 | 1 |
 | [vt](https://github.com/HappyHackingSpace/vt) | 64 | 47 |
 | [vt-templates](https://github.com/HappyHackingSpace/vt-templates) | 60 | 9 |
@@ -153,25 +153,28 @@ The vt chart also includes vt-site and vt-templates.
 
 <a href="https://happyhacking.space/team#community"><img src="./contributors.jpg" width="100%" alt="The yellow HHS smiley surrounded by contributor avatars" /></a>
 
-[Meet all 233 contributors](https://happyhacking.space/team#community) from across our public projects.
+[Meet all 235 contributors](https://happyhacking.space/team#community) from across our public projects.
 
 <details>
-<summary>51 contributors in the last 30 days</summary>
+<summary>56 contributors in the last 30 days</summary>
 
 Counts include commits, issues opened and pull requests updated in public projects.
 
 | Contributor | Activity |
 | :--- | :--- |
-| [dogancanbakir](https://github.com/dogancanbakir) | 135 commits · 144 issues · 229 PRs |
-| [omarkurt](https://github.com/omarkurt) | 194 commits · 101 issues · 87 PRs |
-| [yakupturhan0](https://github.com/yakupturhan0) | 50 commits · 116 issues · 12 PRs |
+| [dogancanbakir](https://github.com/dogancanbakir) | 2787 commits · 1448 issues · 1916 PRs |
+| [omarkurt](https://github.com/omarkurt) | 283 commits · 113 issues · 120 PRs |
+| [ArjinAlbay](https://github.com/ArjinAlbay) | 183 commits · 3 issues · 3 PRs |
+| [yakupturhan0](https://github.com/yakupturhan0) | 50 commits · 116 issues · 21 PRs |
 | [Atacanow](https://github.com/Atacanow) | 20 commits · 1 issue · 15 PRs |
+| [ahsentekd](https://github.com/ahsentekd) | 12 commits |
+| [ezyasin](https://github.com/ezyasin) | 8 commits · 3 PRs |
+| [garmoths](https://github.com/garmoths) | 5 commits · 4 issues · 3 PRs |
 | [mirackayikci](https://github.com/mirackayikci) | 4 commits · 1 issue · 2 PRs |
 | [rumetsasmaz](https://github.com/rumetsasmaz) | 1 commit · 4 PRs |
 | [ibrahimkizilarslan](https://github.com/ibrahimkizilarslan) | 2 commits · 2 PRs |
 | [Bawer210](https://github.com/Bawer210) | 1 commit · 1 issue · 2 PRs |
 | [LanternW](https://github.com/LanternW) | 1 commit · 2 PRs |
-| [garmoths](https://github.com/garmoths) | 1 issue · 3 PRs |
 | [ZhangcanDing](https://github.com/ZhangcanDing) | 1 commit · 1 PR |
 | [acedatacloud-dev](https://github.com/acedatacloud-dev) | 1 commit · 1 PR |
 | [arseneHuot](https://github.com/arseneHuot) | 1 commit · 1 PR |
@@ -189,8 +192,11 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [serhii-baraniuk](https://github.com/serhii-baraniuk) | 1 commit · 1 PR |
 | [simon-vasconcelos-lee](https://github.com/simon-vasconcelos-lee) | 1 commit · 1 PR |
 | [HalitGumus](https://github.com/HalitGumus) | 2 PRs |
+| [MuslimeKaya](https://github.com/MuslimeKaya) | 2 PRs |
 | [pluginmd](https://github.com/pluginmd) | 2 PRs |
+| [pushkarsingh32](https://github.com/pushkarsingh32) | 2 PRs |
 | [runshouse](https://github.com/runshouse) | 2 PRs |
+| [recepgunes1](https://github.com/recepgunes1) | 2 issues |
 | [JerryLiang](https://github.com/JerryLiang) | 1 PR |
 | [KishSiva](https://github.com/KishSiva) | 1 PR |
 | [Mariamomar12](https://github.com/Mariamomar12) | 1 PR |
@@ -208,7 +214,6 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [jay23606](https://github.com/jay23606) | 1 PR |
 | [kiriproject](https://github.com/kiriproject) | 1 PR |
 | [pragyaonherlaptop](https://github.com/pragyaonherlaptop) | 1 PR |
-| [pushkarsingh32](https://github.com/pushkarsingh32) | 1 PR |
 | [ricco020](https://github.com/ricco020) | 1 PR |
 | [soler-yang](https://github.com/soler-yang) | 1 PR |
 | [theguysaccount](https://github.com/theguysaccount) | 1 PR |
