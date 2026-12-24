@@ -21,7 +21,7 @@ type fixtureTransport func(*http.Request) (*http.Response, error)
 
 func (f fixtureTransport) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
 
-func TestPublicActivity(t *testing.T) {
+func TestActivity(t *testing.T) {
 	t.Setenv("BANNED_GITHUB_USERS", " hidden ,Other")
 	now := time.Date(2026, 10, 30, 12, 0, 0, 0, time.UTC)
 	since := time.Date(2026, 9, 30, 21, 0, 0, 0, time.UTC)
@@ -31,10 +31,20 @@ func TestPublicActivity(t *testing.T) {
 		q := r.URL.Query()
 		switch r.URL.Path {
 		case "/orgs/HappyHackingSpace/repos":
-			if q.Get("type") != "public" {
-				t.Error("request must be limited to public repositories")
+			switch q.Get("type") {
+			case "public":
+				body = `[{"name":"vt"},{"name":"private","private":true},{"name":"old","archived":true},{"name":".github"},{"name":"fork","fork":true}]`
+			case "private":
+				body = `[{"name":"secret-app","private":true,"size":1},{"name":"secret-fork","private":true,"fork":true}]`
+			default:
+				t.Errorf("unexpected repository type %q", q.Get("type"))
 			}
-			body = `[{"name":"vt"},{"name":"private","private":true},{"name":"old","archived":true},{"name":".github"},{"name":"fork","fork":true}]`
+		case "/repos/HappyHackingSpace/secret-app/contributors":
+			body = `[{"login":"sam","id":2,"type":"User"},{"login":"inside","id":11,"type":"User"}]`
+		case "/repos/HappyHackingSpace/secret-app/commits":
+			body = `[{"author":{"login":"inside"},"commit":{"committer":{"date":"2026-10-03T00:00:00Z"}}},{"author":{"login":"sam"},"commit":{"committer":{"date":"2026-10-04T00:00:00Z"}}}]`
+		case "/repos/HappyHackingSpace/secret-app/issues":
+			body = `[]`
 		case "/repos/HappyHackingSpace/old/contributors":
 			body = `[{"login":"alumni","id":7,"type":"User"}]`
 		case "/repos/HappyHackingSpace/vt/contributors":
@@ -61,8 +71,8 @@ func TestPublicActivity(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(data.Faces) != 2 || data.Faces["sam"] != 2 || data.Faces["alumni"] != 7 {
-		t.Fatalf("unexpected public wall %v", data.Faces)
+	if len(data.Faces) != 3 || data.Faces["sam"] != 2 || data.Faces["alumni"] != 7 || data.Faces["inside"] != 11 {
+		t.Fatalf("unexpected wall %v", data.Faces)
 	}
 	if len(data.Projects) != 1 || data.Projects[0].Name != "vt" {
 		t.Fatalf("unexpected repositories %+v", data.Projects)
@@ -73,7 +83,7 @@ func TestPublicActivity(t *testing.T) {
 	}
 	people := data.People
 	sam := people["sam"]
-	if len(people) != 1 || sam == nil || sam.Commits != 1 || sam.PRs != 1 || sam.Issues != 1 {
+	if len(people) != 2 || sam == nil || sam.Commits != 2 || sam.PRs != 1 || sam.Issues != 1 || people["inside"].Commits != 1 {
 		t.Fatalf("unexpected contributors %v, sam %+v", people, sam)
 	}
 }

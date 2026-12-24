@@ -242,6 +242,9 @@ func collect(ctx context.Context, client *gh.Client, now time.Time) (snapshot, e
 		}
 		data.Projects = append(data.Projects, stats)
 	}
+	if err := collectPrivate(ctx, client, since, &data); err != nil {
+		return data, err
+	}
 	for _, login := range strings.Split(os.Getenv("BANNED_GITHUB_USERS"), ",") {
 		key := strings.ToLower(strings.TrimSpace(login))
 		delete(data.People, key)
