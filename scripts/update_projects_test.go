@@ -67,7 +67,7 @@ func TestActivity(t *testing.T) {
 		}
 		return &http.Response{StatusCode: http.StatusOK, Header: headers, Body: io.NopCloser(strings.NewReader(body)), Request: r}, nil
 	})})
-	data, err := collect(context.Background(), client, now)
+	data, err := collect(context.Background(), client, client, now)
 	if err != nil {
 		t.Fatal(err)
 	}
