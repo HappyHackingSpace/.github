@@ -179,6 +179,11 @@
     "kind": "meetup",
     "name": "Open Source Sundays"
   },
+  "1863270737fdba79ca04ec8e73e032c32f718774": {
+    "start": 1798650000,
+    "kind": "workshop",
+    "name": "happy-15x-yazilim-atolyesi"
+  },
   "194ed84a9a60e8ba41236245cafd3105caeb9a05": {
     "start": 1756054800,
     "kind": "meetup",
@@ -729,6 +734,11 @@
     "kind": "meetup",
     "name": "HHS Academy: English Club - Make English your Superpower ⚡"
   },
+  "76019ee06fe1363faeff3ad9889982bb6a489eeb": {
+    "start": 1798045200,
+    "kind": "workshop",
+    "name": "happy-15x-yazilim-atolyesi-2026-12-23"
+  },
   "7752231411ad3a3f27a0afbbd2fac5ab7d6b5fca": {
     "start": 1760868000,
     "kind": "meetup",
@@ -773,11 +783,6 @@
     "start": 1769101200,
     "kind": "event",
     "name": "web-automation-for-hackers-0fb75365"
-  },
-  "7c337477368cc43e510745c9b901dff9609db175": {
-    "start": 1798221600,
-    "kind": "meetup",
-    "name": "Open Source Fridays"
   },
   "7dd085d1897c20f7a11f39bce6d0c045a10a374e": {
     "start": 1785520800,
@@ -1608,6 +1613,11 @@
     "start": 1752685200,
     "kind": "meetup",
     "name": "Competitive Programming Club - Weekly Challenge"
+  },
+  "f2c56bf420386b550022f49dea91a69f2330f607": {
+    "start": 1798218000,
+    "kind": "meetup",
+    "name": "Open Source Fridays"
   },
   "f360e05a294eac563c9f09759216191e4d25c725": {
     "start": 1746192900,
