@@ -169,6 +169,24 @@ func (c ContributorStats) activity() string {
 }
 
 func formatContributorsMarkdown(people contributors) string {
+	label := "contributors"
+	if len(people) == 1 {
+		label = "contributor"
+	}
+	return contributorTable(people, fmt.Sprintf("%d %s in the last 30 days", len(people), label),
+		"Counts include commits, issues opened and pull requests updated in public projects.")
+}
+
+func formatAllTimeMarkdown(people contributors) string {
+	label := "contributors"
+	if len(people) == 1 {
+		label = "contributor"
+	}
+	return contributorTable(people, fmt.Sprintf("%d %s of all time", len(people), label),
+		"Counts are commits across all our projects since the start.")
+}
+
+func contributorTable(people contributors, summary, note string) string {
 	var list []*ContributorStats
 	for _, c := range people {
 		list = append(list, c)
@@ -181,12 +199,7 @@ func formatContributorsMarkdown(people contributors) string {
 	})
 
 	var b strings.Builder
-	label := "contributors"
-	if len(list) == 1 {
-		label = "contributor"
-	}
-	fmt.Fprintf(&b, "<details>\n<summary>%d %s in the last 30 days</summary>\n\n", len(list), label)
-	b.WriteString("Counts include commits, issues opened and pull requests updated in public projects.\n\n")
+	fmt.Fprintf(&b, "<details>\n<summary>%s</summary>\n\n%s\n\n", summary, note)
 	b.WriteString("| Contributor | Activity |\n| :--- | :--- |\n")
 	for _, c := range list {
 		fmt.Fprintf(&b, "| [%s](%s) | %s |\n", c.Login, c.ProfileURL, c.activity())
@@ -212,6 +225,7 @@ type snapshot struct {
 	Oak      []byte
 	People   contributors
 	Faces    map[string]int64
+	AllTime  contributors
 }
 
 func startOfWindow(now time.Time) time.Time {
@@ -221,14 +235,14 @@ func startOfWindow(now time.Time) time.Time {
 
 // private reads the org's private repositories and may be nil.
 func collect(ctx context.Context, client, private *gh.Client, now time.Time) (snapshot, error) {
-	data := snapshot{People: contributors{}, Faces: map[string]int64{}}
+	data := snapshot{People: contributors{}, Faces: map[string]int64{}, AllTime: contributors{}}
 	repos, err := fetchOrgRepos(client, ctx)
 	if err != nil {
 		return data, err
 	}
 	since := startOfWindow(now)
 	for _, repo := range repos {
-		if err := fetchFaces(ctx, client, repo.GetName(), data.Faces); err != nil {
+		if err := fetchFaces(ctx, client, repo.GetName(), data.Faces, data.AllTime); err != nil {
 			return data, fmt.Errorf("contributors for %s: %w", repo.GetName(), err)
 		}
 		if repo.GetArchived() || slices.Contains(excludedProjects, repo.GetName()) {
@@ -252,6 +266,7 @@ func collect(ctx context.Context, client, private *gh.Client, now time.Time) (sn
 		key := strings.ToLower(strings.TrimSpace(login))
 		delete(data.People, key)
 		delete(data.Faces, key)
+		delete(data.AllTime, key)
 	}
 	return data, nil
 }
@@ -326,6 +341,9 @@ func updateProfile(ctx context.Context, dir string, data snapshot) error {
 `, count)
 		if len(data.People) > 0 {
 			section += "\n" + formatContributorsMarkdown(data.People)
+		}
+		if len(data.AllTime) > 0 {
+			section += "\n" + formatAllTimeMarkdown(data.AllTime)
 		}
 		next, err = replaceSection(next, "CONTRIBUTORS", section)
 		if err != nil {

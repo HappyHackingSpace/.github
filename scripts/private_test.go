@@ -19,7 +19,7 @@ func TestPrivateErrorsNameNoRepository(t *testing.T) {
 		}
 		return &http.Response{StatusCode: status, Header: http.Header{}, Body: io.NopCloser(strings.NewReader(body)), Request: r}, nil
 	})})
-	data := snapshot{People: contributors{}, Faces: map[string]int64{}}
+	data := snapshot{People: contributors{}, Faces: map[string]int64{}, AllTime: contributors{}}
 	err := collectPrivate(context.Background(), client, time.Now(), &data)
 	if err == nil || strings.Contains(err.Error(), "secret") {
 		t.Fatalf("errors must not name the repository: %v", err)

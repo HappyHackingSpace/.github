@@ -34,7 +34,7 @@ func collectPrivate(ctx context.Context, client *gh.Client, since time.Time, dat
 			if !repo.GetPrivate() || repo.GetFork() {
 				continue
 			}
-			if err := fetchFaces(ctx, client, repo.GetName(), data.Faces); err != nil {
+			if err := fetchFaces(ctx, client, repo.GetName(), data.Faces, data.AllTime); err != nil {
 				return errPrivate(err)
 			}
 			if repo.GetArchived() || slices.Contains(excludedProjects, repo.GetName()) {

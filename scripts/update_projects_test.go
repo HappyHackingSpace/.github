@@ -40,15 +40,15 @@ func TestActivity(t *testing.T) {
 				t.Errorf("unexpected repository type %q", q.Get("type"))
 			}
 		case "/repos/HappyHackingSpace/secret-app/contributors":
-			body = `[{"login":"sam","id":2,"type":"User"},{"login":"inside","id":11,"type":"User"}]`
+			body = `[{"login":"sam","id":2,"type":"User","contributions":3},{"login":"inside","id":11,"type":"User","contributions":4}]`
 		case "/repos/HappyHackingSpace/secret-app/commits":
 			body = `[{"author":{"login":"inside"},"commit":{"committer":{"date":"2026-10-03T00:00:00Z"}}},{"author":{"login":"sam"},"commit":{"committer":{"date":"2026-10-04T00:00:00Z"}}}]`
 		case "/repos/HappyHackingSpace/secret-app/issues":
 			body = `[]`
 		case "/repos/HappyHackingSpace/old/contributors":
-			body = `[{"login":"alumni","id":7,"type":"User"}]`
+			body = `[{"login":"alumni","id":7,"type":"User","contributions":1}]`
 		case "/repos/HappyHackingSpace/vt/contributors":
-			body = `[{"login":"sam","id":2,"type":"User"},{"login":"Copilot","id":8,"type":"User"},{"login":"Hidden","id":10,"type":"User"},{"login":"bot","id":12,"type":"Bot"}]`
+			body = `[{"login":"sam","id":2,"type":"User","contributions":5},{"login":"Copilot","id":8,"type":"User"},{"login":"Hidden","id":10,"type":"User"},{"login":"bot","id":12,"type":"Bot"}]`
 		case "/repos/HappyHackingSpace/vt/commits":
 			body = `[{"author":{"login":"sam"},"commit":{"committer":{"date":"2026-10-01T02:00:00Z"}}},{"author":null,"commit":{"committer":{"date":"2026-10-29T21:00:00Z"}}},{"author":{"login":"build[bot]"},"commit":{"committer":{"date":"2026-10-29T20:59:59Z"}}}]`
 		case "/repos/HappyHackingSpace/vt/issues":
@@ -73,6 +73,9 @@ func TestActivity(t *testing.T) {
 	}
 	if len(data.Faces) != 3 || data.Faces["sam"] != 2 || data.Faces["alumni"] != 7 || data.Faces["inside"] != 11 {
 		t.Fatalf("unexpected wall %v", data.Faces)
+	}
+	if len(data.AllTime) != 3 || data.AllTime["sam"].Commits != 8 || data.AllTime["inside"].Commits != 4 || data.AllTime["alumni"].Commits != 1 {
+		t.Fatalf("unexpected all-time totals %+v", data.AllTime)
 	}
 	if len(data.Projects) != 1 || data.Projects[0].Name != "vt" {
 		t.Fatalf("unexpected repositories %+v", data.Projects)
@@ -101,6 +104,13 @@ func TestProfileSections(t *testing.T) {
 	users := formatContributorsMarkdown(people)
 	if !strings.Contains(users, "13 contributors") || !strings.Contains(users, "[user12]") || strings.Index(users, "[user00]") > strings.Index(users, "[user12]") {
 		t.Fatal("expected every contributor in the table, ties ordered by login")
+	}
+	allTime := formatAllTimeMarkdown(contributors{
+		"few":  {Login: "Few", ProfileURL: "https://github.com/Few", Commits: 2},
+		"many": {Login: "many", ProfileURL: "https://github.com/many", Commits: 40},
+	})
+	if !strings.Contains(allTime, "2 contributors of all time") || !strings.Contains(allTime, "| [Few](https://github.com/Few) | 2 commits |") || strings.Index(allTime, "[many]") > strings.Index(allTime, "[Few]") {
+		t.Fatalf("expected an all-time table ordered by commits, got:\n%s", allTime)
 	}
 	projects, _ := renderProjects([]RepoStats{{Name: "example", RecentCommits: 5}})
 	for name, content := range map[string]string{"CONTRIBUTORS": users, "PROJECTS": projects} {
