@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="396" viewBox="0 0 1080 396">
-<title>Happy hacking · 236 weeks of HHS · 1096 merged pull requests · 333 events</title>
+<title>Happy hacking · 236 weeks of HHS · 1101 merged pull requests · 333 events</title>
 <desc>Each project grows a branch. Merged pull requests add leaves, meetup series grow roots, and workshops, talks and hackathons drop acorns.</desc>
 <style>
 @keyframes grow {from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)}}
@@ -476,7 +476,6 @@
 <use href="#v" x="870.38" y="76.83" fill="#d29e0b" class="t18"/>
 <use href="#v" x="702.09" y="145.18" fill="#bb800b" class="t7"/>
 <use href="#v" x="742.36" y="68.33" fill="#e6b70d" class="t18"/>
-<use href="#v" x="761.06" y="59.83" fill="#d29e0b" class="t18 glow3"/>
 <use href="#v" x="837.3" y="128.16" fill="#f2c31c" class="t18"/>
 <use href="#v" x="712.15" y="59.83" fill="#c89409" class="t18"/>
 <use href="#v" x="641.67" y="128.17" fill="#bb800b" class="t7"/>
@@ -519,7 +518,6 @@
 <use href="#v" x="704.96" y="68.88" fill="#c89409" class="t18"/>
 <use href="#v" x="732.29" y="137.22" fill="#c89409" class="t7"/>
 <use href="#v" x="634.48" y="137.22" fill="#905012" class="t7"/>
-<use href="#v" x="772.56" y="60.37" fill="#f2c31c" class="t18"/>
 <use href="#v" x="702.09" y="128.71" fill="#a2640f" class="t7"/>
 <use href="#v" x="653.18" y="128.71" fill="#905012" class="t7"/>
 <use href="#v" x="867.51" y="120.19" fill="#bb800b" class="t11"/>
@@ -563,7 +561,6 @@
 <use href="#v" x="853.13" y="154.77" fill="#d29e0b" class="t12"/>
 <use href="#v" x="746.67" y="77.93" fill="#c89409" class="t18"/>
 <use href="#v" x="774.01" y="146.26" fill="#bb800b" class="t10"/>
-<use href="#v" x="765.37" y="69.42" fill="#f2c31c" class="t18 glow0"/>
 <use href="#v" x="743.8" y="137.76" fill="#bb800b" class="t8"/>
 <use href="#v" x="784.07" y="60.91" fill="#c89409" class="t11 glow0"/>
 <use href="#v" x="860.32" y="129.24" fill="#61462b" class="t10"/>
@@ -743,7 +740,6 @@
 <use href="#v" x="811.41" y="71.59" fill="#bb800b" class="t10"/>
 <use href="#v" x="740.93" y="139.93" fill="#543d25" class="t7"/>
 <use href="#v" x="643.12" y="139.94" fill="#c89409" class="t9"/>
-<use href="#v" x="781.2" y="63.08" fill="#d29e0b" class="t18"/>
 <use href="#v" x="759.63" y="131.42" fill="#543d25" class="t8"/>
 <use href="#v" x="661.81" y="131.43" fill="#bb800b" class="t7"/>
 <use href="#v" x="778.33" y="122.91" fill="#d29e0b" class="t18"/>
@@ -791,7 +787,6 @@
 <use href="#v" x="804.22" y="80.64" fill="#bb800b" class="t11"/>
 <use href="#v" x="831.55" y="148.98" fill="#d29e0b" class="t11 glow4"/>
 <use href="#v" x="733.74" y="148.98" fill="#a2640f" class="t9"/>
-<use href="#v" x="774.01" y="72.14" fill="#d29e0b" class="t18"/>
 <use href="#v" x="850.25" y="140.47" fill="#e6b70d" class="t11"/>
 <use href="#v" x="841.62" y="63.62" fill="#c89409" class="t17"/>
 <use href="#v" x="868.95" y="131.96" fill="#bb800b" class="t10"/>
@@ -811,6 +806,7 @@
 <use href="#v" x="880.46" y="140.74" fill="#c89409" class="t11"/>
 <use href="#v" x="755.31" y="72.41" fill="#f2c31c" class="t18"/>
 <use href="#v" x="684.83" y="140.75" fill="#c89409" class="t8"/>
+<use href="#v" x="774.01" y="63.9" fill="#c89409" class="t18"/>
 <use href="#v" x="850.25" y="132.23" fill="#e6b70d" class="t18"/>
 <use href="#v" x="703.53" y="132.24" fill="#a2640f" class="t9"/>
 <use href="#v" x="792.71" y="55.39" fill="#e6b70d" class="t17"/>
@@ -829,6 +825,7 @@
 <use href="#v" x="811.43" y="303.21" fill="#503a27" class="t0"/>
 <use href="#v" x="843.06" y="149.52" fill="#d29e0b" class="t11 glow1"/>
 <use href="#v" x="745.25" y="149.53" fill="#4c3825" class="t7"/>
+<use href="#v" x="696.34" y="149.53" fill="#61462b" class="t18"/>
 <use href="#v" x="647.43" y="149.53" fill="#bb800b" class="t9"/>
 <use href="#v" x="861.76" y="141.01" fill="#c89409" class="t11"/>
 <use href="#v" x="763.95" y="141.02" fill="#a2640f" class="t9"/>
@@ -858,7 +855,7 @@
 <use href="#v" x="797.03" y="81.46" fill="#543d25" class="t11"/>
 <use href="#v" x="748.12" y="81.46" fill="#f2c31c" class="t18"/>
 <use href="#v" x="824.36" y="149.79" fill="#f2c31c" class="t18"/>
-<use href="#v" x="677.64" y="149.8" fill="#bb800b" class="t7"/>
+<use href="#v" x="677.64" y="149.8" fill="#e6b70d" class="t18"/>
 <use href="#v" x="815.73" y="72.95" fill="#c89409" class="t10"/>
 <use href="#v" x="696.34" y="141.29" fill="#e6b70d" class="t17"/>
 <use href="#v" x="883.33" y="64.43" fill="#e6b70d" class="t15"/>
@@ -2022,6 +2019,7 @@
 <use href="#v" x="771.16" y="141.2" fill="#c89409" class="t16"/>
 <use href="#v" x="847.4" y="209.53" fill="#4c3825" class="t10"/>
 <use href="#v" x="825.83" y="277.87" fill="#443226" class="t1"/>
+<use href="#v" x="860.33" y="64.35" fill="#e6b70d" class="t18"/>
 <use href="#v" x="838.76" y="132.69" fill="#61462b" class="t16"/>
 <use href="#v" x="866.1" y="201.02" fill="#61462b" class="t13"/>
 <use href="#v" x="740.95" y="132.7" fill="#c89409" class="t17"/>
@@ -2213,6 +2211,7 @@
 <use href="#v" x="811.45" y="287.74" fill="#58432b" class="t1"/>
 <use href="#v" x="851.72" y="210.89" fill="#75562f" class="t10"/>
 <use href="#v" x="830.14" y="279.23" fill="#503a27" class="t1"/>
+<use href="#v" x="864.65" y="65.71" fill="#d29e0b" class="t18"/>
 <use href="#v" x="891.99" y="134.04" fill="#c89409" class="t13"/>
 <use href="#v" x="843.08" y="134.05" fill="#d29e0b" class="t16"/>
 <use href="#v" x="870.42" y="202.38" fill="#75562f" class="t16"/>
