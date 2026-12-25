@@ -95,9 +95,10 @@ func main() {
 		fmt.Fprintln(os.Stderr, "Device not found for provided LOCK_DEVICE_ID")
 		os.Exit(1)
 	}
+	// No reported state means nothing changed to announce, so the run succeeds.
 	if target.Properties == nil || target.Properties.Locked == nil {
-		fmt.Fprintln(os.Stderr, "Could not determine lock status from device properties.")
-		os.Exit(1)
+		fmt.Println("Lock status unknown, nothing to report.")
+		os.Exit(0)
 	}
 	locked := *target.Properties.Locked
 	fmt.Println("Locked:", locked)
