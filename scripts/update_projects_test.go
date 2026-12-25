@@ -50,13 +50,13 @@ func TestActivity(t *testing.T) {
 		case "/repos/HappyHackingSpace/vt/contributors":
 			body = `[{"login":"sam","id":2,"type":"User","contributions":5},{"login":"Copilot","id":8,"type":"User"},{"login":"Hidden","id":10,"type":"User"},{"login":"bot","id":12,"type":"Bot"}]`
 		case "/repos/HappyHackingSpace/vt/commits":
-			body = `[{"author":{"login":"sam"},"commit":{"committer":{"date":"2026-10-01T02:00:00Z"}}},{"author":null,"commit":{"committer":{"date":"2026-10-29T21:00:00Z"}}},{"author":{"login":"build[bot]"},"commit":{"committer":{"date":"2026-10-29T20:59:59Z"}}}]`
+			body = `[{"author":{"login":"sam"},"commit":{"committer":{"date":"2026-10-01T02:00:00Z"}}},{"author":null,"commit":{"committer":{"date":"2026-10-29T21:00:00Z"}}},{"author":{"login":"build[bot]"},"commit":{"committer":{"date":"2026-10-29T20:59:59Z"}}},{"author":{"login":"sam"},"commit":{"committer":{"date":"2026-05-01T00:00:00Z"}}}]`
 		case "/repos/HappyHackingSpace/vt/issues":
-			if q.Get("since") != since.Format(time.RFC3339) || q.Get("state") != "all" {
+			if q.Get("since") != startOfYear(now).Format(time.RFC3339) || q.Get("state") != "all" {
 				t.Errorf("wrong issue query: %v", q)
 			}
 			if q.Get("page") == "2" {
-				body = `[{"user":{"login":"Sam"},"created_at":"2026-09-16T00:00:00Z","pull_request":{}}]`
+				body = `[{"user":{"login":"Sam"},"created_at":"2026-09-16T00:00:00Z","updated_at":"2026-10-05T00:00:00Z","pull_request":{}}]`
 			} else {
 				headers.Set("Link", `<https://api.github.com/repos/HappyHackingSpace/vt/issues?page=2>; rel="next"`)
 				body = `[{"user":{"login":"sam"},"created_at":"2026-10-02T00:00:00Z"},
@@ -89,6 +89,13 @@ func TestActivity(t *testing.T) {
 	if len(people) != 2 || sam == nil || sam.Commits != 2 || sam.PRs != 1 || sam.Issues != 1 || people["inside"].Commits != 1 {
 		t.Fatalf("unexpected contributors %v, sam %+v", people, sam)
 	}
+	if !startOfWindow(now).Equal(since) || !startOfYear(now).Equal(time.Date(2025, 10, 30, 21, 0, 0, 0, time.UTC)) {
+		t.Fatal("periods must start at midnight in Amed")
+	}
+	year := data.Year
+	if len(year) != 3 || year["sam"].Commits != 3 || year["sam"].PRs != 1 || year["sam"].Issues != 1 || year["inside"].Commits != 1 || year["old"].Issues != 1 {
+		t.Fatalf("unexpected 12-month contributors %v", year)
+	}
 }
 
 func TestProfileSections(t *testing.T) {
@@ -101,7 +108,7 @@ func TestProfileSections(t *testing.T) {
 		login := fmt.Sprintf("user%02d", i)
 		people[login] = &ContributorStats{Login: login, Issues: 1}
 	}
-	users := formatContributorsMarkdown(people)
+	users := formatContributorsMarkdown(people, "30 days")
 	if !strings.Contains(users, "13 contributors") || !strings.Contains(users, "[user12]") || strings.Index(users, "[user00]") > strings.Index(users, "[user12]") {
 		t.Fatal("expected every contributor in the table, ties ordered by login")
 	}
