@@ -39,6 +39,8 @@ jobs:
         run: ./check-status
       - name: Commit door status to repo
         run: |
+          # The check writes no status when the lock reports none.
+          [ -f .door_status_cache/last_status.json ] || exit 0
           mkdir -p scripts/.door_status_cache
           cp .door_status_cache/last_status.json scripts/.door_status_cache/last_status.json
           git config user.name "github-actions[bot]"
