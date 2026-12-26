@@ -18,7 +18,7 @@ Our most active projects over the last 30 days. Each column shows one day of com
 <p>
   <a href="https://github.com/HappyHackingSpace/newroz" title="newroz · C++  ·  2 stars  ·  5 forks · 372 commits in 30 days"><img src="./projects/1.svg" width="100%" alt="newroz · C++  ·  2 stars  ·  5 forks · 372 commits in 30 days" /></a>
   <a href="https://github.com/HappyHackingSpace/vt" title="Vulnerable Target (VT) is a specialized tool designed for security professionals, researchers, and educators that creates intentionally vulnerable environments across multiple platforms."><img src="./projects/2.svg" width="100%" alt="vt · Go  ·  60 stars  ·  19 forks · 269 commits in 30 days" /></a>
-  <a href="https://github.com/HappyHackingSpace/clause" title="A command-line tool that automatically fetches, analyzes, and scores website privacy policies using AI to highlight strengths, risks, and recommendations."><img src="./projects/3.svg" width="100%" alt="clause · Python  ·  7 stars  ·  4 forks · 187 commits in 30 days" /></a>
+  <a href="https://github.com/HappyHackingSpace/clause" title="A command-line tool that automatically fetches, analyzes, and scores website privacy policies using AI to highlight strengths, risks, and recommendations."><img src="./projects/3.svg" width="100%" alt="clause · Python  ·  7 stars  ·  4 forks · 189 commits in 30 days" /></a>
   <a href="https://github.com/HappyHackingSpace/gakido" title="gakido (餓鬼道) - the hungry ghost"><img src="./projects/4.svg" width="100%" alt="gakido · Python  ·  27 stars  ·  2 forks · 28 commits in 30 days" /></a>
   <a href="https://github.com/HappyHackingSpace/CommunityHub" title="CommunityHub · TypeScript  ·  3 stars  ·  7 forks · 26 commits in 30 days"><img src="./projects/5.svg" width="100%" alt="CommunityHub · TypeScript  ·  3 stars  ·  7 forks · 26 commits in 30 days" /></a>
 </p>
@@ -33,7 +33,7 @@ The vt chart also includes vt-site and vt-templates.
 | Repository | Commits (30d) | Stars |
 | :--- | ---: | ---: |
 | [newroz](https://github.com/HappyHackingSpace/newroz) | 372 | 2 |
-| [clause](https://github.com/HappyHackingSpace/clause) | 187 | 7 |
+| [clause](https://github.com/HappyHackingSpace/clause) | 189 | 7 |
 | [vt](https://github.com/HappyHackingSpace/vt) | 127 | 47 |
 | [vt-templates](https://github.com/HappyHackingSpace/vt-templates) | 85 | 9 |
 | [vt-site](https://github.com/HappyHackingSpace/vt-site) | 57 | 4 |
@@ -83,7 +83,7 @@ The vt chart also includes vt-site and vt-templates.
 
 <p>
   <a href="https://github.com/HappyHackingSpace/newroz" title="newroz · C++  ·  2 stars  ·  5 forks · 315 commits in 7 days"><img src="./projects/week-1.svg" width="100%" alt="newroz · C++  ·  2 stars  ·  5 forks · 315 commits in 7 days" /></a>
-  <a href="https://github.com/HappyHackingSpace/clause" title="A command-line tool that automatically fetches, analyzes, and scores website privacy policies using AI to highlight strengths, risks, and recommendations."><img src="./projects/week-2.svg" width="100%" alt="clause · Python  ·  7 stars  ·  4 forks · 184 commits in 7 days" /></a>
+  <a href="https://github.com/HappyHackingSpace/clause" title="A command-line tool that automatically fetches, analyzes, and scores website privacy policies using AI to highlight strengths, risks, and recommendations."><img src="./projects/week-2.svg" width="100%" alt="clause · Python  ·  7 stars  ·  4 forks · 186 commits in 7 days" /></a>
   <a href="https://github.com/HappyHackingSpace/vt" title="Vulnerable Target (VT) is a specialized tool designed for security professionals, researchers, and educators that creates intentionally vulnerable environments across multiple platforms."><img src="./projects/week-3.svg" width="100%" alt="vt · Go  ·  60 stars  ·  19 forks · 27 commits in 7 days" /></a>
   <a href="https://github.com/HappyHackingSpace/CommunityHub" title="CommunityHub · TypeScript  ·  3 stars  ·  7 forks · 25 commits in 7 days"><img src="./projects/week-4.svg" width="100%" alt="CommunityHub · TypeScript  ·  3 stars  ·  7 forks · 25 commits in 7 days" /></a>
   <a href="https://github.com/HappyHackingSpace/gakido" title="gakido (餓鬼道) - the hungry ghost"><img src="./projects/week-5.svg" width="100%" alt="gakido · Python  ·  27 stars  ·  2 forks · 24 commits in 7 days" /></a>
@@ -99,7 +99,7 @@ The vt chart also includes vt-site and vt-templates.
 | Repository | Commits (7d) | Stars |
 | :--- | ---: | ---: |
 | [newroz](https://github.com/HappyHackingSpace/newroz) | 315 | 2 |
-| [clause](https://github.com/HappyHackingSpace/clause) | 184 | 7 |
+| [clause](https://github.com/HappyHackingSpace/clause) | 186 | 7 |
 | [CommunityHub](https://github.com/HappyHackingSpace/CommunityHub) | 25 | 3 |
 | [gakido](https://github.com/HappyHackingSpace/gakido) | 24 | 27 |
 | [vt](https://github.com/HappyHackingSpace/vt) | 17 | 47 |
