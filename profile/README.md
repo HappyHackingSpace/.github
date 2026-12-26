@@ -140,17 +140,17 @@ The vt chart also includes vt-site and vt-templates.
 [Meet all 242 contributors](https://happyhacking.space/team#community) from across our public projects.
 
 <details>
-<summary>59 contributors in the last 30 days</summary>
+<summary>60 contributors in the last 30 days</summary>
 
 Counts include commits, issues opened and pull requests updated in public projects.
 
 | Contributor | Activity |
 | :--- | :--- |
-| [dogancanbakir](https://github.com/dogancanbakir) | 2825 commits · 1531 issues · 2032 PRs |
+| [dogancanbakir](https://github.com/dogancanbakir) | 3104 commits · 1567 issues · 2069 PRs |
 | [omarkurt](https://github.com/omarkurt) | 283 commits · 113 issues · 120 PRs |
-| [ArjinAlbay](https://github.com/ArjinAlbay) | 155 commits · 3 issues · 4 PRs |
-| [yakupturhan0](https://github.com/yakupturhan0) | 67 commits · 116 issues · 21 PRs |
-| [Atacanow](https://github.com/Atacanow) | 20 commits · 1 issue · 25 PRs |
+| [ArjinAlbay](https://github.com/ArjinAlbay) | 152 commits · 3 issues · 4 PRs |
+| [yakupturhan0](https://github.com/yakupturhan0) | 76 commits · 116 issues · 21 PRs |
+| [Atacanow](https://github.com/Atacanow) | 21 commits · 1 issue · 26 PRs |
 | [ahsentekd](https://github.com/ahsentekd) | 12 commits |
 | [rumetsasmaz](https://github.com/rumetsasmaz) | 6 commits · 6 PRs |
 | [garmoths](https://github.com/garmoths) | 5 commits · 4 issues · 3 PRs |
@@ -193,6 +193,7 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [KishSiva](https://github.com/KishSiva) | 1 PR |
 | [Teralabsx](https://github.com/Teralabsx) | 1 PR |
 | [VladyslavBabiy](https://github.com/VladyslavBabiy) | 1 PR |
+| [al-global-tech](https://github.com/al-global-tech) | 1 PR |
 | [edwardleoni](https://github.com/edwardleoni) | 1 PR |
 | [faizalmy](https://github.com/faizalmy) | 1 PR |
 | [ghost](https://github.com/ghost) | 1 PR |
