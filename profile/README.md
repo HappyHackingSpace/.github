@@ -139,21 +139,21 @@ The vt chart also includes vt-site.
 [Meet all 242 contributors](https://happyhacking.space/team#community) from across our public projects.
 
 <details>
-<summary>60 contributors in the last 30 days</summary>
+<summary>61 contributors in the last 30 days</summary>
 
 Counts include commits, issues opened and pull requests updated in public projects.
 
 | Contributor | Activity |
 | :--- | :--- |
-| [dogancanbakir](https://github.com/dogancanbakir) | 3104 commits · 1567 issues · 2069 PRs |
+| [dogancanbakir](https://github.com/dogancanbakir) | 3118 commits · 1578 issues · 2080 PRs |
 | [omarkurt](https://github.com/omarkurt) | 283 commits · 113 issues · 120 PRs |
 | [ArjinAlbay](https://github.com/ArjinAlbay) | 152 commits · 3 issues · 4 PRs |
-| [yakupturhan0](https://github.com/yakupturhan0) | 76 commits · 116 issues · 21 PRs |
+| [yakupturhan0](https://github.com/yakupturhan0) | 80 commits · 116 issues · 22 PRs |
 | [Atacanow](https://github.com/Atacanow) | 21 commits · 1 issue · 26 PRs |
 | [ahsentekd](https://github.com/ahsentekd) | 12 commits |
-| [rumetsasmaz](https://github.com/rumetsasmaz) | 6 commits · 6 PRs |
+| [rumetsasmaz](https://github.com/rumetsasmaz) | 6 commits · 7 PRs |
 | [garmoths](https://github.com/garmoths) | 5 commits · 4 issues · 3 PRs |
-| [ezyasin](https://github.com/ezyasin) | 5 commits · 2 PRs |
+| [ezyasin](https://github.com/ezyasin) | 5 commits · 1 issue · 4 PRs |
 | [mirackayikci](https://github.com/mirackayikci) | 4 commits · 1 issue · 2 PRs |
 | [ibrahimkizilarslan](https://github.com/ibrahimkizilarslan) | 2 commits · 2 PRs |
 | [Bawer210](https://github.com/Bawer210) | 1 commit · 1 issue · 2 PRs |
@@ -199,6 +199,7 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [gravixrdp](https://github.com/gravixrdp) | 1 PR |
 | [infinblock-user](https://github.com/infinblock-user) | 1 PR |
 | [itsloukman](https://github.com/itsloukman) | 1 PR |
+| [itsmodsiw](https://github.com/itsmodsiw) | 1 PR |
 | [kiriproject](https://github.com/kiriproject) | 1 PR |
 | [molimao](https://github.com/molimao) | 1 PR |
 | [ricco020](https://github.com/ricco020) | 1 PR |
