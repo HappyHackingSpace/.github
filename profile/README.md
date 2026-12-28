@@ -45,7 +45,7 @@ The vt chart also includes vt-site and vt-templates.
 | [writings](https://github.com/HappyHackingSpace/writings) | 12 | 7 |
 | [english-learning-resources](https://github.com/HappyHackingSpace/english-learning-resources) | 7 | 17 |
 | [funURL](https://github.com/HappyHackingSpace/funURL) | 7 | 6 |
-| [gitbaz](https://github.com/HappyHackingSpace/gitbaz) | 6 | 4 |
+| [gitbaz](https://github.com/HappyHackingSpace/gitbaz) | 7 | 4 |
 | [ai-security-arsenal](https://github.com/HappyHackingSpace/ai-security-arsenal) | 5 | 8 |
 | [git-reads](https://github.com/HappyHackingSpace/git-reads) | 5 | 4 |
 | [knowing-is-owing](https://github.com/HappyHackingSpace/knowing-is-owing) | 5 | 0 |
@@ -105,7 +105,7 @@ The vt chart also includes vt-site and vt-templates.
 | [vt](https://github.com/HappyHackingSpace/vt) | 8 | 47 |
 | [ai-tools](https://github.com/HappyHackingSpace/ai-tools) | 7 | 12 |
 | [awesome-hackathon](https://github.com/HappyHackingSpace/awesome-hackathon) | 5 | 101 |
-| [gitbaz](https://github.com/HappyHackingSpace/gitbaz) | 3 | 4 |
+| [gitbaz](https://github.com/HappyHackingSpace/gitbaz) | 4 | 4 |
 | [vt-site](https://github.com/HappyHackingSpace/vt-site) | 3 | 4 |
 | [Misko](https://github.com/HappyHackingSpace/Misko) | 2 | 6 |
 | [english-learning-resources](https://github.com/HappyHackingSpace/english-learning-resources) | 2 | 17 |
@@ -136,26 +136,25 @@ The vt chart also includes vt-site and vt-templates.
 
 <a href="https://happyhacking.space/team#community"><img src="./contributors.jpg" width="100%" alt="The yellow HHS smiley surrounded by contributor avatars" /></a>
 
-[Meet all 242 contributors](https://happyhacking.space/team#community) from across our public projects.
+[Meet all 244 contributors](https://happyhacking.space/team#community) from across our public projects.
 
 <details>
-<summary>61 contributors in the last 30 days</summary>
+<summary>65 contributors in the last 30 days</summary>
 
 Counts include commits, issues opened and pull requests updated in public projects.
 
 | Contributor | Activity |
 | :--- | :--- |
-| [dogancanbakir](https://github.com/dogancanbakir) | 3118 commits · 1578 issues · 2080 PRs |
+| [dogancanbakir](https://github.com/dogancanbakir) | 3110 commits · 1571 issues · 2087 PRs |
 | [omarkurt](https://github.com/omarkurt) | 283 commits · 113 issues · 120 PRs |
-| [ArjinAlbay](https://github.com/ArjinAlbay) | 152 commits · 3 issues · 4 PRs |
+| [Atacanow](https://github.com/Atacanow) | 126 commits · 3 issues · 33 PRs |
 | [yakupturhan0](https://github.com/yakupturhan0) | 80 commits · 116 issues · 22 PRs |
-| [Atacanow](https://github.com/Atacanow) | 21 commits · 1 issue · 26 PRs |
+| [ArjinAlbay](https://github.com/ArjinAlbay) | 134 commits · 3 issues · 4 PRs |
 | [ahsentekd](https://github.com/ahsentekd) | 12 commits |
-| [rumetsasmaz](https://github.com/rumetsasmaz) | 6 commits · 7 PRs |
-| [garmoths](https://github.com/garmoths) | 5 commits · 4 issues · 3 PRs |
+| [rumetsasmaz](https://github.com/rumetsasmaz) | 7 commits · 7 PRs |
 | [ezyasin](https://github.com/ezyasin) | 5 commits · 1 issue · 4 PRs |
+| [garmoths](https://github.com/garmoths) | 5 commits · 1 issue · 3 PRs |
 | [mirackayikci](https://github.com/mirackayikci) | 4 commits · 1 issue · 2 PRs |
-| [ibrahimkizilarslan](https://github.com/ibrahimkizilarslan) | 2 commits · 2 PRs |
 | [Bawer210](https://github.com/Bawer210) | 1 commit · 1 issue · 2 PRs |
 | [LanternW](https://github.com/LanternW) | 1 commit · 2 PRs |
 | [pushkarsingh32](https://github.com/pushkarsingh32) | 1 commit · 2 PRs |
@@ -165,6 +164,7 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [SatriaBagusNurhadianto](https://github.com/SatriaBagusNurhadianto) | 1 commit · 1 PR |
 | [ZhangcanDing](https://github.com/ZhangcanDing) | 1 commit · 1 PR |
 | [acedatacloud-dev](https://github.com/acedatacloud-dev) | 1 commit · 1 PR |
+| [al-global-tech](https://github.com/al-global-tech) | 1 commit · 1 PR |
 | [arseneHuot](https://github.com/arseneHuot) | 1 commit · 1 PR |
 | [blowxian](https://github.com/blowxian) | 1 commit · 1 PR |
 | [cahthuranag](https://github.com/cahthuranag) | 1 commit · 1 PR |
@@ -173,6 +173,8 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [easedai](https://github.com/easedai) | 1 commit · 1 PR |
 | [fredabila](https://github.com/fredabila) | 1 commit · 1 PR |
 | [httpsbao](https://github.com/httpsbao) | 1 commit · 1 PR |
+| [ibrahimkizilarslan](https://github.com/ibrahimkizilarslan) | 1 commit · 1 PR |
+| [itsmodsiw](https://github.com/itsmodsiw) | 1 commit · 1 PR |
 | [jangtrinh](https://github.com/jangtrinh) | 1 commit · 1 PR |
 | [jay23606](https://github.com/jay23606) | 1 commit · 1 PR |
 | [johnxie](https://github.com/johnxie) | 1 commit · 1 PR |
@@ -192,15 +194,17 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [KishSiva](https://github.com/KishSiva) | 1 PR |
 | [Teralabsx](https://github.com/Teralabsx) | 1 PR |
 | [VladyslavBabiy](https://github.com/VladyslavBabiy) | 1 PR |
-| [al-global-tech](https://github.com/al-global-tech) | 1 PR |
+| [codemistake](https://github.com/codemistake) | 1 PR |
 | [edwardleoni](https://github.com/edwardleoni) | 1 PR |
 | [faizalmy](https://github.com/faizalmy) | 1 PR |
+| [garrett-serviss](https://github.com/garrett-serviss) | 1 PR |
 | [ghost](https://github.com/ghost) | 1 PR |
 | [gravixrdp](https://github.com/gravixrdp) | 1 PR |
 | [infinblock-user](https://github.com/infinblock-user) | 1 PR |
 | [itsloukman](https://github.com/itsloukman) | 1 PR |
-| [itsmodsiw](https://github.com/itsmodsiw) | 1 PR |
+| [jimmysenior](https://github.com/jimmysenior) | 1 PR |
 | [kiriproject](https://github.com/kiriproject) | 1 PR |
+| [kochetkov-ma](https://github.com/kochetkov-ma) | 1 PR |
 | [molimao](https://github.com/molimao) | 1 PR |
 | [ricco020](https://github.com/ricco020) | 1 PR |
 | [soler-yang](https://github.com/soler-yang) | 1 PR |
