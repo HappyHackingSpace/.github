@@ -45,11 +45,11 @@ The vt chart also includes vt-site and vt-templates.
 | [writings](https://github.com/HappyHackingSpace/writings) | 12 | 7 |
 | [funURL](https://github.com/HappyHackingSpace/funURL) | 7 | 6 |
 | [gitbaz](https://github.com/HappyHackingSpace/gitbaz) | 7 | 4 |
-| [ai-security-arsenal](https://github.com/HappyHackingSpace/ai-security-arsenal) | 6 | 8 |
+| [ai-security-arsenal](https://github.com/HappyHackingSpace/ai-security-arsenal) | 6 | 9 |
 | [english-learning-resources](https://github.com/HappyHackingSpace/english-learning-resources) | 6 | 17 |
+| [scorecard](https://github.com/HappyHackingSpace/scorecard) | 6 | 2 |
 | [git-reads](https://github.com/HappyHackingSpace/git-reads) | 5 | 4 |
 | [knowing-is-owing](https://github.com/HappyHackingSpace/knowing-is-owing) | 5 | 0 |
-| [scorecard](https://github.com/HappyHackingSpace/scorecard) | 5 | 2 |
 | [hackdiyarbakir](https://github.com/HappyHackingSpace/hackdiyarbakir) | 3 | 2 |
 | [mewo](https://github.com/HappyHackingSpace/mewo) | 3 | 4 |
 | [osmctl](https://github.com/HappyHackingSpace/osmctl) | 3 | 0 |
@@ -111,13 +111,14 @@ The vt chart also includes vt-site and vt-templates.
 | [vt-templates](https://github.com/HappyHackingSpace/vt-templates) | 2 | 9 |
 | [AI-Research-Writers-Tool](https://github.com/HappyHackingSpace/AI-Research-Writers-Tool) | 1 | 2 |
 | [Kurdish-Dataset](https://github.com/HappyHackingSpace/Kurdish-Dataset) | 1 | 6 |
-| [ai-security-arsenal](https://github.com/HappyHackingSpace/ai-security-arsenal) | 1 | 8 |
+| [ai-security-arsenal](https://github.com/HappyHackingSpace/ai-security-arsenal) | 1 | 9 |
 | [be-excellent-to-each-other](https://github.com/HappyHackingSpace/be-excellent-to-each-other) | 1 | 3 |
 | [claude-code-backdoor-check](https://github.com/HappyHackingSpace/claude-code-backdoor-check) | 1 | 1 |
 | [dit](https://github.com/HappyHackingSpace/dit) | 1 | 19 |
 | [do-ocracy](https://github.com/HappyHackingSpace/do-ocracy) | 1 | 2 |
 | [funURL](https://github.com/HappyHackingSpace/funURL) | 1 | 6 |
 | [knowing-is-owing](https://github.com/HappyHackingSpace/knowing-is-owing) | 1 | 0 |
+| [scorecard](https://github.com/HappyHackingSpace/scorecard) | 1 | 2 |
 | [vt-site](https://github.com/HappyHackingSpace/vt-site) | 1 | 4 |
 | [writings](https://github.com/HappyHackingSpace/writings) | 1 | 7 |
 
