@@ -40,7 +40,7 @@ The vt chart also includes vt-site and vt-templates.
 | [gakido](https://github.com/HappyHackingSpace/gakido) | 28 | 27 |
 | [CommunityHub](https://github.com/HappyHackingSpace/CommunityHub) | 26 | 3 |
 | [ai-tools](https://github.com/HappyHackingSpace/ai-tools) | 22 | 12 |
-| [Misko](https://github.com/HappyHackingSpace/Misko) | 16 | 6 |
+| [Misko](https://github.com/HappyHackingSpace/Misko) | 18 | 6 |
 | [awesome-hackathon](https://github.com/HappyHackingSpace/awesome-hackathon) | 12 | 101 |
 | [writings](https://github.com/HappyHackingSpace/writings) | 12 | 7 |
 | [funURL](https://github.com/HappyHackingSpace/funURL) | 7 | 6 |
@@ -51,8 +51,8 @@ The vt chart also includes vt-site and vt-templates.
 | [git-reads](https://github.com/HappyHackingSpace/git-reads) | 5 | 4 |
 | [knowing-is-owing](https://github.com/HappyHackingSpace/knowing-is-owing) | 5 | 0 |
 | [hackdiyarbakir](https://github.com/HappyHackingSpace/hackdiyarbakir) | 4 | 2 |
+| [mewo](https://github.com/HappyHackingSpace/mewo) | 4 | 4 |
 | [hacker-taboo-web](https://github.com/HappyHackingSpace/hacker-taboo-web) | 3 | 1 |
-| [mewo](https://github.com/HappyHackingSpace/mewo) | 3 | 4 |
 | [osmctl](https://github.com/HappyHackingSpace/osmctl) | 3 | 0 |
 | [sindoq](https://github.com/HappyHackingSpace/sindoq) | 3 | 11 |
 | [AI-Research-Writers-Tool](https://github.com/HappyHackingSpace/AI-Research-Writers-Tool) | 2 | 2 |
@@ -103,9 +103,9 @@ The vt chart also includes vt-site and vt-templates.
 | [CommunityHub](https://github.com/HappyHackingSpace/CommunityHub) | 25 | 3 |
 | [gakido](https://github.com/HappyHackingSpace/gakido) | 12 | 27 |
 | [vt](https://github.com/HappyHackingSpace/vt) | 9 | 47 |
+| [Misko](https://github.com/HappyHackingSpace/Misko) | 5 | 6 |
 | [ai-tools](https://github.com/HappyHackingSpace/ai-tools) | 4 | 12 |
 | [awesome-hackathon](https://github.com/HappyHackingSpace/awesome-hackathon) | 4 | 101 |
-| [Misko](https://github.com/HappyHackingSpace/Misko) | 3 | 6 |
 | [vt-templates](https://github.com/HappyHackingSpace/vt-templates) | 2 | 9 |
 | [AI-Research-Writers-Tool](https://github.com/HappyHackingSpace/AI-Research-Writers-Tool) | 1 | 2 |
 | [Kurdish-Dataset](https://github.com/HappyHackingSpace/Kurdish-Dataset) | 1 | 6 |
@@ -120,6 +120,7 @@ The vt chart also includes vt-site and vt-templates.
 | [hackdiyarbakir](https://github.com/HappyHackingSpace/hackdiyarbakir) | 1 | 2 |
 | [hacker-taboo-web](https://github.com/HappyHackingSpace/hacker-taboo-web) | 1 | 1 |
 | [knowing-is-owing](https://github.com/HappyHackingSpace/knowing-is-owing) | 1 | 0 |
+| [mewo](https://github.com/HappyHackingSpace/mewo) | 1 | 4 |
 | [scorecard](https://github.com/HappyHackingSpace/scorecard) | 1 | 2 |
 | [vt-site](https://github.com/HappyHackingSpace/vt-site) | 1 | 4 |
 
