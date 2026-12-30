@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="396" viewBox="0 0 1080 396">
-<title>Happy hacking · 237 weeks of HHS · 1205 merged pull requests · 334 events</title>
+<title>Happy hacking · 237 weeks of HHS · 1206 merged pull requests · 334 events</title>
 <desc>Each project grows a branch. Merged pull requests add leaves, meetup series grow roots, and workshops, talks and hackathons drop acorns.</desc>
 <style>
 @keyframes grow {from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)}}
@@ -3652,7 +3652,6 @@
 <use href="#v" x="794.5" y="181.42" fill="#a2640f" class="t4"/>
 <use href="#v" x="783.19" y="164.69" fill="#905012" class="t4"/>
 <use href="#v" x="868.01" y="147.96" fill="#75562f" class="t18"/>
-<use href="#v" x="886.39" y="139.6" fill="#d29e0b" class="t18"/>
 <use href="#v" x="856.7" y="131.24" fill="#f2c31c" class="t18"/>
 <use href="#v" x="805.81" y="190.04" fill="#905012" class="t3"/>
 <use href="#v" x="794.5" y="173.32" fill="#bb800b" class="t3"/>
