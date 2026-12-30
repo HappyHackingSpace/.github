@@ -144,14 +144,14 @@ Counts include commits, issues opened and pull requests updated in public projec
 
 | Contributor | Activity |
 | :--- | :--- |
-| [dogancanbakir](https://github.com/dogancanbakir) | 2877 commits · 1399 issues · 2086 PRs |
-| [omarkurt](https://github.com/omarkurt) | 283 commits · 113 issues · 120 PRs |
-| [Atacanow](https://github.com/Atacanow) | 133 commits · 3 issues · 33 PRs |
+| [dogancanbakir](https://github.com/dogancanbakir) | 2224 commits · 1295 issues · 1943 PRs |
+| [omarkurt](https://github.com/omarkurt) | 282 commits · 113 issues · 120 PRs |
+| [Atacanow](https://github.com/Atacanow) | 133 commits · 3 issues · 35 PRs |
 | [yakupturhan0](https://github.com/yakupturhan0) | 87 commits · 116 issues · 26 PRs |
-| [ArjinAlbay](https://github.com/ArjinAlbay) | 102 commits · 3 issues · 4 PRs |
+| [ArjinAlbay](https://github.com/ArjinAlbay) | 12 commits · 4 issues · 4 PRs |
 | [ahsentekd](https://github.com/ahsentekd) | 12 commits |
+| [ezyasin](https://github.com/ezyasin) | 8 commits · 1 issue · 5 PRs |
 | [rumetsasmaz](https://github.com/rumetsasmaz) | 7 commits · 7 PRs |
-| [ezyasin](https://github.com/ezyasin) | 5 commits · 1 issue · 4 PRs |
 | [garmoths](https://github.com/garmoths) | 5 commits · 1 issue · 3 PRs |
 | [mirackayikci](https://github.com/mirackayikci) | 4 commits · 1 issue · 2 PRs |
 | [Bawer210](https://github.com/Bawer210) | 1 commit · 1 issue · 2 PRs |
@@ -172,7 +172,6 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [easedai](https://github.com/easedai) | 1 commit · 1 PR |
 | [fredabila](https://github.com/fredabila) | 1 commit · 1 PR |
 | [httpsbao](https://github.com/httpsbao) | 1 commit · 1 PR |
-| [ibrahimkizilarslan](https://github.com/ibrahimkizilarslan) | 1 commit · 1 PR |
 | [itsmodsiw](https://github.com/itsmodsiw) | 1 commit · 1 PR |
 | [jangtrinh](https://github.com/jangtrinh) | 1 commit · 1 PR |
 | [jay23606](https://github.com/jay23606) | 1 commit · 1 PR |
@@ -202,18 +201,19 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [garrett-serviss](https://github.com/garrett-serviss) | 1 PR |
 | [ghost](https://github.com/ghost) | 1 PR |
 | [gravixrdp](https://github.com/gravixrdp) | 1 PR |
+| [hongcsd](https://github.com/hongcsd) | 1 PR |
 | [infinblock-user](https://github.com/infinblock-user) | 1 PR |
 | [itsloukman](https://github.com/itsloukman) | 1 PR |
 | [jimmysenior](https://github.com/jimmysenior) | 1 PR |
 | [kiriproject](https://github.com/kiriproject) | 1 PR |
 | [kochetkov-ma](https://github.com/kochetkov-ma) | 1 PR |
-| [lapaasindia](https://github.com/lapaasindia) | 1 PR |
 | [lilike](https://github.com/lilike) | 1 PR |
 | [molimao](https://github.com/molimao) | 1 PR |
 | [ricco020](https://github.com/ricco020) | 1 PR |
 | [soler-yang](https://github.com/soler-yang) | 1 PR |
 | [theguysaccount](https://github.com/theguysaccount) | 1 PR |
 | [defneates2121-cell](https://github.com/defneates2121-cell) | 1 issue |
+| [uda-eth](https://github.com/uda-eth) | 1 issue |
 | [xujinlong76-star](https://github.com/xujinlong76-star) | 1 issue |
 
 </details>
