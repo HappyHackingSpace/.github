@@ -138,22 +138,22 @@ The vt chart also includes vt-templates.
 [Meet all 244 contributors](https://happyhacking.space/team#community) from across our public projects.
 
 <details>
-<summary>71 contributors in the last 30 days</summary>
+<summary>78 contributors in the last 30 days</summary>
 
 Counts include commits, issues opened and pull requests updated in public projects.
 
 | Contributor | Activity |
 | :--- | :--- |
-| [dogancanbakir](https://github.com/dogancanbakir) | 2224 commits · 1295 issues · 1943 PRs |
-| [omarkurt](https://github.com/omarkurt) | 282 commits · 113 issues · 120 PRs |
-| [Atacanow](https://github.com/Atacanow) | 133 commits · 3 issues · 35 PRs |
-| [yakupturhan0](https://github.com/yakupturhan0) | 87 commits · 116 issues · 26 PRs |
+| [dogancanbakir](https://github.com/dogancanbakir) | 1693 commits · 1104 issues · 1503 PRs |
+| [omarkurt](https://github.com/omarkurt) | 266 commits · 113 issues · 120 PRs |
+| [Atacanow](https://github.com/Atacanow) | 136 commits · 3 issues · 36 PRs |
+| [yakupturhan0](https://github.com/yakupturhan0) | 88 commits · 116 issues · 26 PRs |
 | [ArjinAlbay](https://github.com/ArjinAlbay) | 12 commits · 4 issues · 4 PRs |
 | [ahsentekd](https://github.com/ahsentekd) | 12 commits |
-| [ezyasin](https://github.com/ezyasin) | 8 commits · 1 issue · 5 PRs |
 | [rumetsasmaz](https://github.com/rumetsasmaz) | 7 commits · 7 PRs |
 | [garmoths](https://github.com/garmoths) | 5 commits · 1 issue · 3 PRs |
 | [mirackayikci](https://github.com/mirackayikci) | 4 commits · 1 issue · 2 PRs |
+| [ezyasin](https://github.com/ezyasin) | 3 commits · 1 issue · 3 PRs |
 | [Bawer210](https://github.com/Bawer210) | 1 commit · 1 issue · 2 PRs |
 | [LanternW](https://github.com/LanternW) | 1 commit · 2 PRs |
 | [pushkarsingh32](https://github.com/pushkarsingh32) | 1 commit · 2 PRs |
@@ -186,16 +186,21 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [HalitGumus](https://github.com/HalitGumus) | 2 PRs |
 | [MuslimeKaya](https://github.com/MuslimeKaya) | 2 PRs |
 | [Undertone0809](https://github.com/Undertone0809) | 2 PRs |
-| [pluginmd](https://github.com/pluginmd) | 2 PRs |
 | [recepgunes1](https://github.com/recepgunes1) | 2 issues |
+| [AZERIA-IT](https://github.com/AZERIA-IT) | 1 PR |
 | [AstralEX1](https://github.com/AstralEX1) | 1 PR |
+| [BlandaLin](https://github.com/BlandaLin) | 1 PR |
 | [JerryLiang](https://github.com/JerryLiang) | 1 PR |
 | [KishSiva](https://github.com/KishSiva) | 1 PR |
 | [Teralabsx](https://github.com/Teralabsx) | 1 PR |
 | [VladyslavBabiy](https://github.com/VladyslavBabiy) | 1 PR |
+| [arla6ka](https://github.com/arla6ka) | 1 PR |
 | [b5x0](https://github.com/b5x0) | 1 PR |
+| [best-digital-offer](https://github.com/best-digital-offer) | 1 PR |
+| [buildbookpress](https://github.com/buildbookpress) | 1 PR |
 | [codemistake](https://github.com/codemistake) | 1 PR |
 | [devkappiushon](https://github.com/devkappiushon) | 1 PR |
+| [donbagger](https://github.com/donbagger) | 1 PR |
 | [edwardleoni](https://github.com/edwardleoni) | 1 PR |
 | [faizalmy](https://github.com/faizalmy) | 1 PR |
 | [garrett-serviss](https://github.com/garrett-serviss) | 1 PR |
@@ -205,12 +210,14 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [infinblock-user](https://github.com/infinblock-user) | 1 PR |
 | [itsloukman](https://github.com/itsloukman) | 1 PR |
 | [jimmysenior](https://github.com/jimmysenior) | 1 PR |
+| [johnisanerd](https://github.com/johnisanerd) | 1 PR |
 | [kiriproject](https://github.com/kiriproject) | 1 PR |
 | [kochetkov-ma](https://github.com/kochetkov-ma) | 1 PR |
 | [lilike](https://github.com/lilike) | 1 PR |
 | [molimao](https://github.com/molimao) | 1 PR |
-| [ricco020](https://github.com/ricco020) | 1 PR |
+| [rudraparmar76](https://github.com/rudraparmar76) | 1 PR |
 | [soler-yang](https://github.com/soler-yang) | 1 PR |
+| [spellingbeeanswerstoday-cmyk](https://github.com/spellingbeeanswerstoday-cmyk) | 1 PR |
 | [theguysaccount](https://github.com/theguysaccount) | 1 PR |
 | [defneates2121-cell](https://github.com/defneates2121-cell) | 1 issue |
 | [uda-eth](https://github.com/uda-eth) | 1 issue |
