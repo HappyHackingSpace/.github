@@ -130,18 +130,18 @@ The vt chart also includes vt-templates.
 [Meet all 244 contributors](https://happyhacking.space/team#community) from across our public projects.
 
 <details>
-<summary>78 contributors in the last 30 days</summary>
+<summary>79 contributors in the last 30 days</summary>
 
 Counts include commits, issues opened and pull requests updated in public projects.
 
 | Contributor | Activity |
 | :--- | :--- |
-| [dogancanbakir](https://github.com/dogancanbakir) | 1693 commits · 1104 issues · 1503 PRs |
-| [omarkurt](https://github.com/omarkurt) | 266 commits · 113 issues · 120 PRs |
+| [dogancanbakir](https://github.com/dogancanbakir) | 1342 commits · 994 issues · 1291 PRs |
+| [omarkurt](https://github.com/omarkurt) | 261 commits · 113 issues · 114 PRs |
 | [Atacanow](https://github.com/Atacanow) | 136 commits · 3 issues · 36 PRs |
 | [yakupturhan0](https://github.com/yakupturhan0) | 88 commits · 116 issues · 26 PRs |
-| [ArjinAlbay](https://github.com/ArjinAlbay) | 12 commits · 4 issues · 4 PRs |
 | [ahsentekd](https://github.com/ahsentekd) | 12 commits |
+| [ArjinAlbay](https://github.com/ArjinAlbay) | 9 commits · 4 issues · 1 PR |
 | [rumetsasmaz](https://github.com/rumetsasmaz) | 7 commits · 7 PRs |
 | [garmoths](https://github.com/garmoths) | 5 commits · 1 issue · 3 PRs |
 | [mirackayikci](https://github.com/mirackayikci) | 4 commits · 1 issue · 2 PRs |
@@ -176,12 +176,12 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [simon-vasconcelos-lee](https://github.com/simon-vasconcelos-lee) | 1 commit · 1 PR |
 | [tapiwamakandigona](https://github.com/tapiwamakandigona) | 1 commit · 1 PR |
 | [HalitGumus](https://github.com/HalitGumus) | 2 PRs |
-| [MuslimeKaya](https://github.com/MuslimeKaya) | 2 PRs |
 | [Undertone0809](https://github.com/Undertone0809) | 2 PRs |
 | [recepgunes1](https://github.com/recepgunes1) | 2 issues |
 | [AZERIA-IT](https://github.com/AZERIA-IT) | 1 PR |
 | [AstralEX1](https://github.com/AstralEX1) | 1 PR |
 | [BlandaLin](https://github.com/BlandaLin) | 1 PR |
+| [Exzentttt](https://github.com/Exzentttt) | 1 PR |
 | [JerryLiang](https://github.com/JerryLiang) | 1 PR |
 | [KishSiva](https://github.com/KishSiva) | 1 PR |
 | [Teralabsx](https://github.com/Teralabsx) | 1 PR |
@@ -198,6 +198,7 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [garrett-serviss](https://github.com/garrett-serviss) | 1 PR |
 | [ghost](https://github.com/ghost) | 1 PR |
 | [gravixrdp](https://github.com/gravixrdp) | 1 PR |
+| [greenham13](https://github.com/greenham13) | 1 PR |
 | [hongcsd](https://github.com/hongcsd) | 1 PR |
 | [infinblock-user](https://github.com/infinblock-user) | 1 PR |
 | [itsloukman](https://github.com/itsloukman) | 1 PR |
@@ -206,12 +207,12 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [kiriproject](https://github.com/kiriproject) | 1 PR |
 | [kochetkov-ma](https://github.com/kochetkov-ma) | 1 PR |
 | [lilike](https://github.com/lilike) | 1 PR |
+| [mintme-listings](https://github.com/mintme-listings) | 1 PR |
 | [molimao](https://github.com/molimao) | 1 PR |
 | [rudraparmar76](https://github.com/rudraparmar76) | 1 PR |
 | [soler-yang](https://github.com/soler-yang) | 1 PR |
 | [spellingbeeanswerstoday-cmyk](https://github.com/spellingbeeanswerstoday-cmyk) | 1 PR |
 | [theguysaccount](https://github.com/theguysaccount) | 1 PR |
-| [defneates2121-cell](https://github.com/defneates2121-cell) | 1 issue |
 | [uda-eth](https://github.com/uda-eth) | 1 issue |
 | [xujinlong76-star](https://github.com/xujinlong76-star) | 1 issue |
 
