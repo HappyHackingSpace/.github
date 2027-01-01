@@ -86,10 +86,33 @@ func repoStats(repo *gh.Repository) RepoStats {
 	}
 }
 
-func fetchCommits(client *gh.Client, ctx context.Context, repo *gh.Repository, since time.Time, people contributors) (RepoStats, error) {
+// window is where the 30-day and 12-month periods start; year is never later
+// than month.
+type window struct{ month, year time.Time }
+
+// tally holds contributor activity for both periods. A nil tally counts nobody.
+type tally struct{ month, year contributors }
+
+func (t *tally) add(user *gh.User, inMonth bool, count func(*ContributorStats)) {
+	if t == nil {
+		return
+	}
+	if c := t.year.lookup(user); c != nil {
+		count(c)
+	}
+	if !inMonth {
+		return
+	}
+	if c := t.month.lookup(user); c != nil {
+		count(c)
+	}
+}
+
+func fetchCommits(client *gh.Client, ctx context.Context, repo *gh.Repository, w window, people *tally) (RepoStats, error) {
 	stats := repoStats(repo)
+	since := w.month
 	// Count the repository and its contributors from the same set of commits.
-	commitsOpt := &gh.CommitsListOptions{Since: since, ListOptions: gh.ListOptions{PerPage: 100}}
+	commitsOpt := &gh.CommitsListOptions{Since: w.year, ListOptions: gh.ListOptions{PerPage: 100}}
 	for {
 		commits, resp, err := client.Repositories.ListCommits(ctx, org, stats.Name, commitsOpt)
 		if err != nil {
@@ -101,17 +124,15 @@ func fetchCommits(client *gh.Client, ctx context.Context, repo *gh.Repository, s
 		for _, commit := range commits {
 			when := commit.GetCommit().GetCommitter().GetDate()
 			day := int(when.Sub(since) / (24 * time.Hour))
-			if when.Before(since) || day >= len(stats.Daily) {
+			if when.Before(w.year) || day >= len(stats.Daily) {
 				continue
 			}
-			stats.RecentCommits++
-			stats.Daily[day]++
-			if people == nil {
-				continue
+			inMonth := !when.Before(since)
+			if inMonth {
+				stats.RecentCommits++
+				stats.Daily[day]++
 			}
-			if c := people.lookup(commit.Author); c != nil {
-				c.Commits++
-			}
+			people.add(commit.Author, inMonth, func(c *ContributorStats) { c.Commits++ })
 		}
 		if resp.NextPage == 0 {
 			break
@@ -122,26 +143,26 @@ func fetchCommits(client *gh.Client, ctx context.Context, repo *gh.Repository, s
 	return stats, nil
 }
 
-func fetchIssues(client *gh.Client, ctx context.Context, name string, since time.Time, people contributors) error {
+func fetchIssues(client *gh.Client, ctx context.Context, name string, w window, people *tally) error {
 	// GitHub's issues endpoint also returns PRs. As before, count new issues
 	// and PRs updated during the window, including those opened earlier.
-	issueOpt := &gh.IssueListByRepoOptions{State: "all", Since: since, ListOptions: gh.ListOptions{PerPage: 100}}
+	issueOpt := &gh.IssueListByRepoOptions{State: "all", Since: w.year, ListOptions: gh.ListOptions{PerPage: 100}}
 	for {
 		items, resp, err := client.Issues.ListByRepo(ctx, org, name, issueOpt)
 		if err != nil {
 			return err
 		}
 		for _, item := range items {
-			if !item.IsPullRequest() && item.GetCreatedAt().Before(since) {
+			when := item.GetCreatedAt().Time
+			count := func(c *ContributorStats) { c.Issues++ }
+			if item.IsPullRequest() {
+				when = item.GetUpdatedAt().Time
+				count = func(c *ContributorStats) { c.PRs++ }
+			}
+			if when.Before(w.year) {
 				continue
 			}
-			if c := people.lookup(item.User); c != nil {
-				if item.IsPullRequest() {
-					c.PRs++
-				} else {
-					c.Issues++
-				}
-			}
+			people.add(item.User, !when.Before(w.month), count)
 		}
 		if resp.NextPage == 0 {
 			break
@@ -168,7 +189,25 @@ func (c ContributorStats) activity() string {
 	return strings.Join(parts, " · ")
 }
 
-func formatContributorsMarkdown(people contributors) string {
+func formatContributorsMarkdown(people contributors, period string) string {
+	label := "contributors"
+	if len(people) == 1 {
+		label = "contributor"
+	}
+	return contributorTable(people, fmt.Sprintf("%d %s in the last %s", len(people), label, period),
+		"Counts include commits, issues opened and pull requests updated in public projects.")
+}
+
+func formatAllTimeMarkdown(people contributors) string {
+	label := "contributors"
+	if len(people) == 1 {
+		label = "contributor"
+	}
+	return contributorTable(people, fmt.Sprintf("%d %s of all time", len(people), label),
+		"Counts are commits across all our projects since the start.")
+}
+
+func contributorTable(people contributors, summary, note string) string {
 	var list []*ContributorStats
 	for _, c := range people {
 		list = append(list, c)
@@ -181,12 +220,7 @@ func formatContributorsMarkdown(people contributors) string {
 	})
 
 	var b strings.Builder
-	label := "contributors"
-	if len(list) == 1 {
-		label = "contributor"
-	}
-	fmt.Fprintf(&b, "<details>\n<summary>%d %s in the last 30 days</summary>\n\n", len(list), label)
-	b.WriteString("Counts include commits, issues opened and pull requests updated in public projects.\n\n")
+	fmt.Fprintf(&b, "<details>\n<summary>%s</summary>\n\n%s\n\n", summary, note)
 	b.WriteString("| Contributor | Activity |\n| :--- | :--- |\n")
 	for _, c := range list {
 		fmt.Fprintf(&b, "| [%s](%s) | %s |\n", c.Login, c.ProfileURL, c.activity())
@@ -211,47 +245,60 @@ type snapshot struct {
 	Projects []RepoStats
 	Oak      []byte
 	People   contributors
+	Year     contributors
 	Faces    map[string]int64
+	AllTime  contributors
 }
 
 func startOfWindow(now time.Time) time.Time {
+	return daysBack(now, 30)
+}
+
+func startOfYear(now time.Time) time.Time {
+	return daysBack(now, 365)
+}
+
+func daysBack(now time.Time, days int) time.Time {
 	local := now.In(time.FixedZone("Amed", 3*3600))
-	return time.Date(local.Year(), local.Month(), local.Day()-29, 0, 0, 0, 0, local.Location()).UTC()
+	return time.Date(local.Year(), local.Month(), local.Day()-(days-1), 0, 0, 0, 0, local.Location()).UTC()
 }
 
 // private reads the org's private repositories and may be nil.
 func collect(ctx context.Context, client, private *gh.Client, now time.Time) (snapshot, error) {
-	data := snapshot{People: contributors{}, Faces: map[string]int64{}}
+	data := snapshot{People: contributors{}, Year: contributors{}, Faces: map[string]int64{}, AllTime: contributors{}}
 	repos, err := fetchOrgRepos(client, ctx)
 	if err != nil {
 		return data, err
 	}
-	since := startOfWindow(now)
+	w := window{month: startOfWindow(now), year: startOfYear(now)}
+	people := &tally{month: data.People, year: data.Year}
 	for _, repo := range repos {
-		if err := fetchFaces(ctx, client, repo.GetName(), data.Faces); err != nil {
+		if err := fetchFaces(ctx, client, repo.GetName(), data.Faces, data.AllTime); err != nil {
 			return data, fmt.Errorf("contributors for %s: %w", repo.GetName(), err)
 		}
 		if repo.GetArchived() || slices.Contains(excludedProjects, repo.GetName()) {
 			continue
 		}
-		stats, err := fetchCommits(client, ctx, repo, since, data.People)
+		stats, err := fetchCommits(client, ctx, repo, w, people)
 		if err != nil {
 			return data, fmt.Errorf("fetching %s: %w", repo.GetName(), err)
 		}
-		if err := fetchIssues(client, ctx, repo.GetName(), since, data.People); err != nil {
+		if err := fetchIssues(client, ctx, repo.GetName(), w, people); err != nil {
 			return data, fmt.Errorf("issues for %s: %w", repo.GetName(), err)
 		}
 		data.Projects = append(data.Projects, stats)
 	}
 	if private != nil {
-		if err := collectPrivate(ctx, private, since, &data); err != nil {
+		if err := collectPrivate(ctx, private, w, people, &data); err != nil {
 			return data, err
 		}
 	}
 	for _, login := range strings.Split(os.Getenv("BANNED_GITHUB_USERS"), ",") {
 		key := strings.ToLower(strings.TrimSpace(login))
 		delete(data.People, key)
+		delete(data.Year, key)
 		delete(data.Faces, key)
+		delete(data.AllTime, key)
 	}
 	return data, nil
 }
@@ -325,7 +372,13 @@ func updateProfile(ctx context.Context, dir string, data snapshot) error {
 [Meet all %d contributors](https://happyhacking.space/team#community) from across our public projects.
 `, count)
 		if len(data.People) > 0 {
-			section += "\n" + formatContributorsMarkdown(data.People)
+			section += "\n" + formatContributorsMarkdown(data.People, "30 days")
+		}
+		if len(data.Year) > 0 {
+			section += "\n" + formatContributorsMarkdown(data.Year, "12 months")
+		}
+		if len(data.AllTime) > 0 {
+			section += "\n" + formatAllTimeMarkdown(data.AllTime)
 		}
 		next, err = replaceSection(next, "CONTRIBUTORS", section)
 		if err != nil {

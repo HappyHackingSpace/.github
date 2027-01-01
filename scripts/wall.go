@@ -24,7 +24,9 @@ import (
 	_ "golang.org/x/image/webp"
 )
 
-func fetchFaces(ctx context.Context, client *gh.Client, name string, faces map[string]int64) error {
+// fetchFaces also adds each person's commits in the repository to their
+// all-time total.
+func fetchFaces(ctx context.Context, client *gh.Client, name string, faces map[string]int64, allTime contributors) error {
 	opts := &gh.ListContributorsOptions{ListOptions: gh.ListOptions{PerPage: 100}}
 	for {
 		list, resp, err := client.Repositories.ListContributors(ctx, org, name, opts)
@@ -35,6 +37,10 @@ func fetchFaces(ctx context.Context, client *gh.Client, name string, faces map[s
 			login := strings.ToLower(user.GetLogin())
 			if user.GetType() == "User" && !excluded(login) && user.GetID() > 0 {
 				faces[login] = user.GetID()
+				if allTime[login] == nil {
+					allTime[login] = &ContributorStats{Login: user.GetLogin(), ProfileURL: user.GetHTMLURL()}
+				}
+				allTime[login].Commits += user.GetContributions()
 			}
 		}
 		if resp.NextPage == 0 {

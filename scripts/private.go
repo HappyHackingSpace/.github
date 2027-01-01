@@ -5,7 +5,6 @@ import (
 	"errors"
 	"net/http"
 	"slices"
-	"time"
 
 	gh "github.com/google/go-github/v73/github"
 )
@@ -23,7 +22,7 @@ func errPrivate(err error) error {
 // collectPrivate adds the people behind private repositories to the wall and
 // their activity to their totals. The repositories themselves never reach the
 // profile: no names, no project rows.
-func collectPrivate(ctx context.Context, client *gh.Client, since time.Time, data *snapshot) error {
+func collectPrivate(ctx context.Context, client *gh.Client, w window, people *tally, data *snapshot) error {
 	opt := &gh.RepositoryListByOrgOptions{Type: "private", ListOptions: gh.ListOptions{PerPage: 100}}
 	for {
 		repos, resp, err := client.Repositories.ListByOrg(ctx, org, opt)
@@ -34,16 +33,16 @@ func collectPrivate(ctx context.Context, client *gh.Client, since time.Time, dat
 			if !repo.GetPrivate() || repo.GetFork() {
 				continue
 			}
-			if err := fetchFaces(ctx, client, repo.GetName(), data.Faces); err != nil {
+			if err := fetchFaces(ctx, client, repo.GetName(), data.Faces, data.AllTime); err != nil {
 				return errPrivate(err)
 			}
 			if repo.GetArchived() || slices.Contains(excludedProjects, repo.GetName()) {
 				continue
 			}
-			if _, err := fetchCommits(client, ctx, repo, since, data.People); err != nil {
+			if _, err := fetchCommits(client, ctx, repo, w, people); err != nil {
 				return errPrivate(err)
 			}
-			if err := fetchIssues(client, ctx, repo.GetName(), since, data.People); err != nil {
+			if err := fetchIssues(client, ctx, repo.GetName(), w, people); err != nil {
 				return errPrivate(err)
 			}
 		}

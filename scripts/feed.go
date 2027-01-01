@@ -54,7 +54,7 @@ func (f *projectFeed) read(ctx context.Context, now time.Time) ([]RepoStats, tim
 		}
 		h, ok := f.cache[name]
 		if !ok || pushed.IsZero() || !pushed.Equal(h.pushed) || repo.GetDefaultBranch() != h.branch || !since.Equal(h.since) || now.Sub(h.fetched) >= time.Hour {
-			stats, err := fetchCommits(f.client, ctx, repo, since, nil)
+			stats, err := fetchCommits(f.client, ctx, repo, window{month: since, year: since}, nil)
 			if err != nil {
 				return f.projects, f.checked, fmt.Errorf("commits for %s: %w", name, err)
 			}
