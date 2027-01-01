@@ -86,7 +86,7 @@ The vt chart also includes vt-site and vt-templates.
   <a href="https://github.com/HappyHackingSpace/clause" title="A command-line tool that automatically fetches, analyzes, and scores website privacy policies using AI to highlight strengths, risks, and recommendations."><img src="./projects/week-2.svg" width="100%" alt="clause · Python  ·  7 stars  ·  4 forks · 16 commits in 7 days" /></a>
   <a href="https://github.com/HappyHackingSpace/vt" title="Vulnerable Target (VT) is a specialized tool designed for security professionals, researchers, and educators that creates intentionally vulnerable environments across multiple platforms."><img src="./projects/week-3.svg" width="100%" alt="vt · Go  ·  60 stars  ·  19 forks · 5 commits in 7 days" /></a>
   <a href="https://github.com/HappyHackingSpace/Misko" title="Behavioral testing management system for laboratory mice."><img src="./projects/week-4.svg" width="100%" alt="Misko · Go  ·  6 stars  ·  4 forks · 3 commits in 7 days" /></a>
-  <a href="https://github.com/HappyHackingSpace/ai-tools" title="ai-tools · Python  ·  12 stars  ·  34 forks · 2 commits in 7 days"><img src="./projects/week-5.svg" width="100%" alt="ai-tools · Python  ·  12 stars  ·  34 forks · 2 commits in 7 days" /></a>
+  <a href="https://github.com/HappyHackingSpace/ai-tools" title="ai-tools · Python  ·  12 stars  ·  35 forks · 2 commits in 7 days"><img src="./projects/week-5.svg" width="100%" alt="ai-tools · Python  ·  12 stars  ·  35 forks · 2 commits in 7 days" /></a>
 </p>
 
 <details>
