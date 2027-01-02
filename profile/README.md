@@ -130,15 +130,15 @@ The vt chart also includes vt-templates.
 [Meet all 244 contributors](https://happyhacking.space/team#community) from across our public projects.
 
 <details>
-<summary>79 contributors in the last 30 days</summary>
+<summary>81 contributors in the last 30 days</summary>
 
 Counts include commits, issues opened and pull requests updated in public projects.
 
 | Contributor | Activity |
 | :--- | :--- |
-| [dogancanbakir](https://github.com/dogancanbakir) | 1342 commits · 994 issues · 1291 PRs |
-| [omarkurt](https://github.com/omarkurt) | 261 commits · 113 issues · 114 PRs |
-| [Atacanow](https://github.com/Atacanow) | 136 commits · 3 issues · 36 PRs |
+| [dogancanbakir](https://github.com/dogancanbakir) | 1343 commits · 977 issues · 1282 PRs |
+| [omarkurt](https://github.com/omarkurt) | 256 commits · 113 issues · 116 PRs |
+| [Atacanow](https://github.com/Atacanow) | 136 commits · 4 issues · 49 PRs |
 | [yakupturhan0](https://github.com/yakupturhan0) | 88 commits · 116 issues · 26 PRs |
 | [ahsentekd](https://github.com/ahsentekd) | 12 commits |
 | [ArjinAlbay](https://github.com/ArjinAlbay) | 9 commits · 4 issues · 1 PR |
@@ -178,6 +178,7 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [HalitGumus](https://github.com/HalitGumus) | 2 PRs |
 | [Undertone0809](https://github.com/Undertone0809) | 2 PRs |
 | [recepgunes1](https://github.com/recepgunes1) | 2 issues |
+| [963239327](https://github.com/963239327) | 1 PR |
 | [AZERIA-IT](https://github.com/AZERIA-IT) | 1 PR |
 | [AstralEX1](https://github.com/AstralEX1) | 1 PR |
 | [BlandaLin](https://github.com/BlandaLin) | 1 PR |
@@ -205,6 +206,7 @@ Counts include commits, issues opened and pull requests updated in public projec
 | [jimmysenior](https://github.com/jimmysenior) | 1 PR |
 | [johnisanerd](https://github.com/johnisanerd) | 1 PR |
 | [kiriproject](https://github.com/kiriproject) | 1 PR |
+| [klcautomation](https://github.com/klcautomation) | 1 PR |
 | [kochetkov-ma](https://github.com/kochetkov-ma) | 1 PR |
 | [lilike](https://github.com/lilike) | 1 PR |
 | [mintme-listings](https://github.com/mintme-listings) | 1 PR |
